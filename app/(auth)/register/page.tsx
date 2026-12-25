@@ -31,7 +31,7 @@ export default function RegisterPage() {
       if (token) {
         localStorage.setItem("token", token);
         setAuthCookie(token);
-        router.push("/dashboard/movies");
+        router.push("/dashboard");
         router.refresh();
       } else {
         router.push("/login");

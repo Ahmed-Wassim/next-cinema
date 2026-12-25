@@ -11,6 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { setAuthCookie } from "@/lib/auth-cookies";
 import { login } from "@/services/authService";
 import { useAuthStore } from "@/stores/auth-store";
+import type { AuthResponse } from "@/types/user";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -27,20 +28,22 @@ export default function LoginPage() {
     setLoading(true);
     try {
       const { data } = await login({ email, password });
-      
-      const payload = data as any;
-      const token = payload?.token || payload?.data?.token;
+      const payload = data as AuthResponse;
+      const token = payload.token ?? payload.data?.token;
 
       if (!token) {
         setError("Invalid response: no token.");
         return;
       }
 
-      setAuthData(payload.user || {}, payload.abilities || []);
+      const user = payload.user ?? payload.data?.user;
+      if (user) {
+        setAuthData(user, payload.abilities ?? payload.data?.abilities ?? []);
+      }
 
       localStorage.setItem("token", token);
       setAuthCookie(token);
-      router.push("/dashboard/movies");
+      router.push("/dashboard");
       router.refresh();
     } catch {
       setError("Login failed. Check your credentials.");
