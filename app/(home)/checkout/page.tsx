@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { CheckoutPageInner } from "./CheckoutPageInner";
 
 export const metadata = {
-  title: "Checkout — CineBook",
+  title: "Checkout · Lumière",
 };
 
 export default function CheckoutPage() {

@@ -9,7 +9,7 @@ interface MovieCardProps {
 }
 
 export function MovieCard({ movie }: MovieCardProps) {
-  const poster = movie.poster ?? "/placeholder-poster.svg";
+  const poster = movie.poster || "/placeholder-poster.svg";
 
   return (
     <Link
@@ -19,7 +19,7 @@ export function MovieCard({ movie }: MovieCardProps) {
           localStorage.setItem("cinema.lastSelectedMovie", String(movie.id));
         }
       }}
-      className="group relative block overflow-hidden rounded-2xl bg-[var(--bg-secondary)] shadow-lg transition-transform duration-300 hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(0,0,0,0.4)]"
+      className="group relative block overflow-hidden rounded-sm border border-[var(--panel-border)] bg-[var(--bg-secondary)] shadow-[var(--card-shadow)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_0_1px_var(--accent),0_22px_50px_var(--theme-glow)]"
     >
       {/* Poster */}
       <div className="relative aspect-[2/3] w-full">

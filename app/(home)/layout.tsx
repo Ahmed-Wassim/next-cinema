@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Film } from "lucide-react";
+import { ArrowUpRight, Film } from "lucide-react";
 
 export default function HomeLayout({
   children,
@@ -8,30 +8,45 @@ export default function HomeLayout({
 }) {
   return (
     <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
-      <header className="sticky top-0 z-50 border-b border-[var(--panel-border)] bg-[var(--bg-primary)]/78 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
-          <Link href="/movies" className="group flex items-center gap-2.5">
-            <div className="cinema-ring flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent)] shadow-md shadow-[var(--theme-glow)] transition-transform duration-300 group-hover:-translate-y-0.5">
-              <Film className="h-4 w-4 text-black" />
+      <header className="home-header sticky top-0 z-50 border-b border-[var(--border)]">
+        <div className="mx-auto flex max-w-[1480px] items-center justify-between gap-5 px-5 py-4 sm:px-8">
+          <Link href="/movies" className="group flex shrink-0 items-center gap-3.5">
+            <div className="home-brand-seal flex h-11 w-11 items-center justify-center rounded-full transition-colors group-hover:border-[var(--accent)]">
+              <Film className="h-[18px] w-[18px]" />
             </div>
-            <span className="text-base font-bold tracking-tight text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent)]">
-              CineBook
+            <span className="font-display text-xl leading-none tracking-tight text-[var(--text-primary)]">
+              Lumière
+              <span className="mt-1.5 block font-sans text-[9px] font-semibold tracking-[0.18em] text-[var(--text-muted)]">
+                PICTURE HOUSE
+              </span>
             </span>
           </Link>
-          <nav className="flex items-center gap-4 text-sm text-[var(--text-secondary)]">
-            <Link href="/movies" className="rounded-full px-3 py-2 transition-colors hover:bg-white/5 hover:text-[var(--text-primary)]">
-              Now Playing
+          <nav aria-label="Main navigation" className="flex items-center gap-4 text-sm sm:gap-8">
+            <Link
+              href="/movies"
+              aria-current="page"
+              className="py-2 font-medium text-[var(--text-primary)] transition-colors hover:text-[var(--accent)]"
+            >
+              Now showing
+            </Link>
+            <Link
+              href="/login"
+              className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[var(--border)] px-4 text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text-primary)]"
+            >
+              Sign in
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </nav>
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        {children}
-      </main>
+      <div className="min-h-[65vh]">{children}</div>
 
-      <footer className="mt-20 border-t border-[var(--panel-border)] py-6 text-center text-xs text-[var(--text-secondary)]">
-        © {new Date().getFullYear()} CineBook. All rights reserved.
+      <footer className="border-t border-[var(--border)]">
+        <div className="mx-auto flex max-w-[1480px] flex-col gap-2 px-5 py-7 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <span>© {new Date().getFullYear()} Lumière Picture House</span>
+          <span>Take a seat. Stay for the story.</span>
+        </div>
       </footer>
     </div>
   );

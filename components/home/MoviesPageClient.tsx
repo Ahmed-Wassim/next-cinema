@@ -1,26 +1,42 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
+import { ArrowUpRight, Film, RotateCcw, Star } from "lucide-react";
+
 import { browseMovies } from "@/services/homeService";
 import type { HomeMovie } from "@/types/home";
 
 const STORAGE_KEY = "cinema.lastSelectedMovie";
 
-const featurePoints = [
-  "Immersive layouts with live availability",
-  "Faster seat selection with visual seat zoning",
-  "Theme switching tuned for each cinema mood",
-];
+function rememberMovie(movieId: number) {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, String(movieId));
+  } catch (error) {
+    console.error("Could not save the last selected movie.", error);
+  }
+}
 
-const movieCardTransition = {
-  type: "spring",
-  stiffness: 240,
-  damping: 24,
-  mass: 0.9,
-} as const;
+function getLastSelectedMovieId() {
+  try {
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    if (!stored) return null;
+
+    const id = Number(stored);
+    return Number.isInteger(id) && id > 0 ? id : null;
+  } catch (error) {
+    console.error("Could not restore the last selected movie.", error);
+    return null;
+  }
+}
+
+function getReleaseYear(releaseDate?: string | null) {
+  if (!releaseDate) return null;
+  const timestamp = Date.parse(releaseDate);
+  return Number.isNaN(timestamp) ? null : new Date(timestamp).getFullYear();
+}
 
 export function MoviesPageClient() {
   const [movies, setMovies] = useState<HomeMovie[]>([]);
@@ -28,304 +44,305 @@ export function MoviesPageClient() {
   const [error, setError] = useState<string | null>(null);
   const [lastMovieId, setLastMovieId] = useState<number | null>(null);
 
-  useEffect(() => {
-    const loadMovies = async () => {
-      setIsLoading(true);
-      setError(null);
-      try {
-        const res = await browseMovies();
-        setMovies(res.data?.data ?? []);
-      } catch {
-        setError("Could not fetch movies. Please refresh.");
-      } finally {
-        setIsLoading(false);
-      }
-    };
+  const loadMovies = useCallback(async () => {
+    setIsLoading(true);
+    setError(null);
 
-    loadMovies();
-
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored) {
-      const id = Number(stored);
-      if (!Number.isNaN(id)) setLastMovieId(id);
+    try {
+      const response = await browseMovies();
+      setMovies(response.data?.data ?? []);
+    } catch {
+      setError("We couldn't load the film listings. Try again in a moment.");
+    } finally {
+      setIsLoading(false);
     }
   }, []);
 
+  useEffect(() => {
+    setLastMovieId(getLastSelectedMovieId());
+    void loadMovies();
+  }, [loadMovies]);
+
+  const featuredMovie = movies[0];
+  const featuredArtwork = featuredMovie?.backdrop || featuredMovie?.poster;
+  const supportingMovies = featuredMovie ? movies.slice(1) : movies;
   const lastMovie = useMemo(
     () => movies.find((movie) => movie.id === lastMovieId),
     [movies, lastMovieId],
   );
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[var(--bg-primary)] text-[var(--text-primary)]">
-      <div className="pointer-events-none absolute inset-0">
-        <div className="animate-float-slow absolute left-[-12rem] top-[-8rem] h-72 w-72 rounded-full bg-[var(--accent)]/14 blur-3xl" />
-        <div className="animate-pulse-glow absolute right-[-6rem] top-20 h-64 w-64 rounded-full bg-[var(--theme-glow)] blur-3xl" />
-        <div className="cinema-grid absolute inset-x-0 top-0 h-[32rem] opacity-30 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
-      </div>
-
-      <header className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="cinema-surface relative overflow-hidden rounded-[32px] px-6 py-8 sm:px-8 sm:py-10">
-          <div className="absolute inset-y-0 right-0 hidden w-1/2 bg-gradient-to-l from-[var(--accent)]/10 to-transparent lg:block" />
-          <div className="absolute right-8 top-8 hidden h-28 w-28 rounded-full border border-white/10 bg-white/5 blur-2xl lg:block" />
-
-          <div className="relative grid gap-8 lg:grid-cols-[1.3fr_0.8fr] lg:items-end">
-            <div>
-              <p className="inline-flex rounded-full border border-[var(--accent)]/35 bg-[var(--accent)]/10 px-4 py-1 text-xs font-bold uppercase tracking-[0.32em] text-[var(--accent)]">
-                Cinema Live
-              </p>
-              <h1 className="mt-5 max-w-3xl text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl">
-                Home booking that feels like opening night.
-              </h1>
-              <p className="mt-4 max-w-2xl text-base leading-7 text-[var(--text-secondary)] sm:text-lg">
-                Pick a movie, glide through showtimes, and lock premium seats with a richer, more tactile booking flow.
-              </p>
-
-              <div className="mt-6 flex flex-wrap gap-3">
-                {featurePoints.map((point) => (
+    <div className="min-h-screen overflow-hidden">
+      <main className="mx-auto max-w-[1480px] px-5 pb-20 pt-7 sm:px-8 sm:pt-10">
+        <section aria-labelledby="feature-title" className="home-feature">
+          <div className="home-feature-copy">
+            <p className="home-kicker">
+              {featuredMovie ? "Now showing at Lumière" : "Lumière Picture House"}
+            </p>
+            {featuredMovie ? (
+              <div className="mt-7 flex flex-wrap gap-2">
+                {getReleaseYear(featuredMovie.release_date) ? (
+                  <span className="border border-[var(--border)] px-2.5 py-1 text-xs text-[var(--text-secondary)]">
+                    {getReleaseYear(featuredMovie.release_date)}
+                  </span>
+                ) : null}
+                {(featuredMovie.genres ?? []).slice(0, 2).map((genre) => (
                   <span
-                    key={point}
-                    className="rounded-full border border-white/8 bg-white/6 px-4 py-2 text-sm text-[var(--text-secondary)] transition-transform duration-300 hover:-translate-y-0.5 hover:border-[var(--accent)]/30 hover:text-[var(--text-primary)]"
+                    key={genre}
+                    className="border border-[var(--border)] px-2.5 py-1 text-xs text-[var(--text-secondary)]"
                   >
-                    {point}
+                    {genre}
                   </span>
                 ))}
               </div>
-            </div>
-
-            <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
-              <div className="rounded-2xl border border-white/8 bg-black/15 p-4 transition-transform duration-300 hover:-translate-y-1">
-                <p className="text-xs uppercase tracking-[0.25em] text-[var(--text-muted)]">Now Showing</p>
-                <p className="mt-2 text-3xl font-black text-[var(--text-primary)]">{movies.length || "--"}</p>
-                <p className="mt-1 text-sm text-[var(--text-secondary)]">Fresh titles available to book right now.</p>
-              </div>
-              <div className="rounded-2xl border border-white/8 bg-black/15 p-4 transition-transform duration-300 hover:-translate-y-1">
-                <p className="text-xs uppercase tracking-[0.25em] text-[var(--text-muted)]">Last Action</p>
-                <p className="mt-2 text-lg font-bold text-[var(--text-primary)]">{lastMovie?.title ?? "No resume yet"}</p>
-                <p className="mt-1 text-sm text-[var(--text-secondary)]">We keep your last pick ready when you return.</p>
-              </div>
-              <div className="rounded-2xl border border-white/8 bg-black/15 p-4 transition-transform duration-300 hover:-translate-y-1">
-                <p className="text-xs uppercase tracking-[0.25em] text-[var(--text-muted)]">Experience</p>
-                <p className="mt-2 text-lg font-bold text-[var(--accent)]">Hover-rich UI</p>
-                <p className="mt-1 text-sm text-[var(--text-secondary)]">Cards, switcher, and booking panels now feel more alive.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      <main className="relative mx-auto max-w-7xl space-y-8 px-4 pb-32 sm:px-6 lg:px-8">
-        {lastMovie && (
-          <aside className="cinema-surface group rounded-[28px] p-5 text-sm text-[var(--text-primary)] transition-transform duration-300 hover:-translate-y-1">
-            <span className="text-[var(--text-secondary)]">Last movie:</span>{" "}
-            <strong>{lastMovie.title}</strong>.
-            <Link
-              href={`/movies/${lastMovie.id}`}
-              className="ml-2 inline-flex items-center text-[var(--accent)] transition-transform duration-300 group-hover:translate-x-0.5"
+            ) : (
+              <p className="mt-7 text-sm text-[var(--text-secondary)]">
+                A little escape, a story worth sharing.
+              </p>
+            )}
+            <h1
+              id="feature-title"
+              className="font-display home-feature-title text-[var(--text-primary)]"
             >
-              Resume booking
-            </Link>
-          </aside>
-        )}
+              {featuredMovie?.title ?? (
+                <>
+                  A good film.
+                  <br />
+                  A better night.
+                </>
+              )}
+            </h1>
+            <p className="home-feature-description">
+              {featuredMovie?.overview ??
+                (isLoading
+                  ? "Finding the films showing at your cinema."
+                  : error
+                    ? "The film listings are taking a little longer than expected."
+                    : "Take your seat, settle in, and find a story that makes tonight feel different.")}
+            </p>
 
-        {error && (
-          <section className="rounded-[28px] border border-red-500/20 bg-red-500/10 p-5 text-sm text-red-100">
-            {error}
-          </section>
-        )}
-
-        <section>
-          <div className="mb-5 flex items-center justify-between gap-4">
-            <div>
-              <h2 className="text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">Now Showing</h2>
-              <p className="mt-1 text-sm text-[var(--text-secondary)]">Explore the lineup and jump straight into the booking flow.</p>
+            <div className="home-feature-actions">
+              {featuredMovie ? (
+                <Link
+                  href={`/movies/${featuredMovie.id}`}
+                  onClick={() => {
+                    rememberMovie(featuredMovie.id);
+                    setLastMovieId(featuredMovie.id);
+                  }}
+                  className="home-primary-action"
+                >
+                  Find a screening
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              ) : (
+                <Link href="#now-showing" className="home-primary-action">
+                  Explore now showing
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              )}
+              {featuredMovie?.rating != null ? (
+                <span className="inline-flex items-center gap-2 text-sm text-[var(--text-secondary)]">
+                  <Star
+                    className="h-4 w-4 fill-[var(--accent)] text-[var(--accent)]"
+                    aria-hidden="true"
+                  />
+                  <span>{featuredMovie.rating.toFixed(1)}</span>
+                  <span className="text-[var(--text-muted)]">audience score</span>
+                </span>
+              ) : null}
             </div>
-            <span className="hidden text-sm text-[var(--text-secondary)] sm:block">Hover each card for a richer preview</span>
           </div>
 
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {isLoading
-              ? Array.from({ length: 6 }).map((_, index) => (
-                  <div key={index} className="cinema-surface relative h-96 overflow-hidden rounded-[30px]">
-                    <div className="absolute inset-0 animate-pulse bg-white/5" />
-                    <div className="animate-shimmer-slide absolute inset-y-0 left-0 w-28 -skew-x-12 bg-white/8" />
-                  </div>
-                ))
-              : movies.map((movie) => (
-                  <Link
-                    key={movie.id}
-                    href={`/movies/${movie.id}`}
-                    onClick={() => window.localStorage.setItem(STORAGE_KEY, String(movie.id))}
-                    className="group block"
-                  >
-                    <motion.article
-                      className="cinema-surface relative overflow-hidden rounded-[30px]"
-                      initial="rest"
-                      whileHover="hover"
-                      animate="rest"
-                    >
-                      <motion.div
-                        className="pointer-events-none absolute inset-0 rounded-[30px] ring-1 ring-inset ring-white/6"
-                        variants={{
-                          rest: { opacity: 1, boxShadow: "inset 0 0 0 rgba(0,0,0,0)" },
-                          hover: { opacity: 1, boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.02)" },
-                        }}
-                        transition={movieCardTransition}
-                      />
-                      <motion.div
-                        className="absolute inset-0 bg-gradient-to-b from-white/4 via-transparent to-black/8"
-                        variants={{
-                          rest: { opacity: 0 },
-                          hover: { opacity: 1 },
-                        }}
-                        transition={movieCardTransition}
-                      />
-                      <motion.div
-                        className="absolute inset-0"
-                        variants={{
-                          rest: {
-                            y: 0,
-                            boxShadow: "0 12px 26px rgba(2,6,23,0.18)",
-                            borderColor: "rgba(255,255,255,0.04)",
-                          },
-                          hover: {
-                            y: -2,
-                            boxShadow: "0 20px 42px rgba(2,6,23,0.28)",
-                            borderColor: "rgba(255,183,3,0.16)",
-                          },
-                        }}
-                        transition={movieCardTransition}
-                      />
-                      <div className="relative h-64 overflow-hidden">
-                        <motion.div
-                          className="absolute inset-0"
-                          variants={{
-                            rest: { scale: 1 },
-                            hover: { scale: 1.008 },
-                          }}
-                          transition={movieCardTransition}
-                        >
-                          <Image
-                            src={movie.backdrop ?? movie.poster ?? "/placeholder-poster.svg"}
-                            alt={movie.title}
-                            fill
-                            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                            className="object-cover"
-                            unoptimized
-                          />
-                        </motion.div>
-                        <motion.div
-                          className="absolute inset-0 bg-gradient-to-t from-black/82 via-black/28 to-black/8"
-                          variants={{
-                            rest: { opacity: 1 },
-                            hover: { opacity: 0.92 },
-                          }}
-                          transition={movieCardTransition}
-                        />
-                        <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/20 to-transparent opacity-70" />
-                        <motion.div
-                          className="absolute inset-y-0 left-[-20%] w-[38%] -skew-x-12 bg-white/10 opacity-0 blur-2xl"
-                          variants={{
-                            rest: { x: "-8%", opacity: 0 },
-                            hover: { x: "240%", opacity: 0.55 },
-                          }}
-                          transition={{ duration: 0.9, ease: "easeInOut" }}
-                        />
-                        <motion.div
-                          className="absolute right-4 top-4 rounded-full border border-white/12 bg-black/28 px-3 py-1 text-xs font-semibold text-white/85 backdrop-blur-md"
-                          variants={{
-                            rest: { opacity: 0.88 },
-                            hover: { opacity: 1 },
-                          }}
-                          transition={movieCardTransition}
-                        >
-                          Book now
-                        </motion.div>
-                      </div>
-
-                      <div className="relative p-5">
-                        <div className="mb-3 flex items-center justify-between gap-3">
-                          <motion.span
-                            className="rounded-full border border-[var(--accent)]/12 bg-[var(--accent)]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--accent)]"
-                            variants={{
-                              rest: { opacity: 0.94 },
-                              hover: { opacity: 1 },
-                            }}
-                            transition={movieCardTransition}
-                          >
-                            Featured
-                          </motion.span>
-                          <motion.span
-                            className="text-xs text-[var(--text-secondary)]"
-                            variants={{
-                              rest: { x: 0, color: "var(--text-secondary)" },
-                              hover: { x: 2, color: "var(--text-primary)" },
-                            }}
-                            transition={movieCardTransition}
-                          >
-                            Open details
-                          </motion.span>
-                        </div>
-                        <motion.h3
-                          className="text-xl font-semibold text-white"
-                          variants={{
-                            rest: { color: "#ffffff" },
-                            hover: { color: "var(--accent-soft)" },
-                          }}
-                          transition={movieCardTransition}
-                        >
-                          {movie.title}
-                        </motion.h3>
-                        <motion.p
-                          className="mt-2 line-clamp-2 text-sm leading-6 text-[var(--text-secondary)]"
-                          variants={{
-                            rest: { opacity: 0.88 },
-                            hover: { opacity: 1 },
-                          }}
-                          transition={movieCardTransition}
-                        >
-                          {movie.overview ?? "No description available."}
-                        </motion.p>
-                        <div className="mt-4 flex flex-wrap gap-2">
-                          {(movie.genres ?? []).slice(0, 4).map((genre) => (
-                            <motion.span
-                              key={genre}
-                              className="rounded-full border border-white/8 bg-white/6 px-3 py-1 text-xs font-medium text-[var(--text-primary)]"
-                              variants={{
-                                rest: { opacity: 0.92 },
-                                hover: { opacity: 1 },
-                              }}
-                              transition={movieCardTransition}
-                            >
-                              {genre}
-                            </motion.span>
-                          ))}
-                        </div>
-                      </div>
-                    </motion.article>
-                  </Link>
-                ))}
+          <div className="home-feature-art" aria-hidden="true">
+            {featuredArtwork ? (
+              <Image
+                src={featuredArtwork}
+                alt=""
+                fill
+                priority
+                sizes="(max-width: 760px) 100vw, 44vw"
+                className="home-feature-image"
+                unoptimized
+              />
+            ) : null}
+            <span className="home-art-orbit" />
+            <span className="home-art-moon" />
+            {featuredMovie?.poster ? (
+              <div className="home-feature-poster">
+                <Image
+                  src={featuredMovie.poster}
+                  alt=""
+                  fill
+                  sizes="250px"
+                  unoptimized
+                />
+              </div>
+            ) : (
+              <div className="home-art-poster">
+                <span className="home-art-label">LUMIÈRE PICTURE HOUSE</span>
+                <span className="home-art-title">
+                  STORIES
+                  <br />
+                  WORTH
+                  <br />
+                  SEEING.
+                </span>
+                <span className="home-art-credit">FILM · TIME · COMPANY</span>
+              </div>
+            )}
+            <span className="home-feature-art-caption">
+              {featuredMovie
+                ? "A Lumière feature presentation"
+                : "The lights are low. The story is yours."}
+            </span>
           </div>
         </section>
 
-        <section className="grid gap-4 lg:grid-cols-[1.25fr_0.75fr]">
-          <div className="cinema-surface rounded-[30px] p-6">
-            <h3 className="text-lg font-bold text-[var(--text-primary)]">Booking flow guide</h3>
-            <ul className="mt-4 space-y-3 text-sm text-[var(--text-secondary)]">
-              <li>1. Choose a title and move into the detailed booking experience.</li>
-              <li>2. Pick a branch, date, and time from a cleaner, more responsive switcher.</li>
-              <li>3. Tap seats inside the upgraded map with clearer hover and summary states.</li>
-              <li>4. Confirm booking and continue to checkout with a polished review panel.</li>
-            </ul>
+        {lastMovie ? (
+          <aside className="mt-7 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] py-4">
+            <p className="text-sm text-[var(--text-secondary)]">
+              Pick up where you left off:{" "}
+              <span className="font-medium text-[var(--text-primary)]">
+                {lastMovie.title}
+              </span>
+            </p>
+            <Link
+              href={`/movies/${lastMovie.id}`}
+              onClick={() => rememberMovie(lastMovie.id)}
+              className="inline-flex items-center gap-2 text-sm font-medium text-[var(--accent)] hover:text-[var(--accent-hover)]"
+            >
+              Resume booking
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </aside>
+        ) : null}
+
+        {error ? (
+          <div
+            role="alert"
+            className="mt-8 flex flex-wrap items-center justify-between gap-4 border border-[var(--danger)]/35 bg-[var(--danger)]/10 px-5 py-4 text-sm text-[var(--text-primary)]"
+          >
+            <p>{error}</p>
+            <button
+              type="button"
+              onClick={() => void loadMovies()}
+              className="font-semibold text-[var(--accent)] underline underline-offset-4"
+            >
+              Try again
+            </button>
+          </div>
+        ) : null}
+
+        <section id="now-showing" aria-labelledby="now-showing-title" className="pt-14 sm:pt-20">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border)] pb-5">
+            <div>
+              <p className="text-sm text-[var(--text-muted)]">The Lumière programme</p>
+              <h2
+                id="now-showing-title"
+                className="font-display mt-2 text-3xl tracking-tight text-[var(--text-primary)] sm:text-4xl"
+              >
+                Now showing
+              </h2>
+            </div>
+            {!isLoading && movies.length > 0 ? (
+              <p className="text-sm text-[var(--text-secondary)]">
+                {movies.length} {movies.length === 1 ? "film" : "films"}
+              </p>
+            ) : null}
           </div>
 
-          <div className="cinema-surface rounded-[30px] p-6">
-            <p className="text-xs uppercase tracking-[0.28em] text-[var(--text-muted)]">Quick promise</p>
-            <h3 className="mt-3 text-xl font-bold text-[var(--text-primary)]">A fuller, more cinematic home surface.</h3>
-            <p className="mt-3 text-sm leading-6 text-[var(--text-secondary)]">
-              Hover states are stronger, panels feel layered, and the theme switcher now reads like a premium control instead of a footer bar.
-            </p>
-          </div>
+          {isLoading ? (
+            <div
+              aria-label="Loading films"
+              className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4 xl:grid-cols-5"
+            >
+              {Array.from({ length: 5 }, (_, index) => (
+                <div key={index} className="animate-pulse">
+                  <div className="home-movie-poster bg-[var(--bg-tertiary)]" />
+                  <div className="mt-4 h-4 w-3/4 bg-[var(--bg-tertiary)]" />
+                  <div className="mt-2 h-3 w-1/2 bg-[var(--bg-tertiary)]" />
+                </div>
+              ))}
+            </div>
+          ) : supportingMovies.length > 0 ? (
+            <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4 xl:grid-cols-5">
+              {supportingMovies.map((movie) => (
+                <Link
+                  key={movie.id}
+                  href={`/movies/${movie.id}`}
+                  onClick={() => {
+                    rememberMovie(movie.id);
+                    setLastMovieId(movie.id);
+                  }}
+                  className="group min-w-0 rounded-[7px] focus-visible:outline-offset-4"
+                >
+                  <motion.article
+                    className="home-movie-card"
+                    whileHover={{ y: -4 }}
+                    transition={{ type: "spring", stiffness: 280, damping: 24 }}
+                  >
+                    <div className="home-movie-poster">
+                      {movie.poster || movie.backdrop ? (
+                        <Image
+                          src={movie.poster || movie.backdrop || ""}
+                          alt={movie.title}
+                          fill
+                          sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 220px"
+                          className="object-cover transition-transform duration-500 group-hover:scale-[1.025]"
+                          unoptimized
+                        />
+                      ) : (
+                        <div className="absolute inset-0 flex items-center justify-center p-5">
+                          <span className="font-display text-center text-2xl text-[var(--text-muted)]">
+                            {movie.title}
+                          </span>
+                        </div>
+                      )}
+                      <span className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
+                      {movie.rating != null ? (
+                        <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 text-xs font-medium text-white">
+                          <Star
+                            className="h-3.5 w-3.5 fill-[var(--accent)] text-[var(--accent)]"
+                            aria-hidden="true"
+                          />
+                          {movie.rating.toFixed(1)}
+                        </span>
+                      ) : null}
+                      <span className="absolute bottom-3 right-3 text-xs font-medium text-white opacity-0 transition-opacity group-hover:opacity-100">
+                        Film details
+                      </span>
+                    </div>
+                    <div className="home-movie-copy">
+                      <h3 className="font-display truncate text-lg text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent)]">
+                        {movie.title}
+                      </h3>
+                      {movie.genres?.length ? (
+                        <p className="mt-1 truncate text-xs text-[var(--text-muted)]">
+                          {movie.genres.slice(0, 2).join("  /  ")}
+                        </p>
+                      ) : null}
+                    </div>
+                  </motion.article>
+                </Link>
+              ))}
+            </div>
+          ) : !error && !featuredMovie ? (
+            <div className="home-empty-state">
+              <div className="home-empty-reel" aria-hidden="true">
+                <Film />
+              </div>
+              <div>
+                <p className="home-kicker">Between screenings</p>
+                <h3 className="home-empty-title text-[var(--text-primary)]">
+                  It&apos;s quiet on screen for now.
+                </h3>
+                <p className="home-empty-copy">
+                  There are no films in the current programme yet. Check back
+                  soon for the next story.
+                </p>
+              </div>
+            </div>
+          ) : null}
         </section>
       </main>
     </div>

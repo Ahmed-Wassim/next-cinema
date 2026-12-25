@@ -17,8 +17,8 @@ import type {
 export const browseMovies = () =>
   homeApi.get<{ data: HomeMovie[] }>("/");
 
-export const getMovieDetails = (id: number | string) =>
-  homeApi.get<HomeMovieDetailsResponse>(`/movies/${id}`);
+export const getMovieDetails = (id: number | string, baseUrl?: string) =>
+  homeApi.get<HomeMovieDetailsResponse>(`/movies/${id}`, baseUrl);
 
 export const getShowtimeSeats = (showtimeId: number | string) =>
   homeApi.get<ShowtimeSeatsResponse>(`/showtimes/${showtimeId}/seats`);

@@ -1,8 +1,8 @@
 import { MoviesPageClient } from "@/components/home/MoviesPageClient";
 
 export const metadata = {
-  title: "Now Playing - CineBook",
-  description: "Browse movies currently showing at your local cinema",
+  title: "Now Showing",
+  description: "Find a film and book your next cinema screening at Lumière.",
 };
 
 export default function MoviesPage() {
