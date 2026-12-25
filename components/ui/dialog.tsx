@@ -7,11 +7,8 @@ import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const Dialog = DialogPrimitive.Root;
-
 const DialogTrigger = DialogPrimitive.Trigger;
-
 const DialogPortal = DialogPrimitive.Portal;
-
 const DialogClose = DialogPrimitive.Close;
 
 const DialogOverlay = React.forwardRef<
@@ -21,7 +18,7 @@ const DialogOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
-      "dialog-overlay fixed inset-0 z-50 bg-black/70 backdrop-blur-[3px] will-change-[opacity,backdrop-filter] data-[state=open]:animate-[dialog-overlay-in_420ms_cubic-bezier(0.16,1,0.3,1)] data-[state=closed]:animate-[dialog-overlay-out_260ms_cubic-bezier(0.4,0,1,1)] motion-reduce:animate-none",
+      "dialog-overlay fixed inset-0 z-50 bg-black/60 backdrop-blur-[3px] will-change-[opacity,backdrop-filter] data-[state=open]:animate-[dialog-overlay-in_300ms_ease-out] data-[state=closed]:animate-[dialog-overlay-out_200ms_ease-in] motion-reduce:animate-none",
       className,
     )}
     {...props}
@@ -38,13 +35,13 @@ const DialogContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        "dialog-content fixed inset-0 z-50 m-auto grid h-fit max-h-[calc(100vh-2rem)] w-[calc(100vw-2rem)] max-w-lg gap-4 overflow-y-auto rounded-[28px] border border-[var(--panel-border)] bg-[var(--card)] p-6 text-[var(--text-primary)] shadow-[0_32px_90px_rgba(0,0,0,0.6)] will-change-[opacity] data-[state=open]:animate-[dialog-content-in_280ms_ease-out] data-[state=closed]:animate-[dialog-content-out_180ms_ease-in] motion-reduce:animate-none sm:w-full",
+        "dialog-content fixed inset-0 z-50 m-auto grid h-fit max-h-[calc(100vh-2rem)] w-[calc(100vw-2rem)] max-w-lg gap-4 overflow-y-auto rounded-[var(--t-radius)] border-[length:var(--t-border-w)] border-[var(--t-line)] bg-[var(--t-surface)] p-6 text-[var(--t-ink)] shadow-[var(--t-shadow)] [backdrop-filter:var(--t-backdrop)] will-change-[opacity] data-[state=open]:animate-[dialog-content-in_220ms_ease-out] data-[state=closed]:animate-[dialog-content-out_160ms_ease-in] motion-reduce:animate-none sm:w-full",
         className,
       )}
       {...props}
     >
       {children}
-      <DialogPrimitive.Close className="absolute right-4 top-4 rounded-full border border-[var(--border)] p-1.5 opacity-70 ring-offset-[var(--bg-primary)] transition-opacity hover:opacity-100 hover:border-[var(--accent)]/50 focus:outline-none focus:ring-2 focus:ring-[var(--accent)] disabled:pointer-events-none data-[state=open]:bg-white/5">
+      <DialogPrimitive.Close className="absolute right-4 top-4 rounded-[var(--t-radius-sm)] border border-[var(--t-line)] p-1.5 opacity-75 transition hover:border-[var(--t-accent)] hover:text-[var(--t-accent)] hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-[var(--t-accent)] disabled:pointer-events-none">
         <X className="h-4 w-4" />
         <span className="sr-only">Close</span>
       </DialogPrimitive.Close>
@@ -58,10 +55,7 @@ const DialogHeader = ({
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
-    className={cn(
-      "flex flex-col space-y-1.5 text-center sm:text-left",
-      className,
-    )}
+    className={cn("flex flex-col space-y-1.5 text-center sm:text-left", className)}
     {...props}
   />
 );
@@ -72,10 +66,7 @@ const DialogFooter = ({
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
-    className={cn(
-      "flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2",
-      className,
-    )}
+    className={cn("flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2", className)}
     {...props}
   />
 );
@@ -87,10 +78,7 @@ const DialogTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Title
     ref={ref}
-    className={cn(
-      "text-lg font-semibold leading-none tracking-tight",
-      className,
-    )}
+    className={cn("font-display text-lg font-semibold leading-none tracking-[var(--t-heading-tracking)]", className)}
     {...props}
   />
 ));
@@ -102,7 +90,7 @@ const DialogDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Description
     ref={ref}
-    className={cn("text-sm text-[var(--text-secondary)]", className)}
+    className={cn("text-sm text-[var(--t-muted)]", className)}
     {...props}
   />
 ));

@@ -105,7 +105,7 @@ export default function RolesPage() {
             Security
           </p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight">Roles</h1>
-          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="mt-2 text-sm text-[var(--t-muted)]">
             Define structural boundaries by creating roles and assigning targeted permissions.
           </p>
         </div>
@@ -173,7 +173,7 @@ export default function RolesPage() {
               <TableBody>
                 {rows.map((role) => (
                   <TableRow key={role.id}>
-                    <TableCell className="text-zinc-500 font-mono text-xs">
+                    <TableCell className="text-[var(--t-muted)] font-mono text-xs">
                       #{role.id}
                     </TableCell>
                     <TableCell className="font-medium">{role.name}</TableCell>

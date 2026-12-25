@@ -299,7 +299,7 @@ export default function DiscountsPage() {
           <h1 className="mt-2 text-3xl font-semibold tracking-tight">
             Discounts
           </h1>
-          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="mt-2 text-sm text-[var(--t-muted)]">
             Manage coupon codes, activation status, and usage limits for the
             booking flow.
           </p>

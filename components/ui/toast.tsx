@@ -34,34 +34,34 @@ export function ToastContainer({ toasts, onRemove }: ToastContainerProps) {
         {toasts.map((toast) => {
           const icon =
             toast.type === "success" ? (
-              <CheckCircle2 className="h-4 w-4 text-emerald-300" />
+              <CheckCircle2 className="h-4 w-4 text-[var(--t-success)]" />
             ) : toast.type === "error" ? (
-              <AlertTriangle className="h-4 w-4 text-rose-300" />
+              <AlertTriangle className="h-4 w-4 text-[var(--t-danger)]" />
             ) : (
-              <Info className="h-4 w-4 text-sky-300" />
+              <Info className="h-4 w-4 text-[var(--t-accent)]" />
             );
 
           return (
             <motion.div
               key={toast.id}
-              initial={{ opacity: 0, y: 18, scale: 0.95 }}
+              initial={{ opacity: 0, y: 18, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 10, scale: 0.96 }}
-              transition={{ duration: 0.22 }}
+              transition={{ duration: 0.2 }}
               className={cn(
-                "rounded-2xl border p-3 shadow-lg backdrop-blur-sm",
+                "rounded-[var(--t-radius-sm)] border-[length:var(--t-border-w)] p-3.5 shadow-[var(--t-shadow)]",
                 toast.type === "success"
-                  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-100"
+                  ? "border-[var(--t-success)] bg-[var(--t-surface)] text-[var(--t-ink)]"
                   : toast.type === "error"
-                    ? "border-rose-500/30 bg-rose-500/10 text-rose-100"
-                    : "border-sky-500/30 bg-sky-500/10 text-sky-100",
+                    ? "border-[var(--t-danger)] bg-[var(--t-surface)] text-[var(--t-ink)]"
+                    : "border-[var(--t-accent)] bg-[var(--t-surface)] text-[var(--t-ink)]",
               )}
             >
-              <div className="flex items-center gap-2 text-sm">
+              <div className="flex items-center gap-2.5 text-sm">
                 {icon}
                 <div>
                   <p className="font-semibold">{toast.title}</p>
-                  <p className="text-xs opacity-80">{toast.message}</p>
+                  <p className="text-xs text-[var(--t-muted)]">{toast.message}</p>
                 </div>
               </div>
             </motion.div>

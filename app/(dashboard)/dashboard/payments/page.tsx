@@ -159,7 +159,7 @@ export default function PaymentsPage() {
           Finance
         </p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight">Payments</h1>
-        <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="mt-2 text-sm text-[var(--t-muted)]">
           Monitor payment attempts, booking links, and gateway references from the
           tenant dashboard.
         </p>
@@ -229,18 +229,18 @@ export default function PaymentsPage() {
                   const statusClassName = successStatuses.has(status)
                     ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
                     : pendingStatuses.has(status)
-                      ? "bg-amber-500/10 text-amber-700 dark:text-amber-300"
-                      : "bg-zinc-500/10 text-zinc-700 dark:text-zinc-300";
+                      ? "bg-[var(--accent-soft)] text-[var(--t-warning)]"
+                      : "bg-[var(--t-bg-2)] text-[var(--t-ink)]";
 
                   return (
                     <TableRow key={payment.id}>
                       <TableCell>
                         <div className="space-y-1">
                           <div className="font-medium">#{payment.id}</div>
-                          <div className="text-xs text-zinc-500 dark:text-zinc-400">
+                          <div className="text-xs text-[var(--t-muted)]">
                             Booking #{payment.booking_id}
                           </div>
-                          <div className="text-xs text-zinc-500 dark:text-zinc-400">
+                          <div className="text-xs text-[var(--t-muted)]">
                             Ref: {payment.transaction_ref || "n/a"}
                           </div>
                         </div>
@@ -248,7 +248,7 @@ export default function PaymentsPage() {
                       <TableCell>
                         <div className="space-y-1">
                           <div className="font-medium">{getCustomerLabel(payment)}</div>
-                          <div className="text-xs text-zinc-500 dark:text-zinc-400">
+                          <div className="text-xs text-[var(--t-muted)]">
                             {payment.booking?.customer?.email ||
                               payment.booking?.user?.email ||
                               "No email available"}
@@ -258,7 +258,7 @@ export default function PaymentsPage() {
                       <TableCell>
                         <div className="space-y-1">
                           <div className="font-medium">{getShowLabel(payment)}</div>
-                          <div className="text-xs text-zinc-500 dark:text-zinc-400">
+                          <div className="text-xs text-[var(--t-muted)]">
                             {formatDateTime(payment.booking?.showtime?.start_time)}
                           </div>
                         </div>
@@ -276,7 +276,7 @@ export default function PaymentsPage() {
                       <TableCell>
                         <div className="space-y-1">
                           <div>{payment.gateway || "n/a"}</div>
-                          <div className="text-xs text-zinc-500 dark:text-zinc-400">
+                          <div className="text-xs text-[var(--t-muted)]">
                             {payment.booking?.status || "No booking status"}
                           </div>
                         </div>
@@ -289,7 +289,7 @@ export default function PaymentsPage() {
                   <TableRow>
                     <TableCell
                       colSpan={7}
-                      className="py-10 text-center text-sm text-zinc-500 dark:text-zinc-400"
+                      className="py-10 text-center text-sm text-[var(--t-muted)]"
                     >
                       No payments found for this page yet.
                     </TableCell>
@@ -298,14 +298,14 @@ export default function PaymentsPage() {
               </TableBody>
             </Table>
 
-            <div className="rounded-2xl border border-dashed border-zinc-200 bg-zinc-50/70 p-4 dark:border-zinc-800 dark:bg-zinc-900/40">
+            <div className="rounded-[var(--t-radius)] border border-dashed border-[var(--t-line)] bg-[var(--t-bg-2)] p-4">
               <div className="flex items-start gap-3">
-                <div className="rounded-2xl bg-white p-2 shadow-sm dark:bg-zinc-950">
+                <div className="rounded-[var(--t-radius)] bg-[var(--t-surface)] p-2 shadow-sm">
                   <CircleDashed className="h-4 w-4 text-[color:var(--primary)]" />
                 </div>
                 <div className="space-y-1">
                   <p className="text-sm font-medium">Status mapping note</p>
-                  <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                  <p className="text-sm text-[var(--t-muted)]">
                     Success and pending cards use a small normalized status set so
                     unknown gateway values still render safely in the table.
                   </p>

@@ -1,5 +1,5 @@
 import { DashboardPageTransition } from "@/components/dashboard-page-transition";
-import { DashboardShell } from "@/components/dashboard-shell";
+import { DashboardShellHost } from "@/components/templates/template-hosts";
 import { AuthInitializer } from "@/components/auth-initializer";
 
 export default function DashboardLayout({
@@ -9,9 +9,9 @@ export default function DashboardLayout({
 }) {
   return (
     <AuthInitializer>
-      <DashboardShell>
+      <DashboardShellHost>
         <DashboardPageTransition>{children}</DashboardPageTransition>
-      </DashboardShell>
+      </DashboardShellHost>
     </AuthInitializer>
   );
 }

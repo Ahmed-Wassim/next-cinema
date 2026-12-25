@@ -194,7 +194,7 @@ export default function HallsPage() {
             Venue setup
           </p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight">Halls</h1>
-          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="mt-2 text-sm text-[var(--t-muted)]">
             Screen inventory connected to branches with better readability and editing flow.
           </p>
         </div>
@@ -360,7 +360,7 @@ export default function HallsPage() {
                     <TableCell className="text-right tabular-nums">
                       {hall.total_seats ?? "-"}
                     </TableCell>
-                    <TableCell className="text-zinc-700 dark:text-zinc-300">
+                    <TableCell className="text-[var(--t-ink)]">
                       {hall.layout_type ?? "-"}
                     </TableCell>
                     <TableCell>

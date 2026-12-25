@@ -92,7 +92,7 @@ export default function EditRolePage() {
   if (initialLoading) {
     return (
       <div className="p-8 flex items-center justify-center">
-        <span className="text-zinc-500 text-sm">Loading config...</span>
+        <span className="text-[var(--t-muted)] text-sm">Loading config...</span>
       </div>
     );
   }
@@ -101,7 +101,7 @@ export default function EditRolePage() {
     <div className="dashboard-content-grid max-w-4xl mx-auto">
       <div>
         <h1 className="text-3xl font-semibold tracking-tight">Edit Role</h1>
-        <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="mt-2 text-sm text-[var(--t-muted)]">
           Modify the security credentials tied to this group.
         </p>
       </div>

@@ -82,7 +82,7 @@ export default function EditUserPage() {
   if (initialLoading) {
     return (
       <div className="p-8 flex items-center justify-center">
-        <span className="text-zinc-500 text-sm">Loading security payload...</span>
+        <span className="text-[var(--t-muted)] text-sm">Loading security payload...</span>
       </div>
     );
   }
@@ -91,7 +91,7 @@ export default function EditUserPage() {
     <div className="dashboard-content-grid max-w-2xl mx-auto">
       <div>
         <h1 className="text-3xl font-semibold tracking-tight">Edit Member</h1>
-        <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="mt-2 text-sm text-[var(--t-muted)]">
           Modify administrative profile and access roles.
         </p>
       </div>

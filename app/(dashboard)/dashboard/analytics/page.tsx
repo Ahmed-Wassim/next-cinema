@@ -149,7 +149,7 @@ export default function AnalyticsDashboardPage() {
         </Card>
         <Card className="bg-[var(--card)] border-[var(--border)] text-[var(--text-primary)]">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-zinc-400">Total Bookings</CardTitle>
+            <CardTitle className="text-sm font-medium text-[var(--t-muted)]">Total Bookings</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{totalBookings}</div>
@@ -157,7 +157,7 @@ export default function AnalyticsDashboardPage() {
         </Card>
         <Card className="bg-[var(--card)] border-[var(--border)] text-[var(--text-primary)]">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-zinc-400">Conversion Rate</CardTitle>
+            <CardTitle className="text-sm font-medium text-[var(--t-muted)]">Conversion Rate</CardTitle>
           </CardHeader>
           <CardContent>
              <div className="text-2xl font-bold">{conversionRate.toFixed(1)}%</div>
@@ -165,7 +165,7 @@ export default function AnalyticsDashboardPage() {
         </Card>
         <Card className="bg-[var(--card)] border-[var(--border)] text-[var(--text-primary)]">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-zinc-400">Customer Base</CardTitle>
+            <CardTitle className="text-sm font-medium text-[var(--t-muted)]">Customer Base</CardTitle>
           </CardHeader>
           <CardContent>
              <div className="text-2xl font-bold">{totalCustomers}</div>

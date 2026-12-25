@@ -193,7 +193,7 @@ export default function PriceTiersPage() {
           <h1 className="text-2xl font-semibold tracking-tight">
             Price tiers
           </h1>
-          <p className="text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="text-sm text-[var(--t-muted)]">
             Per-hall pricing with a visible color swatch.
           </p>
         </div>
@@ -349,10 +349,10 @@ export default function PriceTiersPage() {
                   <TableCell>
                     <div className="flex items-center gap-2">
                       <span
-                        className="inline-block h-6 w-6 rounded border border-zinc-300 dark:border-zinc-600"
+                        className="inline-block h-6 w-6 rounded border border-[var(--t-line)]"
                         style={{ backgroundColor: r.color }}
                       />
-                      <span className="font-mono text-xs text-zinc-600 dark:text-zinc-400">
+                      <span className="font-mono text-xs text-[var(--t-muted)]">
                         {r.color}
                       </span>
                     </div>

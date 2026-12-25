@@ -82,9 +82,9 @@ export function RoleForm({
             return (
               <div
                 key={group.group}
-                className="rounded-lg border border-zinc-200 p-4 dark:border-zinc-800 space-y-4 shadow-sm"
+                className="rounded-lg border border-[var(--t-line)] p-4 space-y-4 shadow-sm"
               >
-                <div className="flex items-center gap-2 pb-2 border-b border-zinc-100 dark:border-zinc-800">
+                <div className="flex items-center gap-2 pb-2 border-b border-zinc-100">
                   <Checkbox
                     id={`group-${gIdx}`}
                     checked={
@@ -96,7 +96,7 @@ export function RoleForm({
                   />
                   <Label
                     htmlFor={`group-${gIdx}`}
-                    className="font-semibold text-zinc-900 dark:text-zinc-100 uppercase text-xs tracking-wider cursor-pointer"
+                    className="font-semibold text-[var(--t-ink)] uppercase text-xs tracking-wider cursor-pointer"
                   >
                     {group.group}
                   </Label>
@@ -113,7 +113,7 @@ export function RoleForm({
                       />
                       <Label
                         htmlFor={`perm-${perm.id}`}
-                        className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-zinc-600 dark:text-zinc-300 font-normal cursor-pointer"
+                        className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-[var(--t-muted)] font-normal cursor-pointer"
                       >
                         {perm.label}
                       </Label>

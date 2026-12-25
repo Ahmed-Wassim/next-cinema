@@ -75,7 +75,7 @@ export default function MoviesPage() {
             Content hub
           </p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight">Movies</h1>
-          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="mt-2 text-sm text-[var(--t-muted)]">
             Tenant catalog for posters, status, and detail pages with a cleaner review flow.
           </p>
         </div>
@@ -142,7 +142,7 @@ export default function MoviesPage() {
                 {movies.map((movie) => (
                   <TableRow key={movie.id}>
                     <TableCell>
-                      <div className="relative h-14 w-10 overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100 dark:border-zinc-700">
+                      <div className="relative h-14 w-10 overflow-hidden rounded-xl border border-[var(--t-line)] bg-[var(--t-bg-2)]">
                         {movie.poster_url ? (
                           <Image
                             src={movie.poster_url}

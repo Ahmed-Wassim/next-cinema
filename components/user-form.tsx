@@ -65,7 +65,7 @@ export function UserForm({
           <Label htmlFor="u-pass">
             Password{" "}
             {isEdit && (
-              <span className="text-zinc-400 font-normal text-xs ml-1">
+              <span className="text-[var(--t-muted)] font-normal text-xs ml-1">
                 (leave blank to keep current)
               </span>
             )}
@@ -84,9 +84,9 @@ export function UserForm({
       <div className="space-y-3 pt-2">
         <Label>Assigned Roles</Label>
         {loadingRoles ? (
-          <div className="text-sm text-zinc-500 py-2">Loading core roles...</div>
+          <div className="text-sm text-[var(--t-muted)] py-2">Loading core roles...</div>
         ) : availableRoles.length === 0 ? (
-          <div className="text-sm text-zinc-400 py-2 italic">
+          <div className="text-sm text-[var(--t-muted)] py-2 italic">
             No organizational roles configured.
           </div>
         ) : (
@@ -96,7 +96,7 @@ export function UserForm({
               return (
                 <div
                   key={rId}
-                  className="flex flex-row items-center space-x-3 space-y-0 rounded-lg border border-zinc-200 dark:border-zinc-800 p-4 shadow-sm bg-zinc-50/50 dark:bg-zinc-900/20"
+                  className="flex flex-row items-center space-x-3 space-y-0 rounded-lg border border-[var(--t-line)] p-4 shadow-sm bg-[var(--t-bg-2)]"
                 >
                   <Checkbox
                     id={`role-${rId}`}

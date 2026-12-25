@@ -190,11 +190,11 @@ export function AddMovieDialog({ onAdded }: AddMovieDialogProps) {
         <Button type="button">Add movie</Button>
       </DialogTrigger>
       <DialogContent className="max-h-[90vh] max-w-6xl gap-0 overflow-hidden p-0">
-        <DialogHeader className="border-b border-zinc-200 bg-[radial-gradient(circle_at_top_right,_rgba(245,158,11,0.18),_transparent_30%),linear-gradient(180deg,_rgba(255,255,255,0.98),_rgba(255,255,255,0.94))] p-6 pb-5 dark:border-zinc-800 dark:bg-[radial-gradient(circle_at_top_right,_rgba(245,158,11,0.16),_transparent_28%),linear-gradient(180deg,_rgba(24,24,27,0.98),_rgba(24,24,27,0.96))]">
+        <DialogHeader className="border-b border-[var(--t-line)] bg-[radial-gradient(circle_at_top_right,_rgba(245,158,11,0.18),_transparent_30%),linear-gradient(180deg,_rgba(255,255,255,0.98),_rgba(255,255,255,0.94))] p-6 pb-5 dark:bg-[radial-gradient(circle_at_top_right,_rgba(245,158,11,0.16),_transparent_28%),linear-gradient(180deg,_rgba(24,24,27,0.98),_rgba(24,24,27,0.96))]">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div className="space-y-2">
               <DialogTitle className="flex items-center gap-2 text-xl">
-                <Sparkles className="h-5 w-5 text-amber-500" />
+                <Sparkles className="h-5 w-5 text-[var(--t-warning)]" />
                 Add From Landlord Catalog
               </DialogTitle>
               <DialogDescription className="max-w-2xl text-sm leading-6">
@@ -203,13 +203,13 @@ export function AddMovieDialog({ onAdded }: AddMovieDialogProps) {
               </DialogDescription>
             </div>
             <div className="relative w-full lg:max-w-sm">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--t-muted)]" />
               <Input
                 placeholder="Search title or genre..."
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 disabled={loadingInitial}
-                className="h-11 border-zinc-300 bg-white/90 pl-9 shadow-sm dark:border-zinc-700 dark:bg-zinc-900/80"
+                className="h-11 border-[var(--t-line)] bg-[var(--t-surface)] pl-9 shadow-sm"
               />
             </div>
           </div>
@@ -217,7 +217,7 @@ export function AddMovieDialog({ onAdded }: AddMovieDialogProps) {
 
         <div
           ref={scrollRef}
-          className="min-h-0 max-h-[68vh] overflow-y-auto bg-zinc-50/70 p-6 dark:bg-zinc-950/40"
+          className="min-h-0 max-h-[68vh] overflow-y-auto bg-[var(--t-bg-2)] p-6"
         >
           {error ? (
             <p className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
@@ -230,17 +230,17 @@ export function AddMovieDialog({ onAdded }: AddMovieDialogProps) {
               {Array.from({ length: 6 }).map((_, index) => (
                 <div
                   key={index}
-                  className="h-64 animate-pulse rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900"
+                  className="h-64 animate-pulse rounded-[var(--t-radius)] border border-[var(--t-line)] bg-[var(--t-surface)]"
                 />
               ))}
             </div>
           ) : visibleMovies.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-zinc-300 bg-white/80 px-6 py-14 text-center dark:border-zinc-700 dark:bg-zinc-900/70">
-              <Clapperboard className="mx-auto mb-3 h-8 w-8 text-zinc-400" />
-              <p className="text-sm font-medium text-zinc-700 dark:text-zinc-200">
+            <div className="rounded-[var(--t-radius)] border border-dashed border-[var(--t-line)] bg-[var(--t-surface)] px-6 py-14 text-center">
+              <Clapperboard className="mx-auto mb-3 h-8 w-8 text-[var(--t-muted)]" />
+              <p className="text-sm font-medium text-[var(--t-ink)]">
                 No movies found.
               </p>
-              <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+              <p className="mt-1 text-sm text-[var(--t-muted)]">
                 Try another title or scroll to load more catalog pages.
               </p>
             </div>
@@ -249,9 +249,9 @@ export function AddMovieDialog({ onAdded }: AddMovieDialogProps) {
               {visibleMovies.map((movie) => (
                 <article
                   key={movie.id}
-                  className="group overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg dark:border-zinc-800 dark:bg-zinc-900"
+                  className="group overflow-hidden rounded-[var(--t-radius)] border border-[var(--t-line)] bg-[var(--t-surface)] shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg"
                 >
-                  <div className="relative h-40 overflow-hidden bg-zinc-200 dark:bg-zinc-800">
+                  <div className="relative h-40 overflow-hidden bg-[var(--t-bg-2)]">
                     {movie.backdrop_url ? (
                       <Image
                         src={movie.backdrop_url}
@@ -262,13 +262,13 @@ export function AddMovieDialog({ onAdded }: AddMovieDialogProps) {
                         unoptimized
                       />
                     ) : (
-                      <div className="flex h-full items-center justify-center bg-gradient-to-br from-zinc-200 via-zinc-100 to-white text-zinc-500 dark:from-zinc-900 dark:via-zinc-800 dark:to-zinc-900 dark:text-zinc-400">
+                      <div className="flex h-full items-center justify-center bg-[var(--t-bg-2)] text-[var(--t-muted)]">
                         <Clapperboard className="h-8 w-8" />
                       </div>
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
                     <div className="absolute bottom-3 left-3 right-3 flex items-end gap-3">
-                      <div className="relative h-20 w-14 shrink-0 overflow-hidden rounded-lg border border-white/20 bg-zinc-200 shadow-md">
+                      <div className="relative h-20 w-14 shrink-0 overflow-hidden rounded-lg border border-[var(--t-line-soft)] bg-[var(--t-bg-2)] shadow-md">
                         {movie.poster_url ? (
                           <Image
                             src={movie.poster_url}
@@ -279,7 +279,7 @@ export function AddMovieDialog({ onAdded }: AddMovieDialogProps) {
                             unoptimized
                           />
                         ) : (
-                          <div className="flex h-full items-center justify-center bg-zinc-300 text-zinc-600 dark:bg-zinc-700 dark:text-zinc-300">
+                          <div className="flex h-full items-center justify-center bg-[var(--t-bg-2)] text-[var(--t-muted)]">
                             <Clapperboard className="h-5 w-5" />
                           </div>
                         )}
@@ -303,44 +303,44 @@ export function AddMovieDialog({ onAdded }: AddMovieDialogProps) {
                           <Badge
                             key={genre}
                             variant="secondary"
-                            className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-[11px] font-medium text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
+                            className="rounded-full bg-[var(--t-bg-2)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--t-ink)]"
                           >
                             {genre}
                           </Badge>
                         ))}
                     </div>
 
-                    <div className="grid grid-cols-3 gap-2 text-xs text-zinc-600 dark:text-zinc-300">
-                      <div className="rounded-xl bg-zinc-50 px-3 py-2 dark:bg-zinc-800/70">
-                        <div className="flex items-center gap-1 text-zinc-400 dark:text-zinc-500">
+                    <div className="grid grid-cols-3 gap-2 text-xs text-[var(--t-muted)]">
+                      <div className="rounded-xl bg-[var(--t-bg-2)] px-3 py-2">
+                        <div className="flex items-center gap-1 text-[var(--t-muted)]">
                           <CalendarDays className="h-3.5 w-3.5" />
                           Release
                         </div>
-                        <p className="mt-1 font-medium text-zinc-900 dark:text-zinc-100">
+                        <p className="mt-1 font-medium text-[var(--t-ink)]">
                           {formatReleaseDate(movie.release_date)}
                         </p>
                       </div>
-                      <div className="rounded-xl bg-zinc-50 px-3 py-2 dark:bg-zinc-800/70">
-                        <div className="flex items-center gap-1 text-zinc-400 dark:text-zinc-500">
+                      <div className="rounded-xl bg-[var(--t-bg-2)] px-3 py-2">
+                        <div className="flex items-center gap-1 text-[var(--t-muted)]">
                           <Star className="h-3.5 w-3.5" />
                           Popularity
                         </div>
-                        <p className="mt-1 font-medium text-zinc-900 dark:text-zinc-100">
+                        <p className="mt-1 font-medium text-[var(--t-ink)]">
                           {formatPopularity(movie.popularity)}
                         </p>
                       </div>
-                      <div className="rounded-xl bg-zinc-50 px-3 py-2 dark:bg-zinc-800/70">
-                        <div className="flex items-center gap-1 text-zinc-400 dark:text-zinc-500">
+                      <div className="rounded-xl bg-[var(--t-bg-2)] px-3 py-2">
+                        <div className="flex items-center gap-1 text-[var(--t-muted)]">
                           <Languages className="h-3.5 w-3.5" />
                           Lang
                         </div>
-                        <p className="mt-1 font-medium uppercase text-zinc-900 dark:text-zinc-100">
+                        <p className="mt-1 font-medium uppercase text-[var(--t-ink)]">
                           {movie.language || "N/A"}
                         </p>
                       </div>
                     </div>
 
-                    <p className="line-clamp-4 min-h-[5rem] text-sm leading-6 text-zinc-600 dark:text-zinc-300">
+                    <p className="line-clamp-4 min-h-[5rem] text-sm leading-6 text-[var(--t-muted)]">
                       {movie.overview || "No overview available for this title."}
                     </p>
 
@@ -361,21 +361,21 @@ export function AddMovieDialog({ onAdded }: AddMovieDialogProps) {
           <div ref={sentinelRef} className="h-6" />
 
           {loadingMore ? (
-            <p className="pt-2 text-center text-sm text-zinc-500">
+            <p className="pt-2 text-center text-sm text-[var(--t-muted)]">
               Loading more movies...
             </p>
           ) : hasMore ? (
-            <p className="pt-2 text-center text-sm text-zinc-500">
+            <p className="pt-2 text-center text-sm text-[var(--t-muted)]">
               Scroll to load more movies
             </p>
           ) : visibleMovies.length > 0 ? (
-            <p className="pt-2 text-center text-sm text-zinc-500">
+            <p className="pt-2 text-center text-sm text-[var(--t-muted)]">
               End of catalog
             </p>
           ) : null}
         </div>
 
-        <DialogFooter className="border-t border-zinc-200 bg-white px-6 py-4 dark:border-zinc-800 dark:bg-zinc-950">
+        <DialogFooter className="border-t border-[var(--t-line)] bg-[var(--t-surface)] px-6 py-4">
           <Button type="button" variant="outline" onClick={() => setOpen(false)}>
             Close
           </Button>

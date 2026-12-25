@@ -14,7 +14,7 @@ export default function DashboardLoading() {
           <Skeleton className="h-10 w-64 max-w-full" />
           <Skeleton className="h-4 w-80 max-w-full" />
         </div>
-        <Skeleton className="h-11 w-36 rounded-2xl" />
+        <Skeleton className="h-11 w-36 rounded-[var(--t-radius)]" />
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">

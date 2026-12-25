@@ -134,26 +134,26 @@ function ShowtimeDateTimeField({
   const parts = useMemo(() => splitLocalDateTime(value), [value]);
 
   return (
-    <div className="space-y-3 rounded-2xl border border-zinc-200 bg-zinc-50/80 p-4 dark:border-zinc-800 dark:bg-zinc-900/60">
+    <div className="space-y-3 rounded-[var(--t-radius)] border border-[var(--t-line)] bg-[var(--t-bg-2)] p-4">
       <div className="flex items-start justify-between gap-3">
         <div>
           <Label className="text-sm font-medium">{label}</Label>
-          <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="mt-1 text-xs text-[var(--t-muted)]">
             Choose the screening day first, then lock the exact showtime.
           </p>
         </div>
-        <div className="rounded-full bg-amber-100 p-2 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300">
+        <div className="rounded-full bg-[var(--accent-soft)] p-2 text-[var(--t-warning)]">
           <Sparkles className="h-4 w-4" />
         </div>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor={`${idPrefix}-date`} className="text-xs text-zinc-500">
+          <Label htmlFor={`${idPrefix}-date`} className="text-xs text-[var(--t-muted)]">
             Date
           </Label>
           <div className="relative">
-            <CalendarDays className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
+            <CalendarDays className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--t-muted)]" />
             <Input
               id={`${idPrefix}-date`}
               type="date"
@@ -161,17 +161,17 @@ function ShowtimeDateTimeField({
               onChange={(event) =>
                 onChange(mergeLocalDateTime(event.target.value, parts.time))
               }
-              className="h-11 bg-white pl-9 dark:bg-zinc-950"
+              className="h-11 bg-[var(--t-surface)] pl-9"
               required
             />
           </div>
         </div>
         <div className="space-y-2">
-          <Label htmlFor={`${idPrefix}-time`} className="text-xs text-zinc-500">
+          <Label htmlFor={`${idPrefix}-time`} className="text-xs text-[var(--t-muted)]">
             Time
           </Label>
           <div className="relative">
-            <Clock3 className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
+            <Clock3 className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--t-muted)]" />
             <Input
               id={`${idPrefix}-time`}
               type="time"
@@ -180,7 +180,7 @@ function ShowtimeDateTimeField({
               onChange={(event) =>
                 onChange(mergeLocalDateTime(parts.date, event.target.value))
               }
-              className="h-11 bg-white pl-9 dark:bg-zinc-950"
+              className="h-11 bg-[var(--t-surface)] pl-9"
               required
             />
           </div>
@@ -188,7 +188,7 @@ function ShowtimeDateTimeField({
       </div>
 
       <div className="space-y-2">
-        <Label className="text-xs text-zinc-500">Quick times</Label>
+        <Label className="text-xs text-[var(--t-muted)]">Quick times</Label>
         <div className="flex flex-wrap gap-2">
           {showtimeTimePresets.map((preset) => (
             <Button
@@ -206,7 +206,7 @@ function ShowtimeDateTimeField({
         </div>
       </div>
 
-      <div className="rounded-xl border border-dashed border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-700 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200">
+      <div className="rounded-xl border border-dashed border-[var(--t-line)] bg-[var(--t-surface)] px-3 py-2 text-sm text-[var(--t-ink)]">
         <span className="font-medium">Scheduled for:</span>{" "}
         {formatLocalPreview(value)}
       </div>
@@ -420,7 +420,7 @@ export default function ShowtimesPage() {
           <h1 className="mt-2 text-3xl font-semibold tracking-tight">
             Showtimes
           </h1>
-          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="mt-2 text-sm text-[var(--t-muted)]">
             Linked movie, hall, tier, start-time, and offer records for each
             screening.
           </p>
@@ -779,7 +779,7 @@ export default function ShowtimesPage() {
                 <DialogTitle>Set showtime offer</DialogTitle>
               </DialogHeader>
               <div className="grid gap-4 py-4">
-                <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-4 text-sm dark:border-zinc-800 dark:bg-zinc-900/60">
+                <div className="rounded-[var(--t-radius)] border border-[var(--t-line)] bg-[var(--t-bg-2)] p-4 text-sm">
                   {movieTitleById.get(offerTarget.movie_id) ?? "Selected showtime"}{" "}
                   on {formatLocalPreview(toLocalInput(offerTarget.start_time))}
                 </div>

@@ -46,7 +46,7 @@ export default function MovieDetailPage() {
   }, [load]);
 
   if (loading) {
-    return <p className="text-sm text-zinc-500">Loading…</p>;
+    return <p className="text-sm text-[var(--t-muted)]">Loading…</p>;
   }
 
   if (error || !movie) {
@@ -71,7 +71,7 @@ export default function MovieDetailPage() {
         <div>
           <Link
             href="/dashboard/movies"
-            className="text-sm text-zinc-600 underline-offset-4 hover:underline dark:text-zinc-400"
+            className="text-sm text-[var(--t-muted)] underline-offset-4 hover:underline"
           >
             ← Movies
           </Link>
@@ -83,7 +83,7 @@ export default function MovieDetailPage() {
           </div>
         </div>
         {movie.poster_url ? (
-          <div className="relative h-52 w-36 shrink-0 overflow-hidden rounded-lg border border-zinc-200 shadow-sm dark:border-zinc-700">
+          <div className="relative h-52 w-36 shrink-0 overflow-hidden rounded-lg border border-[var(--t-line)] shadow-sm">
             <Image
               src={movie.poster_url}
               alt={movie.title}
@@ -102,13 +102,13 @@ export default function MovieDetailPage() {
             <CardTitle className="text-base">Landlord details</CardTitle>
           </CardHeader>
           <CardContent>
-            <pre className="max-h-80 overflow-auto rounded-md bg-zinc-100 p-4 text-xs dark:bg-zinc-900">
+            <pre className="max-h-80 overflow-auto rounded-md bg-[var(--t-bg-2)] p-4 text-xs">
               {JSON.stringify(movie.landlord_details, null, 2)}
             </pre>
           </CardContent>
         </Card>
       ) : (
-        <p className="text-sm text-zinc-500">No landlord details on record.</p>
+        <p className="text-sm text-[var(--t-muted)]">No landlord details on record.</p>
       )}
     </div>
   );

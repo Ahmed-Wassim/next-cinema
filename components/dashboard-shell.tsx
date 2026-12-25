@@ -9,6 +9,7 @@ import { usePathname } from "next/navigation";
 
 import { DashboardNav } from "@/components/dashboard-nav";
 import { LogoutButton } from "@/components/logout-button";
+import { useTenantTheme } from "@/components/tenant-theme-provider";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -23,6 +24,7 @@ const sectionLabels: Record<string, string> = {
 };
 
 export function DashboardShell({ children }: { children: ReactNode }) {
+  const { cinema_name } = useTenantTheme();
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
@@ -63,7 +65,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
         <div className="flex items-center justify-between border-b border-[var(--panel-border)] px-5 py-5">
           <div className={cn("min-w-0", collapsed && "sr-only")}>
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[var(--accent)]/70">
-              Lumière
+              {cinema_name}
             </p>
             <h1 className="font-display mt-2 text-lg font-semibold text-[var(--text-primary)]">
               Dashboard
@@ -93,7 +95,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
         <div className="border-t border-[var(--panel-border)] p-4">
           <div className="dashboard-sidebar-card rounded-lg p-4">
             <div className="mb-3 flex items-center gap-3">
-              <div className="rounded-2xl bg-[color:var(--accent)]/15 p-2 text-[color:var(--accent)]">
+              <div className="rounded-[var(--t-radius)] bg-[color:var(--accent)]/15 p-2 text-[color:var(--accent)]">
                 <Sparkles className="h-4 w-4" />
               </div>
               {!collapsed ? (
@@ -126,7 +128,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
             <div className="flex items-center justify-between border-b border-[var(--panel-border)] px-5 py-5">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[var(--accent)]/70">
-                  Lumière
+                  {cinema_name}
                 </p>
                 <h1 className="font-display mt-2 text-lg font-semibold text-[var(--text-primary)]">
                   Dashboard

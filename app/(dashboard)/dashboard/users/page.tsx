@@ -88,7 +88,7 @@ export default function UsersPage() {
             Administration
           </p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight">Users</h1>
-          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="mt-2 text-sm text-[var(--t-muted)]">
             Create staff profiles and bind them to functional roles securely.
           </p>
         </div>
@@ -164,14 +164,14 @@ export default function UsersPage() {
                           {user.roles.map((r) => (
                             <span
                               key={r.id}
-                              className="px-2 py-0.5 text-xs rounded-full bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300 font-medium whitespace-nowrap"
+                              className="px-2 py-0.5 text-xs rounded-full bg-[var(--t-bg-2)] text-[var(--t-muted)] font-medium whitespace-nowrap"
                             >
                               {r.name}
                             </span>
                           ))}
                         </div>
                       ) : (
-                        <span className="text-zinc-400 text-sm italic">None</span>
+                        <span className="text-[var(--t-muted)] text-sm italic">None</span>
                       )}
                     </TableCell>
                     <TableCell>

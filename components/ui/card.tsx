@@ -6,7 +6,7 @@ function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
       className={cn(
-        "rounded-[18px] border border-[var(--panel-border)] bg-[var(--card)] text-[var(--text-primary)] shadow-[var(--card-shadow)]",
+        "rounded-[var(--t-radius)] border-[length:var(--t-border-w)] border-[var(--t-line)] bg-[var(--t-surface)] text-[var(--t-ink)] shadow-[var(--t-shadow)] [backdrop-filter:var(--t-backdrop)]",
         className,
       )}
       {...props}
@@ -29,7 +29,7 @@ function CardTitle({
 }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
-      className={cn("font-semibold leading-none tracking-tight", className)}
+      className={cn("font-display font-semibold leading-none tracking-[var(--t-heading-tracking)] [text-transform:var(--t-heading-transform)]", className)}
       {...props}
     />
   );
@@ -41,7 +41,7 @@ function CardDescription({
 }: React.HTMLAttributes<HTMLParagraphElement>) {
   return (
     <p
-      className={cn("text-sm leading-6 text-[var(--text-secondary)]", className)}
+      className={cn("text-sm leading-6 text-[var(--t-muted)]", className)}
       {...props}
     />
   );

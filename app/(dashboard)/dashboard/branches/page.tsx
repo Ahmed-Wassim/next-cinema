@@ -202,7 +202,7 @@ export default function BranchesPage() {
             Network
           </p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight">Branches</h1>
-          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="mt-2 text-sm text-[var(--t-muted)]">
             Location management with clearer editing, richer spacing, and faster scanning.
           </p>
         </div>

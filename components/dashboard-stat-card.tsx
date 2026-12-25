@@ -60,7 +60,7 @@ export function DashboardStatCard({
                 {value}
               </motion.p>
             </div>
-            <div className="rounded-2xl border border-[var(--panel-border)] bg-[var(--accent-soft)] p-3">
+            <div className="rounded-[var(--t-radius)] border border-[var(--panel-border)] bg-[var(--accent-soft)] p-3">
               <Icon className="h-5 w-5" />
             </div>
           </div>
@@ -73,7 +73,7 @@ export function DashboardStatCard({
                 <span>Completion</span>
                 <span>{Math.round(progress)}%</span>
               </div>
-              <div className="h-2 overflow-hidden rounded-full bg-white/10">
+              <div className="h-2 overflow-hidden rounded-full bg-[var(--t-bg-2)]">
                 <motion.div
                   initial={{ width: 0 }}
                   animate={{ width: `${Math.max(0, Math.min(progress, 100))}%` }}

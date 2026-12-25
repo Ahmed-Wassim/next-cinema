@@ -70,7 +70,7 @@ export default function CreateRolePage() {
     <div className="dashboard-content-grid max-w-4xl mx-auto">
       <div>
         <h1 className="text-3xl font-semibold tracking-tight">Create Role</h1>
-        <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="mt-2 text-sm text-[var(--t-muted)]">
           Construct a new security policy group and assign permissions.
         </p>
       </div>

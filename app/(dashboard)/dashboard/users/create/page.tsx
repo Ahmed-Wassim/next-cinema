@@ -64,7 +64,7 @@ export default function CreateUserPage() {
     <div className="dashboard-content-grid max-w-2xl mx-auto">
       <div>
         <h1 className="text-3xl font-semibold tracking-tight">Register Team Member</h1>
-        <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="mt-2 text-sm text-[var(--t-muted)]">
           Create an administrative account and bind it to specific roles.
         </p>
       </div>

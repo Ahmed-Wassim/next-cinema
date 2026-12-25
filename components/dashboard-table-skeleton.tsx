@@ -31,7 +31,7 @@ export function DashboardTableSkeleton({
           {Array.from({ length: rows }).map((_, rowIndex) => (
             <div
               key={`row-${rowIndex}`}
-              className="grid gap-3 rounded-2xl border border-white/5 p-3"
+              className="grid gap-3 rounded-[var(--t-radius)] border border-[var(--t-line-soft)] p-3"
               style={{
                 gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
               }}
