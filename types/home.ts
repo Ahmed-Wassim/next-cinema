@@ -132,6 +132,7 @@ export interface BookingConfirmation {
   payment?: {
     transaction_ref?: string;
     gateway?: string;
+    status?: string;
   };
   movie?: Pick<HomeMovie, "title" | "poster">;
   showtime?: {

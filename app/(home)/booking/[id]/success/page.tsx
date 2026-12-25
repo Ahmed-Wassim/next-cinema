@@ -6,10 +6,12 @@ import { useEffect, useState } from "react";
 import {
   ArrowLeft,
   CheckCircle2,
+  Clock3,
   Download,
   Loader2,
   Sparkles,
   Ticket,
+  XCircle,
 } from "lucide-react";
 
 import { TicketCard } from "@/components/home/TicketCard";
@@ -22,26 +24,72 @@ interface Props {
 
 export default function BookingSuccessPage({ params }: Props) {
   const [booking, setBooking] = useState<BookingConfirmation | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
+  const [result, setResult] = useState<"checking" | "success" | "failed" | "pending" | "unavailable" | "not-found">("checking");
+  const [retryKey, setRetryKey] = useState(0);
 
   useEffect(() => {
-    const fetchBooking = async () => {
+    let active = true;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    const checkPayment = async () => {
+      const startedAt = Date.now();
+      let latest: BookingConfirmation | null = null;
+
       try {
         const { id } = await params;
-        const res = await getBookingConfirmation(id);
-        setBooking(res.data?.data);
+
+        while (active && Date.now() - startedAt < 30_000) {
+          try {
+            const res = await getBookingConfirmation(id);
+            latest = res.data?.data ?? null;
+
+            if (latest) {
+              setBooking(latest);
+              const paymentStatus = latest.payment?.status?.toLowerCase();
+              const bookingStatus = latest.status.toLowerCase();
+
+              if (paymentStatus === "success" || bookingStatus === "paid") {
+                setResult("success");
+                return;
+              }
+
+              if (paymentStatus === "failed") {
+                setResult("failed");
+                return;
+              }
+            }
+          } catch (error) {
+            const status = (error as { response?: { status?: number } }).response?.status;
+            if (status === 404) {
+              setResult("not-found");
+              return;
+            }
+          }
+
+          if (Date.now() - startedAt >= 30_000) break;
+          await new Promise<void>((resolve) => {
+            timer = setTimeout(resolve, 2_000);
+          });
+        }
+
+        if (active) setResult(latest ? "pending" : "unavailable");
       } catch {
-        setError(true);
-      } finally {
-        setLoading(false);
+        if (active) setResult("unavailable");
       }
     };
 
-    void fetchBooking();
-  }, [params]);
+    void checkPayment();
+    return () => {
+      active = false;
+      if (timer) clearTimeout(timer);
+    };
+  }, [params, retryKey]);
 
-  if (loading) {
+  if (result === "not-found") {
+    notFound();
+  }
+
+  if (result === "checking") {
     return (
       <div className="flex min-h-[70vh] items-center justify-center px-4 py-12">
         <div className="w-full max-w-md rounded-[var(--t-radius)] border-[length:var(--t-border-w)] border-[var(--t-line)] bg-[var(--t-surface)] p-10 text-center shadow-[var(--t-shadow)]">
@@ -49,23 +97,70 @@ export default function BookingSuccessPage({ params }: Props) {
             <Loader2 className="h-6 w-6 animate-spin" />
           </div>
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--t-accent)]">
-            Confirming Booking
+            Checking payment
           </p>
           <h1 className="font-display mt-3 text-2xl font-bold text-[var(--t-ink)]">
-            Finalizing your ticket details
+            Waiting for confirmation
           </h1>
           <p className="mt-2 text-sm leading-6 text-[var(--t-muted)]">
-            We&apos;re fetching your receipt, seat details, and payment status.
+            We’re checking the payment result. Please don’t pay again while we check.
           </p>
         </div>
       </div>
     );
   }
 
-  if (error || !booking) {
-    notFound();
+  if (result !== "success") {
+    const failed = result === "failed";
+    const pending = result === "pending";
+
+    return (
+      <div className="flex min-h-[70vh] items-center justify-center px-4 py-12">
+        <div className="w-full max-w-md rounded-[var(--t-radius)] border-[length:var(--t-border-w)] border-[var(--t-line)] bg-[var(--t-surface)] p-10 text-center shadow-[var(--t-shadow)]">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[var(--t-accent)]">
+            {failed ? <XCircle className="h-6 w-6" /> : <Clock3 className="h-6 w-6" />}
+          </div>
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--t-accent)]">
+            {failed ? "Payment failed" : pending ? "Payment pending" : "Payment status unavailable"}
+          </p>
+          <h1 className="font-display mt-3 text-2xl font-bold text-[var(--t-ink)]">
+            {failed
+              ? "This booking wasn’t paid."
+              : pending
+                ? "We’re still waiting for confirmation."
+                : "We can’t check the payment yet."}
+          </h1>
+          <p className="mt-2 text-sm leading-6 text-[var(--t-muted)]">
+            {failed
+              ? "The payment provider marked this payment as failed. No ticket was issued."
+              : "Check again in a moment. Don’t start another payment until this result is confirmed."}
+          </p>
+          {failed ? (
+            <Link
+              href="/movies"
+              className="mt-6 inline-flex items-center gap-2 rounded-[var(--t-radius-btn)] border-[length:var(--t-border-w)] border-[var(--t-accent)] bg-[var(--t-accent)] px-5 py-3 text-sm font-semibold text-[var(--t-accent-ink)] shadow-[var(--t-shadow-btn)] transition hover:opacity-90"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Browse Movies
+            </Link>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                setResult("checking");
+                setRetryKey((key) => key + 1);
+              }}
+              className="mt-6 inline-flex items-center gap-2 rounded-[var(--t-radius-btn)] border-[length:var(--t-border-w)] border-[var(--t-accent)] bg-[var(--t-accent)] px-5 py-3 text-sm font-semibold text-[var(--t-accent-ink)] shadow-[var(--t-shadow-btn)] transition hover:opacity-90"
+            >
+              Check again
+            </button>
+          )}
+        </div>
+      </div>
+    );
   }
 
+  if (!booking) notFound();
   const movieTitle = booking.movie?.title ?? "Your Movie";
   const branch = booking.showtime?.branch;
   const hall = booking.showtime?.hall;
