@@ -3,7 +3,8 @@
 import type { CSSProperties, ReactNode } from "react";
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, PanelLeftClose, PanelLeftOpen, Sparkles } from "lucide-react";
+import { ArrowUpRight, Menu, PanelLeftClose, PanelLeftOpen, Sparkles } from "lucide-react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { DashboardNav } from "@/components/dashboard-nav";
@@ -12,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const sectionLabels: Record<string, string> = {
+  dashboard: "Overview",
   branches: "Branches",
   halls: "Halls",
   "price-tiers": "Price tiers",
@@ -33,12 +35,6 @@ export function DashboardShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="dashboard-shell relative flex flex-1 bg-transparent">
-      <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute left-[-12%] top-10 h-64 w-64 rounded-full bg-[color:var(--primary)]/12 blur-3xl" />
-        <div className="absolute right-[-10%] top-24 h-72 w-72 rounded-full bg-[color:var(--secondary)]/10 blur-3xl" />
-        <div className="absolute bottom-[-8%] right-[12%] h-72 w-72 rounded-full bg-[color:var(--accent)]/8 blur-3xl" />
-      </div>
-
       <AnimatePresence>
         {mobileOpen ? (
           <motion.button
@@ -60,16 +56,16 @@ export function DashboardShell({ children }: { children: ReactNode }) {
         }}
         transition={{ type: "spring", stiffness: 240, damping: 26 }}
         className={cn(
-          "dashboard-sidebar fixed inset-y-4 left-4 z-50 hidden flex-col overflow-hidden rounded-[28px] md:flex",
+          "dashboard-sidebar fixed inset-y-4 left-4 z-50 hidden flex-col overflow-hidden rounded-xl md:flex",
           collapsed ? "items-center" : "items-stretch",
         )}
       >
-        <div className="flex items-center justify-between border-b border-white/10 px-5 py-5">
+        <div className="flex items-center justify-between border-b border-[var(--panel-border)] px-5 py-5">
           <div className={cn("min-w-0", collapsed && "sr-only")}>
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-indigo-200/55">
-              Cinema OS
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[var(--accent)]/70">
+              Lumière
             </p>
-            <h1 className="mt-2 text-lg font-semibold text-white">
+            <h1 className="font-display mt-2 text-lg font-semibold text-[var(--text-primary)]">
               Dashboard
             </h1>
           </div>
@@ -94,19 +90,19 @@ export function DashboardShell({ children }: { children: ReactNode }) {
           <DashboardNav collapsed={collapsed} />
         </div>
 
-        <div className="border-t border-white/10 p-4">
-          <div className="dashboard-sidebar-card rounded-3xl p-4">
+        <div className="border-t border-[var(--panel-border)] p-4">
+          <div className="dashboard-sidebar-card rounded-lg p-4">
             <div className="mb-3 flex items-center gap-3">
               <div className="rounded-2xl bg-[color:var(--accent)]/15 p-2 text-[color:var(--accent)]">
                 <Sparkles className="h-4 w-4" />
               </div>
               {!collapsed ? (
                 <div>
-                  <p className="text-sm font-semibold text-white">
+                  <p className="text-sm font-semibold text-[var(--text-primary)]">
                     Live workspace
                   </p>
-                  <p className="text-xs text-indigo-100/55">
-                    Motion, metrics, and quick actions.
+                  <p className="text-xs text-[var(--text-secondary)]">
+                    Your cinema, at a glance.
                   </p>
                 </div>
               ) : null}
@@ -125,14 +121,14 @@ export function DashboardShell({ children }: { children: ReactNode }) {
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: -320, opacity: 0.8 }}
             transition={{ type: "spring", stiffness: 260, damping: 26 }}
-            className="dashboard-sidebar fixed inset-y-4 left-4 z-50 flex w-[min(84vw,20rem)] flex-col overflow-hidden rounded-[28px] md:hidden"
+            className="dashboard-sidebar fixed inset-y-4 left-4 z-50 flex w-[min(84vw,20rem)] flex-col overflow-hidden rounded-xl md:hidden"
           >
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-5">
+            <div className="flex items-center justify-between border-b border-[var(--panel-border)] px-5 py-5">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-indigo-200/55">
-                  Cinema OS
+                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[var(--accent)]/70">
+                  Lumière
                 </p>
-                <h1 className="mt-2 text-lg font-semibold text-white">
+                <h1 className="font-display mt-2 text-lg font-semibold text-[var(--text-primary)]">
                   Dashboard
                 </h1>
               </div>
@@ -149,7 +145,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
             <div className="flex-1 overflow-y-auto px-3 py-4">
               <DashboardNav onNavigate={() => setMobileOpen(false)} />
             </div>
-            <div className="border-t border-white/10 p-4">
+            <div className="border-t border-[var(--panel-border)] p-4">
               <LogoutButton />
             </div>
           </motion.aside>
@@ -165,7 +161,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
         }
       >
         <header className="sticky top-0 z-30 px-4 pt-4 md:px-6">
-          <div className="cinema-surface flex items-center justify-between gap-3 rounded-[24px] px-4 py-4 md:px-6">
+          <div className="cinema-surface flex items-center justify-between gap-3 rounded-lg px-4 py-4 md:px-6">
             <div className="flex min-w-0 items-center gap-3">
               <Button
                 type="button"
@@ -178,21 +174,22 @@ export function DashboardShell({ children }: { children: ReactNode }) {
                 <Menu className="h-4 w-4" />
               </Button>
               <div className="min-w-0">
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-zinc-500">
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--text-muted)]">
                   Current workspace
                 </p>
-                <h2 className="truncate text-lg font-semibold text-zinc-950 dark:text-white md:text-xl">
+                <h2 className="font-display truncate text-lg font-semibold text-[var(--text-primary)] md:text-xl">
                   {currentSection}
                 </h2>
               </div>
             </div>
             <div className="hidden items-center gap-3 sm:flex">
-              <div className="rounded-full border border-white/10 bg-white/70 px-3 py-1.5 text-xs font-medium text-zinc-600 shadow-sm dark:bg-white/5 dark:text-zinc-300">
-                Primary: Indigo
-              </div>
-              <div className="rounded-full border border-white/10 bg-white/70 px-3 py-1.5 text-xs font-medium text-zinc-600 shadow-sm dark:bg-white/5 dark:text-zinc-300">
-                Accent: Amber
-              </div>
+              <Link
+                href="/movies"
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)]/50 hover:text-[var(--accent)]"
+              >
+                View booking site
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </header>

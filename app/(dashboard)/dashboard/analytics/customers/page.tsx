@@ -2,14 +2,19 @@
 
 import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { fetchCustomers, fetchReturning } from "@/lib/analytics-api";
+import {
+  fetchCustomers,
+  fetchReturning,
+  type AnalyticsCustomer,
+  type AnalyticsReturning,
+} from "@/lib/analytics-api";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, PieChart, Pie, Legend } from "recharts";
 
-const COLORS = ['var(--primary)', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6'];
+const COLORS = ['var(--accent)', 'var(--accent-2)', 'var(--success)', 'var(--info)', 'var(--secondary)'];
 
 export default function AnalyticsCustomersPage() {
-  const [customers, setCustomers] = useState<any[]>([]);
-  const [returning, setReturning] = useState<any>(null);
+  const [customers, setCustomers] = useState<AnalyticsCustomer[]>([]);
+  const [returning, setReturning] = useState<AnalyticsReturning | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -19,7 +24,7 @@ export default function AnalyticsCustomersPage() {
           fetchCustomers(),
           fetchReturning()
         ]);
-        setCustomers(Array.isArray(custRes) ? custRes : []);
+        setCustomers(custRes);
         setReturning(retRes);
       } catch (err) {
         console.error("Failed to load customers", err);
@@ -46,28 +51,28 @@ export default function AnalyticsCustomersPage() {
   return (
     <div className="space-y-6">
       <div>
-         <h2 className="text-2xl font-bold tracking-tight text-white">Customer Insights</h2>
-         <p className="text-zinc-400">Analyze individual customer spending behavior.</p>
+         <h2 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">Customer Insights</h2>
+         <p className="text-[var(--text-secondary)]">Analyze individual customer spending behavior.</p>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-        <Card className="col-span-4 bg-zinc-900 border-zinc-800 text-zinc-100">
+        <Card className="col-span-4 bg-[var(--card)] border-[var(--border)] text-[var(--text-primary)]">
           <CardHeader>
              <CardTitle>Top Spenders (Total Spent)</CardTitle>
           </CardHeader>
           <CardContent>
              {loading ? (
-                <div className="h-[300px] flex items-center justify-center text-zinc-500">Loading chart...</div>
+                <div className="h-[300px] flex items-center justify-center text-[var(--text-muted)]">Loading chart...</div>
              ) : topSpendersData.length > 0 ? (
                 <div className="h-[300px] w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={topSpendersData} layout="vertical" margin={{ top: 10, right: 10, left: 10, bottom: 0 }}>
-                      <CartesianGrid strokeDasharray="3 3" horizontal={true} vertical={false} stroke="rgba(255,255,255,0.05)" />
-                      <XAxis type="number" stroke="rgba(255,255,255,0.4)" fontSize={12} tickFormatter={(val) => `$${val}`} />
-                      <YAxis type="category" dataKey="name" stroke="rgba(255,255,255,0.4)" fontSize={12} width={80} />
+                      <CartesianGrid strokeDasharray="3 3" horizontal={true} vertical={false} stroke="var(--border)" />
+                      <XAxis type="number" stroke="var(--text-muted)" fontSize={12} tickFormatter={(val) => `$${val}`} />
+                      <YAxis type="category" dataKey="name" stroke="var(--text-muted)" fontSize={12} width={80} />
                       <Tooltip 
                          cursor={{ fill: 'rgba(255,255,255,0.02)' }}
-                         contentStyle={{ backgroundColor: '#18181b', borderColor: '#27272a', color: '#fff', borderRadius: '8px' }}
+                         contentStyle={{ backgroundColor: 'var(--bg-secondary)', borderColor: 'var(--border)', color: 'var(--text-primary)', borderRadius: 0 }}
                          itemStyle={{ color: 'var(--primary)' }}
                       />
                       <Bar dataKey="spent" radius={[0, 4, 4, 0]} barSize={20}>
@@ -79,18 +84,18 @@ export default function AnalyticsCustomersPage() {
                   </ResponsiveContainer>
                 </div>
              ) : (
-                <div className="h-[300px] flex items-center justify-center text-zinc-500 text-sm">No spender data available</div>
+                <div className="h-[300px] flex items-center justify-center text-[var(--text-muted)] text-sm">No spender data available</div>
              )}
           </CardContent>
         </Card>
 
-        <Card className="col-span-3 bg-zinc-900 border-zinc-800 text-zinc-100">
+        <Card className="col-span-3 bg-[var(--card)] border-[var(--border)] text-[var(--text-primary)]">
           <CardHeader>
              <CardTitle>Retention Ratio</CardTitle>
           </CardHeader>
           <CardContent>
              {loading ? (
-                <div className="h-[300px] flex items-center justify-center text-zinc-500">Loading ratio...</div>
+                <div className="h-[300px] flex items-center justify-center text-[var(--text-muted)]">Loading ratio...</div>
              ) : retentionData.length > 0 && retentionData.some(d => d.value > 0) ? (
                 <div className="h-[300px] w-full flex items-center justify-center">
                   <ResponsiveContainer width="100%" height="100%">
@@ -106,44 +111,44 @@ export default function AnalyticsCustomersPage() {
                         stroke="none"
                       >
                         {retentionData.map((entry, index) => (
-                          <Cell key={`cell-${index}`} fill={index === 0 ? '#3b82f6' : 'var(--primary)'} />
+                          <Cell key={`cell-${index}`} fill={index === 0 ? 'var(--info)' : 'var(--accent)'} />
                         ))}
                       </Pie>
                       <Tooltip 
-                         contentStyle={{ backgroundColor: '#18181b', borderColor: '#27272a', color: '#fff', borderRadius: '8px' }}
-                         itemStyle={{ color: '#fff' }}
+                         contentStyle={{ backgroundColor: 'var(--bg-secondary)', borderColor: 'var(--border)', color: 'var(--text-primary)', borderRadius: 0 }}
+                         itemStyle={{ color: 'var(--text-primary)' }}
                       />
                       <Legend verticalAlign="bottom" height={36} wrapperStyle={{ fontSize: '12px' }}/>
                     </PieChart>
                   </ResponsiveContainer>
                 </div>
              ) : (
-                <div className="h-[300px] flex items-center justify-center text-zinc-500 text-sm">No retention data available</div>
+                <div className="h-[300px] flex items-center justify-center text-[var(--text-muted)] text-sm">No retention data available</div>
              )}
           </CardContent>
         </Card>
       </div>
 
-      <Card className="bg-zinc-900 border-zinc-800 text-zinc-100">
+      <Card className="bg-[var(--card)] border-[var(--border)] text-[var(--text-primary)]">
          <CardHeader>
            <CardTitle>Spender Ledger</CardTitle>
          </CardHeader>
          <CardContent>
             {loading ? (
-               <div className="h-[200px] flex items-center justify-center text-zinc-500">Loading customers...</div>
+               <div className="h-[200px] flex items-center justify-center text-[var(--text-muted)]">Loading customers...</div>
             ) : (
                <div className="relative w-full overflow-auto">
                  <table className="w-full caption-bottom text-sm text-left">
-                   <thead className="[&_tr]:border-b [&_tr]:border-zinc-800">
-                     <tr className="border-b transition-colors hover:bg-white/5 data-[state=selected]:bg-zinc-800">
-                       <th className="h-10 px-4 align-middle font-medium text-zinc-400">Customer ID</th>
-                       <th className="h-10 px-4 align-middle font-medium text-zinc-400">Total Bookings</th>
-                       <th className="h-10 px-4 align-middle font-medium text-zinc-400 text-right">Total Spent</th>
+                   <thead className="[&_tr]:border-b [&_tr]:border-[var(--border)]">
+                     <tr className="border-b border-[var(--border)] transition-colors hover:bg-[var(--accent-soft)]">
+                       <th className="h-10 px-4 align-middle font-medium text-[var(--text-muted)]">Customer ID</th>
+                       <th className="h-10 px-4 align-middle font-medium text-[var(--text-muted)]">Total Bookings</th>
+                       <th className="h-10 px-4 align-middle font-medium text-[var(--text-muted)] text-right">Total Spent</th>
                      </tr>
                    </thead>
                    <tbody className="[&_tr:last-child]:border-0">
                      {[...customers].sort((a, b) => b.total_spent - a.total_spent).map((customer) => (
-                       <tr key={customer._id} className="border-b border-zinc-800 transition-colors hover:bg-white/5">
+                       <tr key={customer._id} className="border-b border-[var(--border)] transition-colors hover:bg-[var(--accent-soft)]">
                          <td className="p-4 align-middle font-medium">#{customer._id}</td>
                          <td className="p-4 align-middle">{customer.total_bookings} tickets</td>
                          <td className="p-4 align-middle text-right font-bold text-[color:var(--primary)]">{formatCurrency(customer.total_spent)}</td>
@@ -151,7 +156,7 @@ export default function AnalyticsCustomersPage() {
                      ))}
                    </tbody>
                  </table>
-                 {customers.length === 0 && <div className="text-center py-6 text-zinc-500">No customers found</div>}
+                 {customers.length === 0 && <div className="text-center py-6 text-[var(--text-muted)]">No customers found</div>}
                </div>
             )}
          </CardContent>

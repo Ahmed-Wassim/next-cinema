@@ -38,10 +38,10 @@ export function AnalyticsNav({ collapsed, onNavigate, horizontal }: AnalyticsNav
             href={item.href}
             onClick={onNavigate}
             className={cn(
-              "group flex items-center rounded-2xl px-3 py-2.5 text-sm font-medium transition-all duration-300",
+              "group flex items-center rounded-md px-3 py-2.5 text-sm font-medium transition-colors duration-200",
               isActive
-                ? "bg-[color:var(--primary)]/15 text-white"
-                : "text-zinc-400 hover:bg-white/5 hover:text-white",
+                ? "bg-[var(--accent-soft)] text-[var(--text-primary)] ring-1 ring-inset ring-[var(--accent)]/30"
+                : "text-[var(--text-secondary)] hover:bg-[var(--bg-tertiary)] hover:text-[var(--text-primary)]",
               collapsed && !horizontal && "justify-center px-0",
               horizontal && "whitespace-nowrap px-4"
             )}
@@ -49,8 +49,8 @@ export function AnalyticsNav({ collapsed, onNavigate, horizontal }: AnalyticsNav
           >
             <Icon
               className={cn(
-                "h-5 w-5 shrink-0 transition-transform duration-300 group-hover:scale-110",
-                isActive ? "text-[color:var(--primary)]" : "text-zinc-500",
+                "h-5 w-5 shrink-0",
+                isActive ? "text-[color:var(--accent)]" : "text-[var(--text-muted)]",
                 (!collapsed || horizontal) && "mr-3",
               )}
             />

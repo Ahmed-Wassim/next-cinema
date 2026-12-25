@@ -2,11 +2,51 @@
 
 import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { fetchConversion, fetchTrends, fetchCustomers, fetchReturning } from "@/lib/analytics-api";
+import {
+  fetchConversion,
+  fetchTrends,
+  fetchCustomers,
+  fetchReturning,
+  type AnalyticsConversion,
+  type AnalyticsCustomer,
+  type AnalyticsReturning,
+  type AnalyticsTrend,
+} from "@/lib/analytics-api";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 
+type AnalyticsDashboardData = {
+  conversion: AnalyticsConversion;
+  trends: AnalyticsTrend[];
+  customers: AnalyticsCustomer[];
+  returning: AnalyticsReturning;
+};
+
+function readMetric(value: number | string | undefined) {
+  const parsed = Number(value ?? 0);
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
+function movieTitleForTrend(title?: string) {
+  if (!title) return "Unknown";
+
+  try {
+    const parsed: unknown = JSON.parse(title);
+    if (
+      parsed &&
+      typeof parsed === "object" &&
+      "en" in parsed &&
+      typeof parsed.en === "string"
+    ) {
+      return parsed.en;
+    }
+    return typeof parsed === "string" ? parsed : title;
+  } catch {
+    return title;
+  }
+}
+
 export default function AnalyticsDashboardPage() {
-  const [data, setData] = useState<any>(null);
+  const [data, setData] = useState<AnalyticsDashboardData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -29,8 +69,10 @@ export default function AnalyticsDashboardPage() {
           customers: customersRes,
           returning: returningRes
         });
-      } catch (err: any) {
-        setError(err.message || "Failed to load analytics");
+      } catch (error) {
+        setError(
+          error instanceof Error ? error.message : "Failed to load analytics",
+        );
       } finally {
         setLoading(false);
       }
@@ -39,21 +81,24 @@ export default function AnalyticsDashboardPage() {
   }, []);
 
   if (loading) {
-    return <div className="text-zinc-400 p-6 flex items-center justify-center h-[50vh]">Loading live metrics from Go service...</div>;
+    return <div className="p-6 flex items-center justify-center h-[50vh] text-[var(--text-secondary)]">Loading live metrics from Go service...</div>;
   }
 
   if (error) {
-    return <div className="text-red-400 p-6 bg-red-950/20 rounded-xl border border-red-900/50">Error: {error}</div>;
+    return <div className="p-6 border border-[var(--danger)]/35 bg-[var(--danger)]/10 text-[var(--text-primary)]">Error: {error}</div>;
   }
 
   // --- Map the Go Response Data Payload ---
   // Conversion
-  const conversionRate = data?.conversion?.conversion_rate ?? 0;
-  const totalBookings = data?.conversion?.total_bookings ?? 0;
+  const conversionRate = readMetric(data?.conversion?.conversion_rate);
+  const totalBookings = readMetric(data?.conversion?.total_bookings);
   
   // Trends (Summing Total Revenue)
-  const trendsList: any[] = Array.isArray(data?.trends) ? data.trends : [];
-  const totalRevenue = trendsList.reduce((sum, item) => sum + (item.total_revenue || 0), 0);
+  const trendsList = Array.isArray(data?.trends) ? data.trends : [];
+  const totalRevenue = trendsList.reduce(
+    (sum, item) => sum + readMetric(item.total_revenue),
+    0,
+  );
   
   // Group by date for Graph
   const dateMap = new Map<string, number>();
@@ -61,7 +106,7 @@ export default function AnalyticsDashboardPage() {
      const date = item._id?.date;
      if (date) {
         const current = dateMap.get(date) || 0;
-        dateMap.set(date, current + (item.total_revenue || 0));
+        dateMap.set(date, current + readMetric(item.total_revenue));
      }
   });
   
@@ -72,26 +117,20 @@ export default function AnalyticsDashboardPage() {
   // Re-group trends to extract distinct movies & format dates
   const movieMap = new Map<number, { title: string, revenue: number }>();
   trendsList.forEach(item => {
-     let movieTitle = "Unknown";
-     try {
-       const parsedData = JSON.parse(item.title);
-       movieTitle = parsedData.en || parsedData;
-     } catch {
-       movieTitle = item.title;
-     }
+     const movieTitle = movieTitleForTrend(item.title);
      const movieId = item._id?.movie_id;
      if (movieId) {
         if (!movieMap.has(movieId)) {
            movieMap.set(movieId, { title: movieTitle, revenue: 0 });
         }
-        movieMap.get(movieId)!.revenue += item.total_revenue || 0;
+        movieMap.get(movieId)!.revenue += readMetric(item.total_revenue);
      }
   });
   const topMovies = Array.from(movieMap.values()).sort((a, b) => b.revenue - a.revenue).slice(0, 5);
 
   // Returning
-  const newCustomers = data?.returning?.new_customers ?? 0;
-  const returningCustomers = data?.returning?.returning_customers ?? 0;
+  const newCustomers = readMetric(data?.returning?.new_customers);
+  const returningCustomers = readMetric(data?.returning?.returning_customers);
   const totalCustomers = newCustomers + returningCustomers;
 
   // Render Formatters
@@ -100,15 +139,15 @@ export default function AnalyticsDashboardPage() {
   return (
     <div className="space-y-6">
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <Card className="bg-zinc-900 border-zinc-800 text-zinc-100">
+        <Card className="bg-[var(--card)] border-[var(--border)] text-[var(--text-primary)]">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium text-zinc-400">Total Revenue</CardTitle>
+            <CardTitle className="text-sm font-medium text-[var(--text-secondary)]">Total Revenue</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-[color:var(--primary)]">{formatCurrency(totalRevenue)}</div>
           </CardContent>
         </Card>
-        <Card className="bg-zinc-900 border-zinc-800 text-zinc-100">
+        <Card className="bg-[var(--card)] border-[var(--border)] text-[var(--text-primary)]">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium text-zinc-400">Total Bookings</CardTitle>
           </CardHeader>
@@ -116,7 +155,7 @@ export default function AnalyticsDashboardPage() {
             <div className="text-2xl font-bold">{totalBookings}</div>
           </CardContent>
         </Card>
-        <Card className="bg-zinc-900 border-zinc-800 text-zinc-100">
+        <Card className="bg-[var(--card)] border-[var(--border)] text-[var(--text-primary)]">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium text-zinc-400">Conversion Rate</CardTitle>
           </CardHeader>
@@ -124,19 +163,19 @@ export default function AnalyticsDashboardPage() {
              <div className="text-2xl font-bold">{conversionRate.toFixed(1)}%</div>
           </CardContent>
         </Card>
-        <Card className="bg-zinc-900 border-zinc-800 text-zinc-100">
+        <Card className="bg-[var(--card)] border-[var(--border)] text-[var(--text-primary)]">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium text-zinc-400">Customer Base</CardTitle>
           </CardHeader>
           <CardContent>
              <div className="text-2xl font-bold">{totalCustomers}</div>
-             <p className="text-xs text-zinc-500">{returningCustomers} returning, {newCustomers} new</p>
+             <p className="text-xs text-[var(--text-muted)]">{returningCustomers} returning, {newCustomers} new</p>
           </CardContent>
         </Card>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-         <Card className="col-span-4 bg-zinc-900 border-zinc-800 text-zinc-100">
+         <Card className="col-span-4 bg-[var(--card)] border-[var(--border)] text-[var(--text-primary)]">
             <CardHeader>
               <CardTitle>Daily Trends</CardTitle>
             </CardHeader>
@@ -151,35 +190,35 @@ export default function AnalyticsDashboardPage() {
                             <stop offset="95%" stopColor="var(--primary)" stopOpacity={0}/>
                           </linearGradient>
                         </defs>
-                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(255,255,255,0.05)" />
-                        <XAxis dataKey="date" stroke="rgba(255,255,255,0.3)" fontSize={12} tickLine={false} axisLine={false} />
-                        <YAxis stroke="rgba(255,255,255,0.3)" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `$${value}`} />
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border)" />
+                        <XAxis dataKey="date" stroke="var(--text-muted)" fontSize={12} tickLine={false} axisLine={false} />
+                        <YAxis stroke="var(--text-muted)" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `$${value}`} />
                         <Tooltip 
-                           contentStyle={{ backgroundColor: '#18181b', borderColor: '#27272a', color: '#fff', borderRadius: '8px' }}
+                           contentStyle={{ backgroundColor: 'var(--bg-secondary)', borderColor: 'var(--border)', color: 'var(--text-primary)', borderRadius: 0 }}
                            itemStyle={{ color: 'var(--primary)' }}
                         />
                         <Area type="monotone" dataKey="revenue" stroke="var(--primary)" fillOpacity={1} fill="url(#colorRevenue)" strokeWidth={2} />
                       </AreaChart>
                     </ResponsiveContainer>
                  ) : (
-                    <div className="flex h-full items-center justify-center text-zinc-500 text-sm">No trend data available</div>
+                    <div className="flex h-full items-center justify-center text-[var(--text-muted)] text-sm">No trend data available</div>
                  )}
                </div>
             </CardContent>
          </Card>
-         <Card className="col-span-3 bg-zinc-900 border-zinc-800 text-zinc-100">
+         <Card className="col-span-3 bg-[var(--card)] border-[var(--border)] text-[var(--text-primary)]">
             <CardHeader>
               <CardTitle>Top Performing Movies</CardTitle>
             </CardHeader>
             <CardContent>
                <div className="space-y-4">
                   {topMovies.length > 0 ? topMovies.map((movie, i) => (
-                     <div key={i} className="flex items-center justify-between border-b border-zinc-800 pb-3 last:border-0 last:pb-0">
-                        <span className="font-medium text-zinc-200">{movie.title}</span>
+                     <div key={i} className="flex items-center justify-between border-b border-[var(--border)] pb-3 last:border-0 last:pb-0">
+                        <span className="font-medium text-[var(--text-primary)]">{movie.title}</span>
                         <span className="font-bold text-[color:var(--primary)]">{formatCurrency(movie.revenue)}</span>
                      </div>
                   )) : (
-                     <div className="text-zinc-500 text-sm py-4 text-center">No movies to list</div>
+                     <div className="text-[var(--text-muted)] text-sm py-4 text-center">No movies to list</div>
                   )}
                </div>
             </CardContent>

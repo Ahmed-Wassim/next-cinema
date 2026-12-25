@@ -30,13 +30,7 @@ export function AnalyticsShell({ children }: { children: ReactNode }) {
   }, [pathname]);
 
   return (
-    <div className="dashboard-shell relative flex flex-1 bg-zinc-950">
-      <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute left-[-12%] top-10 h-64 w-64 rounded-full bg-[color:var(--primary)]/12 blur-3xl" />
-        <div className="absolute right-[-10%] top-24 h-72 w-72 rounded-full bg-[color:var(--secondary)]/10 blur-3xl" />
-        <div className="absolute bottom-[-8%] right-[12%] h-72 w-72 rounded-full bg-[color:var(--accent)]/8 blur-3xl" />
-      </div>
-
+    <div className="dashboard-shell relative flex flex-1 bg-transparent">
       <AnimatePresence>
         {mobileOpen ? (
           <motion.button
@@ -58,16 +52,16 @@ export function AnalyticsShell({ children }: { children: ReactNode }) {
         }}
         transition={{ type: "spring", stiffness: 240, damping: 26 }}
         className={cn(
-          "dashboard-sidebar fixed inset-y-4 left-4 z-50 hidden flex-col overflow-hidden rounded-[28px] md:flex",
+          "dashboard-sidebar fixed inset-y-4 left-4 z-50 hidden flex-col overflow-hidden rounded-xl md:flex",
           collapsed ? "items-center" : "items-stretch",
         )}
       >
-        <div className="flex items-center justify-between border-b border-white/10 px-5 py-5">
+        <div className="flex items-center justify-between border-b border-[var(--panel-border)] px-5 py-5">
           <div className={cn("min-w-0", collapsed && "sr-only")}>
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[color:var(--primary)]/80">
-              Cinema OS
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[var(--accent)]/70">
+              Lumière
             </p>
-            <h1 className="mt-2 text-lg font-semibold text-white">
+            <h1 className="font-display mt-2 text-lg font-semibold text-[var(--text-primary)]">
               Data Insights
             </h1>
           </div>
@@ -75,7 +69,7 @@ export function AnalyticsShell({ children }: { children: ReactNode }) {
             type="button"
             variant="ghost"
             size="icon"
-            className="shrink-0 text-white"
+            className="shrink-0"
             onClick={() => setCollapsed((value) => !value)}
             aria-label={collapsed ? "Expand side menu" : "Collapse side menu"}
             title={collapsed ? "Expand side menu" : "Collapse side menu"}
@@ -92,18 +86,18 @@ export function AnalyticsShell({ children }: { children: ReactNode }) {
           <AnalyticsNav collapsed={collapsed} />
         </div>
 
-        <div className="border-t border-white/10 p-4">
-          <div className="dashboard-sidebar-card rounded-3xl p-4">
+        <div className="border-t border-[var(--panel-border)] p-4">
+          <div className="dashboard-sidebar-card rounded-lg p-4">
             <div className="mb-3 flex items-center gap-3">
-              <div className="rounded-2xl bg-[color:var(--primary)]/15 p-2 text-[color:var(--primary)]">
+              <div className="rounded-2xl bg-[color:var(--accent)]/15 p-2 text-[color:var(--accent)]">
                 <LineChart className="h-4 w-4" />
               </div>
               {!collapsed ? (
                 <div>
-                  <p className="text-sm font-semibold text-white">
+                  <p className="text-sm font-semibold text-[var(--text-primary)]">
                     Analytics Scope
                   </p>
-                  <p className="text-xs text-zinc-400">
+                  <p className="text-xs text-[var(--text-secondary)]">
                     Tenant-wide metrics.
                   </p>
                 </div>
@@ -125,7 +119,7 @@ export function AnalyticsShell({ children }: { children: ReactNode }) {
         }
       >
         <header className="sticky top-0 z-30 px-4 pt-4 md:px-6">
-          <div className="cinema-surface flex items-center justify-between gap-3 rounded-[24px] px-4 py-4 md:px-6 bg-zinc-900/50 backdrop-blur-md border border-white/10">
+          <div className="cinema-surface flex items-center justify-between gap-3 rounded-lg px-4 py-4 md:px-6">
             <div className="flex min-w-0 items-center gap-3">
               <Button
                 type="button"
@@ -138,16 +132,16 @@ export function AnalyticsShell({ children }: { children: ReactNode }) {
                 <Menu className="h-4 w-4" />
               </Button>
               <div className="min-w-0">
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-zinc-500">
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--text-muted)]">
                   Analytics Scope
                 </p>
-                <h2 className="truncate text-lg font-semibold text-zinc-100 md:text-xl">
+                <h2 className="font-display truncate text-lg font-semibold text-[var(--text-primary)] md:text-xl">
                   {currentSection}
                 </h2>
               </div>
             </div>
             <div className="hidden items-center gap-3 sm:flex">
-                <div className="text-sm text-zinc-400">Powered by Go Service</div>
+                <div className="text-sm text-[var(--text-secondary)]">Powered by Go Service</div>
             </div>
           </div>
         </header>

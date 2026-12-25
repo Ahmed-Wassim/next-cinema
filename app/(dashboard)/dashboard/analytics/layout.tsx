@@ -8,7 +8,7 @@ export default function AnalyticsLayout({
   return (
     <div className="space-y-6">
       {/* Horizontal Sub-navigation for Analytics */}
-      <div className="border-b border-white/10 pb-4">
+      <div className="border-b border-[var(--border)] pb-4">
          <AnalyticsNav horizontal />
       </div>
       <div>
