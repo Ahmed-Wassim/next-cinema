@@ -1,8 +1,11 @@
 "use client";
 
-import { useMemo, useState, useRef, useEffect, useCallback } from "react";
+import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { Maximize2, Minus, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { getChairDefinition } from "@/components/seats/chair-definitions";
+import { SeatChairSvg } from "@/components/seats/chair-svg";
+import { useCanvasViewport } from "@/hooks/use-canvas-viewport";
 import { cn } from "@/lib/utils";
 import type { Seat } from "@/types/seat";
 import type { DesignerBounds } from "@/types/designer-types";
@@ -10,9 +13,8 @@ import type { DesignerBounds } from "@/types/designer-types";
 interface SeatViewerCanvasProps {
   seats: Seat[];
   onSeatClick?: (seat: Seat) => void;
-  /** Optional fixed working area; if set, view fits this box and draws it. */
+  selectedSeatIds?: Set<number>;
   designerBounds?: DesignerBounds;
-  /** If true, render seats bottom-centered within `designerBounds` (visual-only). */
   alignSeatsToBounds?: boolean;
   className?: string;
 }
@@ -20,203 +22,171 @@ interface SeatViewerCanvasProps {
 export function SeatViewerCanvas({
   seats,
   onSeatClick,
-  designerBounds,
-  alignSeatsToBounds = false,
+  selectedSeatIds,
   className,
 }: SeatViewerCanvasProps) {
   const svgRef = useRef<SVGSVGElement>(null);
-
-  // Viewport tracking (Pan / Zoom)
-  const [zoom, setZoom] = useState(1);
-  const [panX, setPanX] = useState(-20);
-  const [panY, setPanY] = useState(-20);
+  const panRef = useRef<{ startX: number; startY: number; vpX: number; vpY: number } | null>(null);
   const [isPanning, setIsPanning] = useState(false);
-
-  // Hover state
   const [hoveredSeat, setHoveredSeat] = useState<Seat | null>(null);
 
-  /* ---- Compute Bounds ---- */
-  const bounds = useMemo(() => {
-    if (designerBounds) {
-      return {
-        minX: designerBounds.x,
-        minY: designerBounds.y,
-        maxX: designerBounds.x + designerBounds.width,
-        maxY: designerBounds.y + designerBounds.height,
-      };
-    }
-    if (seats.length === 0) return { minX: 0, minY: 0, maxX: 500, maxY: 400 };
-    let minX = Infinity;
-    let minY = Infinity;
-    let maxX = -Infinity;
-    let maxY = -Infinity;
-    for (const s of seats) {
-      // Cast properties as backend fields might not be perfectly typed in Seat yet
-      const px = Number(s.pos_x) || 0;
-      const py = Number(s.pos_y) || 0;
-      const w = Number(s.width) || 15;
-      const h = Number(s.height) || 15;
-      if (px < minX) minX = px;
-      if (py < minY) minY = py;
-      if (px + w > maxX) maxX = px + w;
-      if (py + h > maxY) maxY = py + h;
-    }
-    return { minX, minY, maxX, maxY };
-  }, [seats, designerBounds]);
+  const {
+    viewport,
+    setViewport,
+    zoomCenter,
+    handleWheelZoom,
+    fitToBounds,
+  } = useCanvasViewport({ initial: { x: 0, y: 0, zoom: 1 } });
 
-  const seatRenderOffset = useMemo(() => {
-    if (!designerBounds || !alignSeatsToBounds || seats.length === 0) {
-      return { dx: 0, dy: 0 };
-    }
-    let minX = Infinity;
-    let minY = Infinity;
-    let maxX = -Infinity;
-    let maxY = -Infinity;
-    for (const s of seats) {
-      const px = Number(s.pos_x) || 0;
-      const py = Number(s.pos_y) || 0;
-      const w = Math.max(1, Number(s.width) || 15);
-      const h = Math.max(1, Number(s.height) || 15);
-      minX = Math.min(minX, px);
-      minY = Math.min(minY, py);
-      maxX = Math.max(maxX, px + w);
-      maxY = Math.max(maxY, py + h);
-    }
-    if (minX === Infinity) return { dx: 0, dy: 0 };
-
-    const boundsLeft = designerBounds.x;
-    const boundsRight = designerBounds.x + designerBounds.width;
-    const boundsBottom = designerBounds.y + designerBounds.height;
-
-    // Similar to designer: keep a little space above bottom edge.
-    const bottomInset = 24;
-
-    const targetCenterX = (boundsLeft + boundsRight) / 2;
-    const currentCenterX = (minX + maxX) / 2;
-    const dx = targetCenterX - currentCenterX;
-
-    const targetMaxY = boundsBottom - bottomInset;
-    const dy = targetMaxY - maxY;
-
-    return { dx, dy };
-  }, [designerBounds, alignSeatsToBounds, seats]);
-
-  const activateSeat = useCallback(
-    (seat: Seat) => {
-      const isActive = seat.status === "active" || seat.is_active !== false;
-      if (!isActive) return;
-      onSeatClick?.(seat);
-    },
-    [onSeatClick],
+  const normalizedSeats = useMemo(
+    () =>
+      seats.map((seat) => {
+        const def = getChairDefinition(seat.shape);
+        const w = Number(seat.width);
+        const h = Number(seat.height);
+        return {
+          seat,
+          px: Number(seat.pos_x) || 0,
+          py: Number(seat.pos_y) || 0,
+          w: Number.isFinite(w) && w >= 12 ? w : def.width,
+          h: Number.isFinite(h) && h >= 12 ? h : def.height,
+          rot: Number(seat.rotation) || 0,
+          def,
+        };
+      }),
+    [seats],
   );
 
-  /* ---- Handlers ---- */
-  const handleWheel = (e: React.WheelEvent<SVGSVGElement>) => {
-    e.preventDefault();
-    if (e.ctrlKey || e.metaKey) {
-      // Zoom
-      const svg = svgRef.current;
-      if (!svg) return;
-      const pt = svg.createSVGPoint();
-      pt.x = e.clientX;
-      pt.y = e.clientY;
-      const ctm = svg.getScreenCTM();
-      if (!ctm) return;
-      const svgP = pt.matrixTransform(ctm.inverse());
-
-      const factor = e.deltaY > 0 ? 0.9 : 1.1;
-      const newZoom = Math.min(6, Math.max(0.15, zoom * factor));
-      const deltaZoom = newZoom - zoom;
-
-      setPanX((px) => px + svgP.x * deltaZoom);
-      setPanY((py) => py + svgP.y * deltaZoom);
-      setZoom(newZoom);
-    } else {
-      // Pan
-      setPanX((px) => px + e.deltaX);
-      setPanY((py) => py + e.deltaY);
+  const bounds = useMemo(() => {
+    if (normalizedSeats.length === 0) {
+      return { minX: 0, minY: 0, maxX: 600, maxY: 400 };
     }
-  };
-
-  const handlePointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
-    // Only capture on the SVG background, not on interactive elements like seats
-    if ((e.target as Element).tagName !== 'svg') return;
-    e.currentTarget.setPointerCapture(e.pointerId);
-    setIsPanning(true);
-  };
-
-  const handlePointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
-    if (!isPanning) return;
-    setPanX((px) => px - e.movementX);
-    setPanY((py) => py - e.movementY);
-  };
-
-  const handlePointerUp = (e: React.PointerEvent<SVGSVGElement>) => {
-    setIsPanning(false);
-    e.currentTarget.releasePointerCapture(e.pointerId);
-  };
-
-  const zoomBy = (factor: number) => {
-    setZoom((z) => Math.min(6, Math.max(0.15, z * factor)));
-  };
-
-  const fitToView = useCallback(() => {
-    const svg = svgRef.current;
-    if (!svg || bounds.minX === Infinity) {
-      setPanX(-20);
-      setPanY(-20);
-      setZoom(1);
-      return;
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+    for (const s of normalizedSeats) {
+      minX = Math.min(minX, s.px);
+      minY = Math.min(minY, s.py);
+      maxX = Math.max(maxX, s.px + s.w);
+      maxY = Math.max(maxY, s.py + s.h);
     }
+    return {
+      minX: minX - 36,
+      minY: minY - 76, // room for SCREEN arc on top
+      maxX: maxX + 36,
+      maxY: maxY + 24,
+    };
+  }, [normalizedSeats]);
 
-    const paddingX = 50;
-    const topPad = 30;
-    const bottomPad = 90; // space for SCREEN indicator
-    const contentW = bounds.maxX - bounds.minX;
-    const contentH = bounds.maxY - bounds.minY;
-    
-    const rect = svg.getBoundingClientRect();
-    const viewW = rect.width || 800;
-    const viewH = rect.height || 500;
-    
-    const scaleX = (viewW - paddingX * 2) / (contentW || 1);
-    const scaleY = (viewH - topPad - bottomPad) / (contentH || 1);
-    const newZoom = Math.min(scaleX, scaleY, 4);
+  const rowLabels = useMemo(() => {
+    const map = new Map<string, typeof normalizedSeats>();
+    normalizedSeats.forEach((n) => {
+      const row = String(n.seat.row || n.seat.row_label || "");
+      if (!row) return;
+      const arr = map.get(row) ?? [];
+      arr.push(n);
+      map.set(row, arr);
+    });
+    return [...map.entries()].map(([row, arr]) => ({
+      row,
+      minX: Math.min(...arr.map((a) => a.px)),
+      maxX: Math.max(...arr.map((a) => a.px + a.w)),
+      avgY: arr.reduce((sum, a) => sum + a.py + a.h / 2, 0) / arr.length,
+    }));
+  }, [normalizedSeats]);
 
-    // Center horizontally
-    const scaledW = contentW * newZoom;
-    const offsetX = (viewW - scaledW) / 2;
+  const fitView = () => fitToBounds(svgRef.current, bounds, 24, 1.5);
 
-    // Bottom-center vertically (bounds bottom sits above the screen line)
-    const targetBottomY = viewH - bottomPad;
-
-    setPanX(bounds.minX - offsetX / newZoom);
-    setPanY(bounds.maxY - targetBottomY / newZoom);
-    setZoom(newZoom);
-  }, [bounds.maxX, bounds.maxY, bounds.minX, bounds.minY]);
-
-  // Auto-fit on initial load or seats change
   useEffect(() => {
-    const t = setTimeout(fitToView, 30);
-    return () => clearTimeout(t);
-  }, [fitToView, seats.length, designerBounds]);
+    const id = window.setTimeout(() => {
+      fitToBounds(svgRef.current, bounds, 24, 1.5);
+    }, 30);
+    return () => window.clearTimeout(id);
+  }, [bounds, fitToBounds]);
 
-  /* ---- Render ---- */
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    const onWheel = (e: WheelEvent) => handleWheelZoom(svg, e);
+    svg.addEventListener("wheel", onWheel, { passive: false });
+    return () => svg.removeEventListener("wheel", onWheel);
+  }, [handleWheelZoom]);
+
+  const onPointerDown = (e: ReactPointerEvent<SVGSVGElement>) => {
+    if ((e.target as Element).closest?.("[data-viewer-seat]")) return;
+    panRef.current = {
+      startX: e.clientX,
+      startY: e.clientY,
+      vpX: viewport.x,
+      vpY: viewport.y,
+    };
+    setIsPanning(true);
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const onPointerMove = (e: ReactPointerEvent<SVGSVGElement>) => {
+    const p = panRef.current;
+    if (!p) return;
+    setViewport((vp) => ({
+      ...vp,
+      x: p.vpX + (e.clientX - p.startX),
+      y: p.vpY + (e.clientY - p.startY),
+    }));
+  };
+
+  const onPointerUp = (e: ReactPointerEvent<SVGSVGElement>) => {
+    panRef.current = null;
+    setIsPanning(false);
+    e.currentTarget.releasePointerCapture?.(e.pointerId);
+  };
+
+  const screenLeft = bounds.minX + 60;
+  const screenRight = bounds.maxX - 60;
+  const screenMid = (bounds.minX + bounds.maxX) / 2;
+  const screenY = bounds.minY + 26;
+
   return (
-    <div className={cn("relative h-[500px] w-full overflow-hidden rounded-xl border border-zinc-200 bg-[#f6f7f9] dark:border-zinc-700 dark:bg-[#111214]", className)}>
-      {/* HUD overlay */}
-      <div className="absolute right-3 top-3 z-10 flex items-center gap-1 rounded-md border border-zinc-200 bg-white/90 p-1 shadow-sm backdrop-blur-sm dark:border-zinc-700 dark:bg-zinc-800/90">
-        <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => zoomBy(0.8)}>
+    <div
+      className={cn(
+        "relative h-[380px] w-full overflow-hidden rounded-[var(--t-radius)] border-[length:var(--t-border-w)] border-[var(--t-line)] bg-[var(--t-bg-2)]",
+        className,
+      )}
+    >
+      {/* Zoom controls */}
+      <div className="absolute right-3 top-3 z-10 flex items-center gap-1 rounded-[var(--t-radius-badge)] border border-[var(--t-line)] bg-[var(--t-surface)]/92 px-1.5 py-1 shadow-[var(--t-shadow)] backdrop-blur-sm">
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          className="h-6 w-6"
+          onClick={() => zoomCenter(svgRef.current, viewport.zoom / 1.2)}
+          title="Zoom out"
+        >
           <Minus className="h-3 w-3" />
         </Button>
-        <span className="w-9 text-center text-[10px] font-medium text-zinc-600 dark:text-zinc-300">
-          {Math.round(zoom * 100)}%
+        <span className="w-9 text-center text-[10px] font-semibold tabular-nums text-[var(--t-muted)]">
+          {Math.round(viewport.zoom * 100)}%
         </span>
-        <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => zoomBy(1.25)}>
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          className="h-6 w-6"
+          onClick={() => zoomCenter(svgRef.current, viewport.zoom * 1.2)}
+          title="Zoom in"
+        >
           <Plus className="h-3 w-3" />
         </Button>
-        <div className="mx-1 h-4 w-px bg-zinc-200 dark:bg-zinc-600" />
-        <Button variant="ghost" size="icon" className="h-6 w-6" onClick={fitToView}>
+        <div className="mx-0.5 h-3.5 w-px bg-[var(--t-line-soft)]" />
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          className="h-6 w-6"
+          onClick={fitView}
+          title="Fit to view"
+        >
           <Maximize2 className="h-3 w-3" />
         </Button>
       </div>
@@ -225,161 +195,130 @@ export function SeatViewerCanvas({
         ref={svgRef}
         width="100%"
         height="100%"
-        className="absolute inset-0 select-none touch-none"
-        onWheel={handleWheel}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerLeave={() => setIsPanning(false)}
+        className="block h-full w-full touch-none select-none"
         style={{ cursor: isPanning ? "grabbing" : "grab" }}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerLeave={() => {
+          panRef.current = null;
+          setIsPanning(false);
+          setHoveredSeat(null);
+        }}
       >
         <defs>
-          <filter id="viewer-glow" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="1.5" result="blur" />
-            <feFlood floodColor="#3b82f6" floodOpacity="0.4" />
-            <feComposite in2="blur" operator="in" />
-            <feMerge>
-              <feMergeNode />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
+          <linearGradient id="viewer-screen-glow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="var(--t-accent)" stopOpacity={0.28} />
+            <stop offset="100%" stopColor="var(--t-accent)" stopOpacity={0} />
+          </linearGradient>
         </defs>
 
-        <g transform={`scale(${zoom}) translate(${-panX},${-panY})`} style={{ willChange: "transform" }}>
-          {/* Fixed working area boundary (if provided) */}
-          {designerBounds && (
-            <rect
-              x={bounds.minX}
-              y={bounds.minY}
-              width={designerBounds.width}
-              height={designerBounds.height}
-              fill="rgba(59,130,246,0.03)"
-              stroke="rgba(59,130,246,0.35)"
-              strokeWidth={0.8}
-              strokeDasharray="3 2"
-              rx={2}
-            />
-          )}
-
-          {/* Screen indicator */}
-          <line
-            x1={bounds.minX + (bounds.maxX - bounds.minX) / 2 - 120}
-            y1={bounds.maxY + 8}
-            x2={bounds.minX + (bounds.maxX - bounds.minX) / 2 + 120}
-            y2={bounds.maxY + 8}
-            stroke="rgba(217,119,6,0.45)"
-            strokeWidth={3}
-            strokeDasharray="4 2.5"
+        <g transform={`translate(${viewport.x} ${viewport.y}) scale(${viewport.zoom})`}>
+          {/* Curved screen on top */}
+          <path
+            d={`M ${screenLeft} ${screenY} Q ${screenMid} ${screenY - 18} ${screenRight} ${screenY} L ${screenRight + 24} ${screenY + 40} L ${screenLeft - 24} ${screenY + 40} Z`}
+            fill="url(#viewer-screen-glow)"
+          />
+          <path
+            d={`M ${screenLeft} ${screenY} Q ${screenMid} ${screenY - 18} ${screenRight} ${screenY}`}
+            fill="none"
+            stroke="var(--t-accent)"
+            strokeWidth={4}
             strokeLinecap="round"
           />
-          <rect
-            x={bounds.minX + (bounds.maxX - bounds.minX) / 2 - 18}
-            y={bounds.maxY + 10}
-            width={36}
-            height={7}
-            rx={2}
-            fill="rgba(217,119,6,0.3)"
-          />
           <text
-            x={bounds.minX + (bounds.maxX - bounds.minX) / 2}
-            y={bounds.maxY + 23}
+            x={screenMid}
+            y={screenY + 18}
             textAnchor="middle"
-            fontSize={4.2}
+            fontSize={10}
             fontWeight={700}
-            fill="rgba(217,119,6,0.6)"
-            style={{ letterSpacing: "0.2em", fontFamily: "system-ui, sans-serif" }}
+            letterSpacing="0.3em"
+            fill="var(--t-accent)"
+            opacity={0.9}
           >
             SCREEN
           </text>
 
-          {seats.map((seat) => {
-            const px = (Number(seat.pos_x) || 0) + seatRenderOffset.dx;
-            const py = (Number(seat.pos_y) || 0) + seatRenderOffset.dy;
-            const w = Number(seat.width) || 15;
-            const h = Number(seat.height) || 15;
-            const rot = Number(seat.rotation) || 0;
-            const shape = seat.shape || "rect";
-            const isActive = seat.status === "active" || seat.is_active !== false;
-            const tierColor =
-              typeof seat.price_tier?.color === "string" &&
-              seat.price_tier.color.trim() !== ""
-                ? seat.price_tier.color
-                : undefined;
+          {/* Row labels */}
+          {rowLabels.map((r) => (
+            <g key={r.row} className="pointer-events-none">
+              <text
+                x={r.minX - 20}
+                y={r.avgY + 4}
+                textAnchor="middle"
+                fontSize={11}
+                fontWeight={700}
+                fill="var(--t-muted)"
+              >
+                {r.row}
+              </text>
+              <text
+                x={r.maxX + 20}
+                y={r.avgY + 4}
+                textAnchor="middle"
+                fontSize={11}
+                fontWeight={700}
+                fill="var(--t-muted)"
+              >
+                {r.row}
+              </text>
+            </g>
+          ))}
 
-            const rx = shape === "circle" ? w / 2 : shape === "rounded_rect" ? 0.8 : 0.4;
-            const ry = shape === "circle" ? h / 2 : shape === "rounded_rect" ? 0.8 : 0.4;
+          {/* Chairs */}
+          {normalizedSeats.map(({ seat, px, py, w, h, rot }) => {
+            const isActive = seat.status === "active" || seat.is_active !== false;
+            const isSelected = Boolean(selectedSeatIds?.has(seat.id));
             const isHovered = hoveredSeat?.id === seat.id;
-            const fill = !isActive
-              ? "#cbd5e1"
-              : isHovered
-                ? tierColor ?? "#60a5fa"
-                : tierColor ?? "#94a3b8";
-            const stroke = isHovered ? "#2563eb" : tierColor ?? "#475569";
+            const color = isSelected
+              ? "var(--t-accent)"
+              : !isActive
+                ? "var(--t-muted)"
+                : seat.price_tier?.color?.trim() || "var(--t-accent-2)";
 
             return (
               <g
                 key={seat.id}
-                transform={`rotate(${rot} ${px + w / 2} ${py + h / 2})`}
+                data-viewer-seat
+                transform={`translate(${px} ${py}) rotate(${rot} ${w / 2} ${h / 2})`}
                 onPointerEnter={() => setHoveredSeat(seat)}
                 onPointerLeave={() => setHoveredSeat(null)}
-                onPointerDown={(e) => {
+                onClick={(e) => {
                   e.stopPropagation();
-                }}
-                onPointerUp={(e) => {
-                  e.stopPropagation();
-                  activateSeat(seat);
+                  if (!isActive) return;
+                  onSeatClick?.(seat);
                 }}
                 className={isActive ? "cursor-pointer" : "cursor-not-allowed"}
-                style={{ transition: "opacity 80ms ease" }}
               >
-                <rect
-                  x={px}
-                  y={py}
+                <SeatChairSvg
+                  shape={seat.shape}
                   width={w}
                   height={h}
-                  rx={rx}
-                  ry={ry}
-                  fill={fill}
-                  fillOpacity={tierColor && isActive ? 0.85 : 1}
-                  stroke={stroke}
-                  strokeWidth={isHovered ? 1 : 0.5}
-                  filter={isHovered ? "url(#viewer-glow)" : undefined}
-                />
-                
-                {/* Small inner highlight */}
-                <rect
-                  x={px + 2}
-                  y={py + 2}
-                  width={Math.max(0, w - 4)}
-                  height={Math.max(0, h - 4)}
-                  rx={shape === "circle" ? Math.max(0, rx - 2) : 0}
-                  ry={shape === "circle" ? Math.max(0, ry - 2) : 0}
-                  fill="white"
-                  fillOpacity={isActive ? 0.3 : 0.1}
-                  className="pointer-events-none"
+                  color={color}
+                  label={String(seat.number || seat.col_label || "")}
+                  selected={isSelected}
+                  hovered={isHovered && isActive}
+                  active={isActive}
                 />
               </g>
             );
           })}
         </g>
       </svg>
-      
-      {/* Tooltip */}
+
       {hoveredSeat && (
-        <div className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-md bg-zinc-900 px-3 py-1.5 text-xs text-zinc-50 shadow-lg dark:bg-zinc-100 dark:text-zinc-900 border border-zinc-800 dark:border-zinc-200">
+        <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-[var(--t-radius-sm)] border border-[var(--t-line)] bg-[var(--t-surface)] px-3 py-1.5 text-xs text-[var(--t-ink)] shadow-[var(--t-shadow)]">
           <span className="font-semibold">
             {hoveredSeat.row_label || String(hoveredSeat.row || "")}
             {hoveredSeat.col_label || String(hoveredSeat.number || "")}
           </span>
-          {hoveredSeat.label && <span className="ml-1 opacity-70">({String(hoveredSeat.label)})</span>}
+          <span className="ml-2 text-[var(--t-muted)]">
+            {getChairDefinition(hoveredSeat.shape).name}
+          </span>
           {(hoveredSeat.price_tier || hoveredSeat.price != null) && (
-            <span className="ml-2 opacity-80">
-              · {hoveredSeat.price_tier?.name ?? "Seat"}{" "}
-              {String(hoveredSeat.currency ?? hoveredSeat.price_tier?.currency ?? "")}
-              {" "}
-              {typeof (hoveredSeat.price ?? hoveredSeat.price_tier?.price) === "number"
-                ? Number(hoveredSeat.price ?? hoveredSeat.price_tier?.price).toFixed(2)
-                : String(hoveredSeat.price ?? hoveredSeat.price_tier?.price ?? "")}
+            <span className="ml-2 font-medium text-[var(--t-accent)]">
+              · {String(hoveredSeat.currency ?? hoveredSeat.price_tier?.currency ?? "")}{" "}
+              {Number(hoveredSeat.price ?? hoveredSeat.price_tier?.price ?? 0).toFixed(2)}
             </span>
           )}
         </div>
