@@ -1,81 +1,80 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import ThemeSwitcher from "../components/theme-switcher";
+import { getServerTenantTheme } from "@/lib/theme-server";
+import { buildThemeVarsCss } from "@/lib/templates/css-vars";
+import { TenantThemeProvider } from "@/components/tenant-theme-provider";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+export async function generateMetadata(): Promise<Metadata> {
+  const theme = await getServerTenantTheme();
+  const brand = theme.cinema_name;
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+  return {
+    title: {
+      default: `${brand} — Cinema booking & management`,
+      template: `%s · ${brand}`,
+    },
+    description: `Discover movies, book seats, and manage ${brand}.`,
+    applicationName: brand,
+    appleWebApp: {
+      capable: true,
+      title: brand,
+      statusBarStyle:
+        theme.palette.color_mode === "dark" ? "black-translucent" : "default",
+    },
+    icons: {
+      icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+      apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
+    },
+    openGraph: {
+      title: `${brand} — Now showing`,
+      description: `Discover movies and book seats at ${brand}.`,
+      siteName: brand,
+      type: "website",
+    },
+  };
+}
 
-const display = Fraunces({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "900"],
-  style: ["normal", "italic"],
-});
+export async function generateViewport(): Promise<Viewport> {
+  const theme = await getServerTenantTheme();
+  return {
+    themeColor: theme.palette.tokens?.["--t-bg"] ?? "#081510",
+    width: "device-width",
+    initialScale: 1,
+  };
+}
 
-export const metadata: Metadata = {
-  title: {
-    default: "Lumière — Cinema booking & tenant dashboard",
-    template: "%s · Lumière",
-  },
-  description:
-    "Discover movies, book premium seats, and manage branches, halls, and showtimes",
-  applicationName: "Lumière",
-  appleWebApp: {
-    capable: true,
-    title: "Lumière",
-    statusBarStyle: "black-translucent",
-  },
-  icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
-  },
-  openGraph: {
-    title: "Lumière — Opening night, every night",
-    description:
-      "Discover movies, book premium seats, and manage branches, halls, and showtimes",
-    siteName: "Lumière",
-    type: "website",
-  },
-  twitter: {
-    card: "summary",
-    title: "Lumière — Cinema booking",
-    description:
-      "Discover movies, book premium seats, and manage branches, halls, and showtimes",
-  },
-};
-
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f1eee5" },
-    { media: "(prefers-color-scheme: dark)", color: "#17151e" },
-  ],
-  width: "device-width",
-  initialScale: 1,
-};
-
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const theme = await getServerTenantTheme();
+  const isDark = theme.palette.color_mode === "dark";
+  const themeCss = buildThemeVarsCss(theme);
+
   return (
     <html
       lang="en"
-      data-theme="luxe"
-      className={`${geistSans.variable} ${geistMono.variable} ${display.variable} h-full antialiased dark`}
+      data-template={theme.template.slug}
+      data-palette={theme.palette.slug}
+      className={isDark ? "h-full antialiased dark" : "h-full antialiased"}
     >
-      <body className="min-h-screen flex flex-col overflow-x-hidden bg-[var(--bg-primary)] text-[var(--text-primary)]">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link rel="stylesheet" href={theme.template.google_fonts_url} />
+        <style
+          id="tenant-theme-vars"
+          dangerouslySetInnerHTML={{ __html: themeCss }}
+        />
+      </head>
+      <body className="min-h-screen flex flex-col overflow-x-hidden bg-[var(--t-bg)] text-[var(--t-ink)]">
         <div aria-hidden="true" className="app-backdrop" />
-        {children}
-        <ThemeSwitcher />
+        <TenantThemeProvider theme={theme}>{children}</TenantThemeProvider>
       </body>
     </html>
   );

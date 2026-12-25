@@ -1,0 +1,239 @@
+/* Per-template shape & surface tokens derived from design-templates/<n>-<slug>/style.css */
+:root {
+  --t-radius: 8px;
+  --t-radius-sm: 6px;
+  --t-radius-btn: 4px;
+  --t-radius-badge: 999px;
+  --t-border-w: 1px;
+  --t-shadow: none;
+  --t-shadow-btn: none;
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: -0.01em;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 01. The Gilded Reel — Art Deco palace */
+[data-template="gilded-reel"] {
+  --t-radius: 0px;
+  --t-radius-sm: 0px;
+  --t-radius-btn: 0px;
+  --t-radius-badge: 0px;
+  --t-border-w: 1px;
+  --t-shadow: none;
+  --t-shadow-btn: none;
+  --t-backdrop: none;
+  --t-heading-transform: uppercase;
+  --t-heading-tracking: 0.12em;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 02. Popcut — Neo-brutalist pop */
+[data-template="popcut"] {
+  --t-radius: 0px;
+  --t-radius-sm: 0px;
+  --t-radius-btn: 0px;
+  --t-radius-badge: 0px;
+  --t-border-w: 3px;
+  --t-shadow: 6px 6px 0 var(--t-line);
+  --t-shadow-btn: 4px 4px 0 var(--t-line);
+  --t-backdrop: none;
+  --t-heading-transform: uppercase;
+  --t-heading-tracking: -0.01em;
+  --t-table-head-bg: var(--t-accent);
+}
+
+/* 03. Kino — Swiss minimal editorial */
+[data-template="kino"] {
+  --t-radius: 0px;
+  --t-radius-sm: 0px;
+  --t-radius-btn: 0px;
+  --t-radius-badge: 0px;
+  --t-border-w: 1px;
+  --t-shadow: none;
+  --t-shadow-btn: none;
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: -0.03em;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 04. Neon Plex — Retro 80s synthwave */
+[data-template="neon-plex"] {
+  --t-radius: 4px;
+  --t-radius-sm: 2px;
+  --t-radius-btn: 2px;
+  --t-radius-badge: 2px;
+  --t-border-w: 1px;
+  --t-shadow: 0 0 24px color-mix(in srgb, var(--t-accent) 22%, transparent);
+  --t-shadow-btn: 0 0 16px color-mix(in srgb, var(--t-accent) 42%, transparent);
+  --t-backdrop: blur(8px);
+  --t-heading-transform: uppercase;
+  --t-heading-tracking: 0.12em;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 05. Aura — Modern dark glass SaaS */
+[data-template="aura"] {
+  --t-radius: 22px;
+  --t-radius-sm: 12px;
+  --t-radius-btn: 999px;
+  --t-radius-badge: 999px;
+  --t-border-w: 1px;
+  --t-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
+  --t-shadow-btn: 0 8px 24px color-mix(in srgb, var(--t-accent) 32%, transparent);
+  --t-backdrop: blur(16px);
+  --t-heading-transform: none;
+  --t-heading-tracking: -0.02em;
+  --t-table-head-bg: var(--t-surface-2);
+}
+
+/* 06. Terminal — Retro CRT / CLI */
+[data-template="terminal"] {
+  --t-radius: 0px;
+  --t-radius-sm: 0px;
+  --t-radius-btn: 0px;
+  --t-radius-badge: 0px;
+  --t-border-w: 1px;
+  --t-shadow: none;
+  --t-shadow-btn: none;
+  --t-backdrop: none;
+  --t-heading-transform: uppercase;
+  --t-heading-tracking: 0.08em;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 07. Roxy 70s — Warm groovy retro */
+[data-template="roxy-70s"] {
+  --t-radius: 24px;
+  --t-radius-sm: 14px;
+  --t-radius-btn: 999px;
+  --t-radius-badge: 999px;
+  --t-border-w: 3px;
+  --t-shadow: 0 6px 0 color-mix(in srgb, var(--t-line) 22%, transparent);
+  --t-shadow-btn: 3px 3px 0 var(--t-line);
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: 0em;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 08. Volta Editorial — High-fashion magazine */
+[data-template="volta-editorial"] {
+  --t-radius: 0px;
+  --t-radius-sm: 0px;
+  --t-radius-btn: 0px;
+  --t-radius-badge: 0px;
+  --t-border-w: 1px;
+  --t-shadow: none;
+  --t-shadow-btn: none;
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: -0.02em;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 09. Palms — Miami pastel art deco */
+[data-template="palms"] {
+  --t-radius: 18px;
+  --t-radius-sm: 12px;
+  --t-radius-btn: 999px;
+  --t-radius-badge: 999px;
+  --t-border-w: 1px;
+  --t-shadow: 0 10px 28px color-mix(in srgb, var(--t-ink) 7%, transparent);
+  --t-shadow-btn: none;
+  --t-backdrop: blur(8px);
+  --t-heading-transform: none;
+  --t-heading-tracking: -0.01em;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 10. Nocturne — Jazz-club noir */
+[data-template="nocturne"] {
+  --t-radius: 4px;
+  --t-radius-sm: 2px;
+  --t-radius-btn: 2px;
+  --t-radius-badge: 2px;
+  --t-border-w: 1px;
+  --t-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+  --t-shadow-btn: none;
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: 0.02em;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 11. Cineblok — Bauhaus brutalism */
+[data-template="cineblok"] {
+  --t-radius: 0px;
+  --t-radius-sm: 0px;
+  --t-radius-btn: 0px;
+  --t-radius-badge: 0px;
+  --t-border-w: 3px;
+  --t-shadow: none;
+  --t-shadow-btn: none;
+  --t-backdrop: none;
+  --t-heading-transform: uppercase;
+  --t-heading-tracking: 0.02em;
+  --t-table-head-bg: var(--t-accent);
+}
+
+/* 12. Solara — Mediterranean warmth */
+[data-template="solara"] {
+  --t-radius: 18px;
+  --t-radius-sm: 12px;
+  --t-radius-btn: 999px;
+  --t-radius-badge: 999px;
+  --t-border-w: 1px;
+  --t-shadow: 0 10px 26px color-mix(in srgb, var(--t-ink) 6%, transparent);
+  --t-shadow-btn: none;
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: -0.02em;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 13. Silver Screen — Classic Hollywood monochrome */
+[data-template="silver-screen"] {
+  --t-radius: 0px;
+  --t-radius-sm: 0px;
+  --t-radius-btn: 0px;
+  --t-radius-badge: 0px;
+  --t-border-w: 1px;
+  --t-shadow: none;
+  --t-shadow-btn: none;
+  --t-backdrop: none;
+  --t-heading-transform: uppercase;
+  --t-heading-tracking: 0.08em;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 14. Komorebi — Japanese minimal zen */
+[data-template="komorebi"] {
+  --t-radius: 2px;
+  --t-radius-sm: 2px;
+  --t-radius-btn: 2px;
+  --t-radius-badge: 2px;
+  --t-border-w: 1px;
+  --t-shadow: none;
+  --t-shadow-btn: none;
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: 0.04em;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 15. Ember — Rustic lodge campfire */
+[data-template="ember"] {
+  --t-radius: 16px;
+  --t-radius-sm: 8px;
+  --t-radius-btn: 8px;
+  --t-radius-badge: 6px;
+  --t-border-w: 1px;
+  --t-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  --t-shadow-btn: none;
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: -0.01em;
+  --t-table-head-bg: var(--t-bg-2);
+}
