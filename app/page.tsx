@@ -1,5 +1,12 @@
-import { MoviesPageClient } from "@/components/home/MoviesPageClient";
+import {
+  HomeViewHost,
+  StorefrontLayoutHost,
+} from "@/components/templates/template-hosts";
 
 export default function Root() {
-  return <MoviesPageClient />;
+  return (
+    <StorefrontLayoutHost>
+      <HomeViewHost />
+    </StorefrontLayoutHost>
+  );
 }

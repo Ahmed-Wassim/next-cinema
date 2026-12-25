@@ -1,11 +1,9 @@
+import { AuthLayoutHost } from "@/components/templates/template-hosts";
+
 export default function AuthLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <div className="flex min-h-full flex-1 items-center justify-center bg-[var(--bg-primary)] p-6">
-      <div className="w-full max-w-sm">{children}</div>
-    </div>
-  );
+  return <AuthLayoutHost>{children}</AuthLayoutHost>;
 }

@@ -82,14 +82,14 @@ export default function RegisterPage() {
             />
           </div>
           {error ? (
-            <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+            <p className="text-sm text-[var(--t-danger)]">{error}</p>
           ) : null}
           <Button type="submit" className="w-full" disabled={loading}>
             {loading ? "Creating…" : "Register"}
           </Button>
-          <p className="text-center text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="text-center text-sm text-[var(--t-muted)]">
             Already have an account?{" "}
-            <Link href="/login" className="font-medium underline">
+            <Link href="/login" className="font-medium text-[var(--t-accent)] underline">
               Sign in
             </Link>
           </p>

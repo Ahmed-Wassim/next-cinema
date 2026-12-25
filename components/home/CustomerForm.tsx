@@ -220,8 +220,8 @@ export function CustomerForm({
 
             {countryMenuOpen && (
               <div className="absolute bottom-full z-50 mb-2 w-full overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-secondary)] shadow-2xl shadow-black/30">
-                <div className="border-b border-white/8 p-3">
-                  <label className="flex items-center gap-2 rounded-xl border border-white/8 bg-black/10 px-3 py-2">
+                <div className="border-b border-[var(--t-line-soft)] p-3">
+                  <label className="flex items-center gap-2 rounded-[var(--t-radius-sm)] border border-[var(--t-line)] bg-[var(--t-bg)] px-3 py-2">
                     <Search className="h-4 w-4 text-[var(--text-secondary)]" />
                     <input
                       autoFocus
@@ -246,7 +246,7 @@ export function CustomerForm({
                               key={`preferred-${entry.country}`}
                               type="button"
                               onClick={() => selectCountry(entry.country)}
-                              className="flex w-full items-center rounded-xl px-2 py-2 text-left text-sm text-[var(--text-primary)] transition-colors hover:bg-white/8"
+                              className="flex w-full items-center rounded-[var(--t-radius-sm)] px-2 py-2 text-left text-sm text-[var(--t-ink)] transition-colors hover:bg-[var(--t-bg-2)]"
                             >
                               {renderCountryOption(entry.country)}
                             </button>
@@ -265,7 +265,7 @@ export function CustomerForm({
                           key={entry.country}
                           type="button"
                           onClick={() => selectCountry(entry.country)}
-                          className="flex w-full items-center rounded-xl px-2 py-2 text-left text-sm text-[var(--text-primary)] transition-colors hover:bg-white/8"
+                          className="flex w-full items-center rounded-[var(--t-radius-sm)] px-2 py-2 text-left text-sm text-[var(--t-ink)] transition-colors hover:bg-[var(--t-bg-2)]"
                         >
                           {renderCountryOption(entry.country)}
                         </button>
@@ -280,7 +280,7 @@ export function CustomerForm({
                   )}
                 </div>
 
-                <div className="border-t border-white/8 px-4 py-2 text-xs text-[var(--text-secondary)]">
+                <div className="border-t border-[var(--t-line-soft)] px-4 py-2 text-xs text-[var(--t-muted)]">
                   {countryQuery
                     ? `Showing ${filteredCountryEntries.results.length} of ${filteredCountryEntries.totalMatches} matches`
                     : "Common picks first, then a short list to keep the menu fast"}

@@ -106,29 +106,30 @@ export function SeatMap({
       transition={{ duration: 0.35, ease: "easeOut" }}
     >
       <motion.div
-        className="cinema-surface overflow-hidden rounded-[28px] p-3"
+        className="cinema-surface overflow-hidden p-3"
         initial={{ opacity: 0.96, scale: 0.995 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ type: "spring", stiffness: 220, damping: 24 }}
       >
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3 px-2 pt-1">
           <div>
-            <p className="text-sm font-semibold text-[var(--text-primary)]">
+            <p className="text-sm font-semibold text-[var(--t-ink)]">
               Choose your seats
             </p>
-            <p className="text-xs text-[var(--text-secondary)]">
+            <p className="text-xs text-[var(--t-muted)]">
               Hover to inspect, click to reserve your favorites.
             </p>
           </div>
-          <div className="rounded-full border border-white/8 bg-white/6 px-3 py-1 text-xs text-[var(--text-secondary)]">
+          <div className="rounded-[var(--t-radius-badge)] border border-[var(--t-line)] bg-[var(--t-bg-2)] px-3 py-1 text-xs text-[var(--t-muted)]">
             Up to {maxSelectable} seats
           </div>
         </div>
 
         <SeatViewerCanvas
           seats={canvasSeats}
+          selectedSeatIds={selected}
           onSeatClick={handleSeatClick}
-          className="h-[260px]"
+          className="h-[380px]"
         />
       </motion.div>
 
@@ -145,7 +146,7 @@ export function SeatMap({
             whileHover={{ y: -1 }}
           >
             <span
-              className="h-4 w-4 rounded-md border border-white/10"
+              className="h-4 w-4 rounded-[var(--t-radius-sm)] border border-[var(--t-line)]"
               style={{ backgroundColor: item.color }}
             />
             <span className="text-xs text-[var(--text-secondary)]">
@@ -157,10 +158,10 @@ export function SeatMap({
 
       <motion.div
         className={cn(
-          "flex items-center justify-between rounded-[22px] border px-5 py-4 text-sm transition-all duration-300",
+          "flex items-center justify-between rounded-[var(--t-radius-sm)] border-[length:var(--t-border-w)] px-5 py-4 text-sm transition-all duration-200",
           selected.size > 0
-            ? "cinema-surface border-[var(--accent)]/35"
-            : "border-white/8 bg-white/5 opacity-75",
+            ? "border-[var(--t-accent)] bg-[var(--t-surface)]"
+            : "border-[var(--t-line-soft)] bg-[var(--t-bg-2)] opacity-80",
         )}
         animate={
           selected.size > 0

@@ -214,16 +214,16 @@ export function MovieBookingFlow({
       transition={{ duration: 0.4, ease: "easeOut" }}
     >
       <motion.div
-        className="cinema-surface rounded-[30px] p-6"
+        className="cinema-surface p-6"
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, delay: 0.05 }}
       >
-        <h2 className="text-2xl font-bold text-[var(--text-primary)]">
+        <h2 className="font-display text-2xl font-bold text-[var(--t-ink)]">
           {selectedStep}
         </h2>
-        <p className="mt-1 text-sm text-[var(--text-secondary)]">
-          Premium experience, step {activeStep + 1} of {steps.length}.
+        <p className="mt-1 text-sm text-[var(--t-muted)]">
+          Step {activeStep + 1} of {steps.length}.
         </p>
         <Stepper steps={steps} currentStepIndex={activeStep} />
       </motion.div>
@@ -235,7 +235,7 @@ export function MovieBookingFlow({
 
       <div className="grid gap-6 xl:grid-cols-[1.6fr_1fr]">
         <motion.div
-          className="cinema-surface rounded-[30px] p-5"
+          className="cinema-surface p-5"
           layout
           transition={sectionTransition}
         >
@@ -249,8 +249,8 @@ export function MovieBookingFlow({
                 exit={{ opacity: 0, x: -18 }}
                 transition={sectionTransition}
               >
-                <div className="rounded-[24px] border border-white/8 bg-black/10 p-4">
-                  <p className="text-sm font-semibold text-[var(--accent)]">
+                <div className="rounded-[var(--t-radius-sm)] border border-[var(--t-line-soft)] bg-[var(--t-bg-2)] p-4">
+                  <p className="text-sm font-semibold text-[var(--t-accent)]">
                     Step 1: Showtime
                   </p>
                   <p className="text-sm text-[var(--text-secondary)]">
@@ -291,8 +291,8 @@ export function MovieBookingFlow({
                 exit={{ opacity: 0, x: -18 }}
                 transition={sectionTransition}
               >
-                <div className="rounded-[24px] border border-white/8 bg-black/10 p-4">
-                  <p className="text-sm font-semibold text-[var(--accent)]">
+                <div className="rounded-[var(--t-radius-sm)] border border-[var(--t-line-soft)] bg-[var(--t-bg-2)] p-4">
+                  <p className="text-sm font-semibold text-[var(--t-accent)]">
                     Step 2: Seats
                   </p>
                   <p className="text-sm text-[var(--text-secondary)]">
@@ -302,13 +302,13 @@ export function MovieBookingFlow({
                 </div>
 
                 {offerPercentage > 0 ? (
-                  <div className="flex items-start gap-3 rounded-[24px] border border-emerald-500/25 bg-emerald-500/10 p-4 text-sm text-emerald-100">
-                    <BadgePercent className="mt-0.5 h-4 w-4 text-emerald-300" />
+                  <div className="flex items-start gap-3 rounded-[var(--t-radius-sm)] border border-[var(--t-success)]/40 bg-[var(--success-soft)] p-4 text-sm text-[var(--success-ink)]">
+                    <BadgePercent className="mt-0.5 h-4 w-4" />
                     <div>
                       <p className="font-semibold">
                         Showtime offer: {offerPercentage.toFixed(0)}% off
                       </p>
-                      <p className="mt-1 text-emerald-200/80">
+                      <p className="mt-1 opacity-85">
                         This showtime already carries a discount, so the totals
                         below reflect the reduced price.
                       </p>
@@ -322,17 +322,17 @@ export function MovieBookingFlow({
                     initial={{ opacity: 0.7 }}
                     animate={{ opacity: 1 }}
                   >
-                    <div className="cinema-surface overflow-hidden rounded-[28px] p-3">
+                    <div className="cinema-surface overflow-hidden p-3">
                       <div className="mb-3 flex flex-wrap items-center justify-between gap-3 px-2 pt-1">
                         <div className="space-y-2">
-                          <div className="h-4 w-32 animate-pulse rounded-full bg-white/8" />
-                          <div className="h-3 w-48 animate-pulse rounded-full bg-white/6" />
+                          <div className="h-4 w-32 animate-pulse rounded-[var(--t-radius-sm)] bg-[var(--t-bg-2)]" />
+                          <div className="h-3 w-48 animate-pulse rounded-[var(--t-radius-sm)] bg-[var(--t-bg-2)]" />
                         </div>
-                        <div className="h-7 w-24 animate-pulse rounded-full bg-white/6" />
+                        <div className="h-7 w-24 animate-pulse rounded-[var(--t-radius-sm)] bg-[var(--t-bg-2)]" />
                       </div>
-                      <div className="relative overflow-hidden rounded-[24px] border border-white/8 bg-[var(--bg-primary)]/60 p-6">
+                      <div className="relative overflow-hidden rounded-[var(--t-radius-sm)] border border-[var(--t-line-soft)] bg-[var(--t-bg)] p-6">
                         <div className="mb-8 flex justify-center">
-                          <div className="h-4 w-40 animate-pulse rounded-full bg-[var(--accent)]/16" />
+                          <div className="h-4 w-40 animate-pulse rounded-[var(--t-radius-sm)] bg-[var(--accent-soft)]" />
                         </div>
                         <div className="space-y-3">
                           {Array.from({ length: 6 }).map((_, rowIndex) => (
@@ -340,11 +340,11 @@ export function MovieBookingFlow({
                               key={rowIndex}
                               className="flex items-center justify-center gap-2"
                             >
-                              <div className="mr-3 h-4 w-4 animate-pulse rounded-full bg-white/8" />
+                              <div className="mr-3 h-4 w-4 animate-pulse rounded-full bg-[var(--t-bg-2)]" />
                               {Array.from({ length: 8 }).map((_, seatIndex) => (
                                 <div
                                   key={seatIndex}
-                                  className="h-7 w-7 animate-pulse rounded-[10px] border border-white/8 bg-white/6"
+                                  className="h-7 w-7 animate-pulse rounded-[var(--t-radius-sm)] border border-[var(--t-line-soft)] bg-[var(--t-bg-2)]"
                                 />
                               ))}
                             </div>
@@ -355,7 +355,7 @@ export function MovieBookingFlow({
                   </motion.div>
                 ) : error ? (
                   <motion.div
-                    className="rounded-[24px] border border-red-500/40 bg-red-500/10 p-4 text-sm text-red-100"
+                    className="rounded-[var(--t-radius-sm)] border border-[var(--t-danger)]/40 bg-[var(--danger-soft)] p-4 text-sm text-[var(--danger-ink)]"
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                   >
@@ -384,24 +384,24 @@ export function MovieBookingFlow({
                 exit={{ opacity: 0, x: -18 }}
                 transition={sectionTransition}
               >
-                <div className="rounded-[24px] border border-white/8 bg-black/10 p-4">
-                  <p className="text-sm font-semibold text-[var(--accent)]">
+                <div className="rounded-[var(--t-radius-sm)] border border-[var(--t-line-soft)] bg-[var(--t-bg-2)] p-4">
+                  <p className="text-sm font-semibold text-[var(--t-accent)]">
                     Step 3: Confirm & Reserve
                   </p>
-                  <p className="text-sm text-[var(--text-secondary)]">
+                  <p className="text-sm text-[var(--t-muted)]">
                     Review your seats and reserve them before moving to checkout.
                   </p>
                 </div>
 
-                <div className="rounded-[24px] border border-white/8 bg-black/10 p-4 space-y-3">
-                  <p className="text-sm text-[var(--text-secondary)]">
+                <div className="space-y-3 rounded-[var(--t-radius-sm)] border border-[var(--t-line-soft)] bg-[var(--t-bg-2)] p-4">
+                  <p className="text-sm text-[var(--t-muted)]">
                     Selected seats: {selectedSeats.length}
                   </p>
-                  <ul className="space-y-1 text-sm text-[var(--text-primary)]">
+                  <ul className="space-y-1 text-sm text-[var(--t-ink)]">
                     {selectedSeats.map((seat, index) => (
                       <motion.li
                         key={seat.id}
-                        className="flex items-center justify-between rounded-xl bg-white/6 px-3 py-2 transition-colors duration-300 hover:bg-white/10"
+                        className="flex items-center justify-between rounded-[var(--t-radius-sm)] border border-[var(--t-line-soft)] bg-[var(--t-surface)] px-3 py-2"
                         initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.22, delay: index * 0.03 }}
@@ -438,7 +438,7 @@ export function MovieBookingFlow({
                 </div>
 
                 {error ? (
-                  <div className="rounded-[24px] border border-red-500/40 bg-red-500/10 p-4 text-sm text-red-100">
+                  <div className="rounded-[var(--t-radius-sm)] border border-[var(--t-danger)]/40 bg-[var(--danger-soft)] p-4 text-sm text-[var(--danger-ink)]">
                     <div className="flex items-center gap-2">
                       <AlertCircle className="h-4 w-4" />
                       {error}
@@ -451,7 +451,7 @@ export function MovieBookingFlow({
         </motion.div>
 
         <motion.aside
-          className="cinema-surface rounded-[30px] p-5"
+          className="cinema-surface p-5"
           initial={{ opacity: 0, x: 16 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.35, delay: 0.1 }}
@@ -497,11 +497,11 @@ export function MovieBookingFlow({
                 activeStep === 2
               }
               className={cn(
-                "rounded-2xl px-4 py-3 text-sm font-semibold transition-all duration-300",
+                "rounded-[var(--t-radius-btn)] border-[length:var(--t-border-w)] px-4 py-3 text-sm font-semibold transition-all duration-200",
                 (activeStep === 0 && resolvedShowtimeId) ||
                   (activeStep === 1 && selectedSeats.length > 0)
-                  ? "cinema-ring bg-[var(--accent)] text-black hover:-translate-y-0.5 hover:bg-[var(--accent-hover)]"
-                  : "cursor-not-allowed bg-white/8 text-[var(--text-secondary)]",
+                  ? "border-[var(--t-accent)] bg-[var(--t-accent)] text-[var(--t-accent-ink)] shadow-[var(--t-shadow-btn)] hover:opacity-90"
+                  : "cursor-not-allowed border-[var(--t-line-soft)] bg-[var(--t-bg-2)] text-[var(--t-muted)]",
               )}
             >
               {activeStep === 2
@@ -512,7 +512,7 @@ export function MovieBookingFlow({
 
             <button
               onClick={activeStep > 0 ? goBack : undefined}
-              className="rounded-2xl border border-white/8 px-4 py-3 text-sm font-medium text-[var(--text-secondary)] transition-all duration-300 hover:bg-white/6 enabled:hover:-translate-y-0.5"
+              className="rounded-[var(--t-radius-btn)] border-[length:var(--t-border-w)] border-[var(--t-line)] px-4 py-3 text-sm font-medium text-[var(--t-ink)] transition hover:border-[var(--t-accent)] hover:text-[var(--t-accent)] disabled:opacity-40"
               disabled={activeStep === 0 || isReservingSeats}
             >
               Back
@@ -522,7 +522,7 @@ export function MovieBookingFlow({
               <motion.button
                 onClick={() => void handleProceedToCheckout()}
                 disabled={selectedSeats.length === 0 || isReservingSeats}
-                className="rounded-2xl bg-emerald-500 px-4 py-3 text-sm font-bold text-black transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-400 disabled:opacity-50"
+                className="rounded-[var(--t-radius-btn)] border-[length:var(--t-border-w)] border-[var(--t-success)] bg-[var(--t-success)] px-4 py-3 text-sm font-bold text-white transition hover:opacity-90 disabled:opacity-50"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.25 }}

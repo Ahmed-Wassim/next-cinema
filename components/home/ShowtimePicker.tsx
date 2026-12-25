@@ -91,10 +91,10 @@ export function ShowtimePicker({
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.985 }}
               className={cn(
-                "rounded-full border px-4 py-2 text-sm font-medium transition-all duration-300",
+                "rounded-[var(--t-radius-btn)] border-[length:var(--t-border-w)] px-4 py-2 text-sm font-medium transition-colors",
                 activeBranch === b
-                  ? "cinema-ring border-[var(--accent)]/40 bg-[var(--accent)]/12 text-[var(--text-primary)]"
-                  : "border-white/8 bg-white/5 text-[var(--text-secondary)] hover:-translate-y-0.5 hover:border-[var(--accent)]/24 hover:bg-black/10 hover:text-[var(--text-primary)]",
+                  ? "border-[var(--t-accent)] bg-[var(--t-accent)] text-[var(--t-accent-ink)]"
+                  : "border-[var(--t-line)] bg-[var(--t-bg-2)] text-[var(--t-ink)] hover:border-[var(--t-accent)]",
               )}
             >
               {b}
@@ -119,10 +119,10 @@ export function ShowtimePicker({
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.985 }}
               className={cn(
-                "rounded-2xl border px-4 py-3 text-left text-sm font-medium transition-all duration-300",
+                "rounded-[var(--t-radius-sm)] border-[length:var(--t-border-w)] px-4 py-3 text-left text-sm font-medium transition-colors",
                 activeDate === d
-                  ? "border-[var(--accent)]/35 bg-[var(--bg-primary)] text-[var(--text-primary)] shadow-[0_12px_30px_rgba(2,6,23,0.2)]"
-                  : "border-white/8 bg-white/5 text-[var(--text-secondary)] hover:-translate-y-0.5 hover:border-[var(--accent)]/24 hover:bg-black/10 hover:text-[var(--text-primary)]",
+                  ? "border-[var(--t-accent)] bg-[var(--t-surface)] text-[var(--t-ink)] shadow-[var(--t-shadow-btn)]"
+                  : "border-[var(--t-line-soft)] bg-[var(--t-bg-2)] text-[var(--t-muted)] hover:border-[var(--t-accent)] hover:text-[var(--t-ink)]",
               )}
             >
               {formatDate(d)}
@@ -159,10 +159,10 @@ export function ShowtimePicker({
                 whileHover={{ y: -3 }}
                 whileTap={{ scale: 0.99 }}
                 className={cn(
-                  "group relative overflow-hidden rounded-2xl border px-5 py-4 text-left text-sm font-semibold transition-all duration-300",
+                  "group relative overflow-hidden rounded-[var(--t-radius-sm)] border-[length:var(--t-border-w)] px-5 py-4 text-left text-sm font-semibold transition-colors",
                   selectedShowtimeId === s.id
-                    ? "cinema-ring border-[var(--accent)]/45 bg-[var(--accent)]/10 text-[var(--text-primary)]"
-                    : "border-white/8 bg-white/5 text-[var(--text-secondary)] hover:-translate-y-1 hover:border-[var(--accent)]/35 hover:bg-black/10 hover:text-[var(--text-primary)]",
+                    ? "border-[var(--t-accent)] bg-[var(--accent-soft)] text-[var(--t-ink)]"
+                    : "border-[var(--t-line-soft)] bg-[var(--t-bg-2)] text-[var(--t-ink)] hover:border-[var(--t-accent)]",
                 )}
               >
                 <div className="absolute inset-0 bg-gradient-to-br from-[var(--accent)]/0 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-hover:from-[var(--accent)]/14" />

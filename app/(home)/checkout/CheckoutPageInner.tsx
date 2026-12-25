@@ -31,32 +31,32 @@ export function CheckoutPageInner() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6 rounded-3xl border border-[var(--border)] bg-[var(--bg-secondary)] p-6">
+    <div className="mx-auto max-w-3xl space-y-6 rounded-[var(--t-radius)] border-[length:var(--t-border-w)] border-[var(--t-line)] bg-[var(--t-surface)] p-6 shadow-[var(--t-shadow)]">
       <Stepper
         steps={["Movie", "Showtime", "Seats", "Payment"]}
         currentStepIndex={3}
       />
       <div>
-        <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
+        <p className="text-xs font-semibold uppercase tracking-widest text-[var(--t-accent)]">
           Step 4 of 4
         </p>
-        <h1 className="text-3xl font-extrabold text-[var(--text-primary)]">
-          Booking & Payment
+        <h1 className="font-display text-3xl font-bold text-[var(--t-ink)]">
+          Booking &amp; Payment
         </h1>
-        <p className="mt-1 text-sm text-[var(--text-secondary)]">
+        <p className="mt-1 text-sm text-[var(--t-muted)]">
           Seats are reserved. Complete your customer details and payment to
           confirm the booking.
         </p>
       </div>
-      <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-primary)]/40 p-4">
-        <h3 className="font-semibold text-[var(--text-primary)]">
+      <div className="rounded-[var(--t-radius-sm)] border border-[var(--t-line-soft)] bg-[var(--t-bg-2)] p-4">
+        <h3 className="font-semibold text-[var(--t-ink)]">
           Seat summary
         </h3>
         <div className="mt-3 flex flex-wrap gap-2">
           {seatIds.map((id) => (
             <span
               key={id}
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)]/15 px-3 py-1.5 text-xs font-medium text-[var(--accent)]"
+              className="inline-flex items-center gap-2 rounded-[var(--t-radius-badge)] border border-[var(--t-accent)]/30 bg-[var(--accent-soft)] px-3 py-1 text-xs font-medium text-[var(--t-accent)]"
             >
               <Ticket className="h-3 w-3" /> Seat {id}
             </span>

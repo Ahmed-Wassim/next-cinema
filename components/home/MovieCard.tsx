@@ -8,8 +8,13 @@ interface MovieCardProps {
   movie: HomeMovie;
 }
 
+function enhanceImage(url?: string | null) {
+  if (!url) return url;
+  return url.replace('/t/p/w500/', '/t/p/w780/').replace('/t/p/w342/', '/t/p/w780/');
+}
+
 export function MovieCard({ movie }: MovieCardProps) {
-  const poster = movie.poster || "/placeholder-poster.svg";
+  const poster = enhanceImage(movie.poster) || "/placeholder-poster.svg";
 
   return (
     <Link

@@ -246,7 +246,7 @@ export function CheckoutClient({
                       </p>
                     </div>
                     <div className="grid gap-2 text-sm text-emerald-100 sm:grid-cols-4">
-                      <div className="rounded-lg bg-black/10 px-3 py-2">
+                      <div className="rounded-[var(--t-radius-sm)] border border-[var(--t-line-soft)] bg-[var(--t-bg-2)] px-3 py-2">
                         <p className="text-xs uppercase tracking-wide text-emerald-200/70">
                           Subtotal
                         </p>
@@ -257,7 +257,7 @@ export function CheckoutClient({
                           ) ?? "From server"}
                         </p>
                       </div>
-                      <div className="rounded-lg bg-black/10 px-3 py-2">
+                      <div className="rounded-[var(--t-radius-sm)] border border-[var(--t-line-soft)] bg-[var(--t-bg-2)] px-3 py-2">
                         <p className="text-xs uppercase tracking-wide text-emerald-200/70">
                           Offer discount
                         </p>
@@ -269,7 +269,7 @@ export function CheckoutClient({
                           ) ?? "0"}
                         </p>
                       </div>
-                      <div className="rounded-lg bg-black/10 px-3 py-2">
+                      <div className="rounded-[var(--t-radius-sm)] border border-[var(--t-line-soft)] bg-[var(--t-bg-2)] px-3 py-2">
                         <p className="text-xs uppercase tracking-wide text-emerald-200/70">
                           Coupon discount
                         </p>
@@ -281,7 +281,7 @@ export function CheckoutClient({
                           ) ?? "0"}
                         </p>
                       </div>
-                      <div className="rounded-lg bg-black/10 px-3 py-2">
+                      <div className="rounded-[var(--t-radius-sm)] border border-[var(--t-line-soft)] bg-[var(--t-bg-2)] px-3 py-2">
                         <p className="text-xs uppercase tracking-wide text-emerald-200/70">
                           Total
                         </p>

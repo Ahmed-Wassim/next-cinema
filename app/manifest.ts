@@ -2,16 +2,15 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Lumière — Cinema booking",
-    short_name: "Lumière",
-    description:
-      "Discover movies, book premium seats, and manage your cinema.",
+    name: "Cinema Booking & Management",
+    short_name: "Cinema",
+    description: "Discover movies, book seats, and manage your cinema.",
     start_url: "/",
     scope: "/",
     display: "standalone",
     orientation: "portrait",
-    background_color: "#17151e",
-    theme_color: "#17151e",
+    background_color: "#0b1d17",
+    theme_color: "#0b1d17",
     icons: [
       {
         src: "/icons/icon-192.png",
