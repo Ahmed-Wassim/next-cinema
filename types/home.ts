@@ -122,8 +122,12 @@ export interface CheckoutResponse {
 
 /* ── Confirmation ────────────────────────────────────────────── */
 
-export interface BookingConfirmation extends Booking {
+export interface BookingConfirmation {
+  id: number;
+  status: string;
   total_price?: number | string;
+  total_amount?: number | string;
+  currency?: string;
   created_at?: string;
   payment?: {
     transaction_ref?: string;
@@ -136,12 +140,13 @@ export interface BookingConfirmation extends Booking {
     branch?: string;
     movie?: HomeMovie;
   };
-  seats?: ShowtimeSeat[] | string;
+  seats?: ShowtimeSeat[];
   tickets?: Array<{
     id: number;
     seat_label?: string;
     qr_code?: string;
   }>;
+  [key: string]: unknown;
 }
 
 export type { CouponValidationPayload, CouponValidationResponse };

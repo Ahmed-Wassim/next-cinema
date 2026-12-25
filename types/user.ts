@@ -7,3 +7,14 @@ export interface User {
   created_at?: string;
   roles?: Role[];
 }
+
+export interface AuthResponse {
+  token?: string;
+  user?: User;
+  abilities?: string[];
+  data?: {
+    token?: string;
+    user?: User;
+    abilities?: string[];
+  };
+}

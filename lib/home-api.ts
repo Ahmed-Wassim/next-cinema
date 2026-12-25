@@ -1,3 +1,5 @@
+import { isLocalHostname } from "@/lib/tenant";
+
 type HomeApiResponse<T> = {
   data: T;
   status: number;
@@ -21,16 +23,16 @@ class HomeApiError extends Error {
   }
 }
 
-const HOME_API_BASE_URL =
-  process.env.NEXT_PUBLIC_TENANT_URL ?? "http://foo.cinema.test/api";
+function getBaseUrl() {
+  if (process.env.NEXT_PUBLIC_TENANT_URL) return process.env.NEXT_PUBLIC_TENANT_URL;
+  if (typeof window !== "undefined" && !isLocalHostname(window.location.hostname)) return "/api";
+  return "http://foo.cinema.test/api";
+}
 
-function buildHomeApiUrl(path: string) {
-  const normalizedBaseUrl = HOME_API_BASE_URL.endsWith("/")
-    ? HOME_API_BASE_URL
-    : `${HOME_API_BASE_URL}/`;
+function buildHomeApiUrl(path: string, baseUrl?: string) {
+  const base = (baseUrl ?? getBaseUrl()).replace(/\/+$/, "");
   const normalizedPath = path.replace(/^\/+/, "");
-
-  return new URL(normalizedPath, normalizedBaseUrl).toString();
+  return `${base}/${normalizedPath}`;
 }
 
 async function parseResponseBody<T>(response: Response) {
@@ -48,7 +50,7 @@ async function parseResponseBody<T>(response: Response) {
   return (text ? ({ message: text } as T) : ({} as T));
 }
 
-async function request<T>(path: string, init?: RequestInit) {
+async function request<T>(path: string, init?: RequestInit, baseUrl?: string) {
   const headers = new Headers(init?.headers);
   headers.set("Accept", "application/json");
 
@@ -56,7 +58,7 @@ async function request<T>(path: string, init?: RequestInit) {
     headers.set("Content-Type", "application/json");
   }
 
-  const response = await fetch(buildHomeApiUrl(path), {
+  const response = await fetch(buildHomeApiUrl(path, baseUrl), {
     cache: "no-store",
     ...init,
     headers,
@@ -81,22 +83,17 @@ async function request<T>(path: string, init?: RequestInit) {
 }
 
 export const homeApi = {
-  get<T>(path: string) {
-    return request<T>(path, { method: "GET" });
+  get<T>(path: string, baseUrl?: string) {
+    return request<T>(path, { method: "GET" }, baseUrl);
   },
-  post<T>(path: string, body?: unknown) {
+
+  post<T>(path: string, body?: unknown, init?: RequestInit) {
     return request<T>(path, {
+      ...init,
       method: "POST",
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: body === undefined ? init?.body : JSON.stringify(body),
     });
-  },
-  patch<T>(path: string, body?: unknown) {
-    return request<T>(path, {
-      method: "PATCH",
-      body: body === undefined ? undefined : JSON.stringify(body),
-    });
-  },
-  delete<T>(path: string) {
-    return request<T>(path, { method: "DELETE" });
   },
 };
+
+export { HomeApiError };

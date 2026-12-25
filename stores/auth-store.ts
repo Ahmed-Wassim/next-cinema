@@ -1,16 +1,10 @@
 import { create } from "zustand";
-
-interface UserProfile {
-  id: number;
-  name: string;
-  email: string;
-  [key: string]: any;
-}
+import type { User } from "@/types/user";
 
 interface AuthState {
-  user: UserProfile | null;
+  user: User | null;
   abilities: string[];
-  setAuthData: (user: UserProfile, abilities: string[]) => void;
+  setAuthData: (user: User, abilities: string[]) => void;
   clearAuthData: () => void;
 }
 
