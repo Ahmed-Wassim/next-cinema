@@ -375,10 +375,10 @@ export function SeatViewerCanvas({
           {(hoveredSeat.price_tier || hoveredSeat.price != null) && (
             <span className="ml-2 opacity-80">
               · {hoveredSeat.price_tier?.name ?? "Seat"}{" "}
-              {hoveredSeat.currency ?? hoveredSeat.price_tier?.currency ?? ""}
+              {String(hoveredSeat.currency ?? hoveredSeat.price_tier?.currency ?? "")}
               {" "}
               {typeof (hoveredSeat.price ?? hoveredSeat.price_tier?.price) === "number"
-                ? (hoveredSeat.price ?? hoveredSeat.price_tier?.price)?.toFixed(2)
+                ? Number(hoveredSeat.price ?? hoveredSeat.price_tier?.price).toFixed(2)
                 : String(hoveredSeat.price ?? hoveredSeat.price_tier?.price ?? "")}
             </span>
           )}

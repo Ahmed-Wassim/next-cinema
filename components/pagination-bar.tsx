@@ -21,7 +21,7 @@ export function PaginationBar({
   const { current_page, last_page } = meta;
 
   return (
-    <div className="flex flex-col gap-4 border-t border-zinc-200 pt-4 dark:border-zinc-800 sm:flex-row sm:items-end sm:justify-between">
+    <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="flex items-center gap-2">
         <Button
           type="button"
@@ -32,7 +32,7 @@ export function PaginationBar({
         >
           Previous
         </Button>
-        <span className="text-sm text-zinc-600 dark:text-zinc-400">
+        <span className="text-sm text-[var(--text-secondary)]">
           Page {current_page} of {last_page}
         </span>
         <Button

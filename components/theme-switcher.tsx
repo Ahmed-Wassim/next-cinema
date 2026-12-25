@@ -2,57 +2,21 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Palette, X } from "lucide-react";
+import { Check, Palette, X } from "lucide-react";
 
-type ThemeKey = "cinematic" | "luxury" | "neon";
+type ThemeKey = "luxe" | "garnet" | "evergreen" | "silver";
 
 type Theme = {
   name: string;
   key: ThemeKey;
-  vars: Record<string, string>;
-  glow: string;
+  swatches: [string, string];
 };
 
 const themes: Theme[] = [
-  {
-    name: "Classic",
-    key: "cinematic",
-    vars: {
-      "--bg-primary": "#0B0B0F",
-      "--bg-secondary": "#14141A",
-      "--accent": "#E50914",
-      "--accent-hover": "#FF2A2A",
-      "--text-primary": "#FFFFFF",
-      "--text-secondary": "#B3B3B3",
-    },
-    glow: "rgba(229, 9, 20, 0.35)",
-  },
-  {
-    name: "Luxury",
-    key: "luxury",
-    vars: {
-      "--bg-primary": "#0A0A0A",
-      "--bg-secondary": "#121212",
-      "--accent": "#D4AF37",
-      "--accent-soft": "#F5E6A9",
-      "--text-primary": "#FFFFFF",
-      "--text-secondary": "#CFCFCF",
-    },
-    glow: "rgba(212, 175, 55, 0.35)",
-  },
-  {
-    name: "Neon",
-    key: "neon",
-    vars: {
-      "--bg-primary": "#07070A",
-      "--bg-secondary": "#111827",
-      "--accent": "#00E5FF",
-      "--accent-secondary": "#7C3AED",
-      "--text-primary": "#F9FAFB",
-      "--text-secondary": "#9CA3AF",
-    },
-    glow: "rgba(0, 229, 255, 0.30)",
-  },
+  { name: "Velvet Room", key: "luxe", swatches: ["#211e2a", "#ef8a6e"] },
+  { name: "Blue Hour", key: "garnet", swatches: ["#19283b", "#79cad8"] },
+  { name: "Cypress", key: "evergreen", swatches: ["#1c2d27", "#afd59a"] },
+  { name: "Matinee Paper", key: "silver", swatches: ["#fbf8f1", "#8d4350"] },
 ];
 
 const STORAGE_KEY = "cinemaTheme";
@@ -66,36 +30,33 @@ const panelTransition = {
 
 function applyTheme(theme: Theme) {
   const root = document.documentElement;
-  Object.entries(theme.vars).forEach(([key, value]) => {
-    root.style.setProperty(key, value);
-  });
-
-  root.style.setProperty("--border", theme.vars["--accent"] ?? "#333");
-  root.style.setProperty("--background", theme.vars["--bg-primary"] ?? "#07070A");
-  root.style.setProperty("--foreground", theme.vars["--text-primary"] ?? "#f8fafc");
-  root.style.setProperty("--color-background", theme.vars["--bg-primary"] ?? "#07070A");
-  root.style.setProperty("--color-foreground", theme.vars["--text-primary"] ?? "#f8fafc");
-  root.style.setProperty("--theme-glow", theme.glow);
   root.dataset.theme = theme.key;
+  root.classList.toggle("dark", theme.key !== "silver");
 }
 
-function getThemeByKey(key?: ThemeKey | string | null): Theme | undefined {
-  return themes.find((theme) => theme.key === key);
+function getThemeByKey(key?: string | null): Theme | undefined {
+  const migratedKey =
+    key === "classic" ? "garnet" : key === "neon" ? "evergreen" : key === "light" ? "silver" : key;
+  return themes.find((theme) => theme.key === migratedKey);
 }
 
 function subscribe(onStoreChange: () => void) {
-  window.addEventListener("storage", onStoreChange);
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key !== STORAGE_KEY) return;
+    applyTheme(getThemeByKey(event.newValue) ?? themes[0]);
+    onStoreChange();
+  };
+
+  window.addEventListener("storage", handleStorage);
   window.addEventListener(THEME_CHANGE_EVENT, onStoreChange);
   return () => {
-    window.removeEventListener("storage", onStoreChange);
+    window.removeEventListener("storage", handleStorage);
     window.removeEventListener(THEME_CHANGE_EVENT, onStoreChange);
   };
 }
 
 function getThemeKeySnapshot() {
-  return (
-    getThemeByKey(window.localStorage.getItem(STORAGE_KEY))?.key ?? themes[0].key
-  );
+  return getThemeByKey(document.documentElement.dataset.theme)?.key ?? themes[0].key;
 }
 
 function getThemeKeyServerSnapshot() {
@@ -112,28 +73,47 @@ export default function ThemeSwitcher() {
   const activeTheme = getThemeByKey(activeThemeKey) ?? themes[0];
 
   useEffect(() => {
-    applyTheme(activeTheme);
-  }, [activeTheme]);
+    try {
+      const savedTheme = window.localStorage.getItem(STORAGE_KEY);
+      const theme = getThemeByKey(savedTheme) ?? themes[0];
+      applyTheme(theme);
+      window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
+    } catch (error) {
+      console.error("Could not restore the saved color palette.", error);
+    }
+  }, []);
 
   const handleSelect = (theme: Theme) => {
     applyTheme(theme);
-    window.localStorage.setItem(STORAGE_KEY, theme.key);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, theme.key);
+    } catch (error) {
+      console.error("Could not save the selected color palette.", error);
+    }
     window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-[100] flex flex-col items-end gap-3 pointer-events-none">
+    <div className="pointer-events-none fixed bottom-5 right-5 z-[100] flex flex-col items-end gap-3">
       <AnimatePresence>
         {isExpanded && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 10, x: 10 }}
-            animate={{ opacity: 1, scale: 1, y: 0, x: 0 }}
-            exit={{ opacity: 0, scale: 0.9, y: 10, x: 10 }}
+            id="cinema-palette-options"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 8 }}
             transition={panelTransition}
-            className="pointer-events-auto flex flex-col gap-2 rounded-2xl border border-white/10 bg-black/80 p-2 backdrop-blur-xl shadow-2xl min-w-[160px]"
+            className="pointer-events-auto flex w-[min(18rem,calc(100vw-2.5rem))] flex-col gap-1 rounded-lg border border-[var(--border)] bg-[var(--bg-secondary)] p-3 shadow-[var(--card-shadow)]"
+            role="group"
+            aria-label="Choose a color palette"
           >
-            <div className="px-2 py-1 mb-1 border-b border-white/5">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Pick Style</p>
+            <div className="mb-2 border-b border-[var(--border)] px-2 pb-3">
+              <p className="text-xs font-semibold text-[var(--text-primary)]">
+                Color palette
+              </p>
+              <p className="mt-1 text-[11px] text-[var(--text-muted)]">
+                Choose a look for the whole cinema.
+              </p>
             </div>
             {themes.map((theme) => {
               const isActive = theme.key === activeTheme.key;
@@ -141,22 +121,31 @@ export default function ThemeSwitcher() {
                 <button
                   key={theme.key}
                   onClick={() => handleSelect(theme)}
-                  className={`flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left transition-all hover:bg-white/5 ${
-                    isActive ? "bg-white/10" : ""
+                  aria-pressed={isActive}
+                  className={`flex w-full items-center gap-3 rounded-md px-2.5 py-2.5 text-left transition-colors hover:bg-[var(--accent-soft)] ${
+                    isActive ? "bg-[var(--accent-soft)]" : ""
                   }`}
                 >
                   <span
-                    className="h-2 w-2 rounded-full"
-                    style={{ backgroundColor: theme.vars["--accent"] }}
+                    className="h-7 w-7 shrink-0 rounded-sm border border-[var(--border)]"
+                    style={{
+                      background: `linear-gradient(135deg, ${theme.swatches[0]} 0 52%, ${theme.swatches[1]} 52% 100%)`,
+                    }}
                   />
-                  <span className={`text-xs font-medium ${isActive ? "text-white" : "text-zinc-400"}`}>
+                  <span
+                    className={`flex-1 text-sm font-medium ${
+                      isActive
+                        ? "text-[var(--text-primary)]"
+                        : "text-[var(--text-secondary)]"
+                    }`}
+                  >
                     {theme.name}
                   </span>
                   {isActive && (
-                      <motion.span 
-                        layoutId="active-dot"
-                        className="ml-auto flex h-1 w-1 rounded-full bg-[var(--accent)]" 
-                      />
+                    <Check
+                      className="h-4 w-4 text-[var(--accent)]"
+                      aria-hidden="true"
+                    />
                   )}
                 </button>
               );
@@ -167,16 +156,25 @@ export default function ThemeSwitcher() {
 
       <motion.button
         type="button"
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        onClick={() => setIsExpanded(!isExpanded)}
-        className="pointer-events-auto relative flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-black/60 text-white shadow-lg backdrop-blur-md transition-colors hover:border-[var(--accent)]/50"
+        onClick={() => setIsExpanded((expanded) => !expanded)}
+        className="pointer-events-auto inline-flex h-11 items-center gap-2.5 rounded-full border border-[var(--panel-border)] bg-[var(--bg-secondary)] px-3.5 text-[var(--text-primary)] shadow-[var(--card-shadow)] transition-colors hover:border-[var(--accent)]"
+        aria-label="Choose a color palette"
+        aria-expanded={isExpanded}
+        aria-controls="cinema-palette-options"
+        aria-haspopup="true"
       >
-        <span className="absolute inset-0 rounded-full bg-[var(--accent)] opacity-10 animate-pulse" />
+        <span
+          className="h-3 w-3 rounded-full"
+          style={{ backgroundColor: activeTheme.swatches[1] }}
+        />
+        <span className="text-xs font-medium">{activeTheme.name}</span>
         {isExpanded ? (
-          <X className="h-4 w-4 relative z-10" />
+          <X className="h-4 w-4 text-[var(--text-muted)]" aria-hidden="true" />
         ) : (
-          <Palette className="h-4 w-4 relative z-10" />
+          <Palette
+            className="h-4 w-4 text-[var(--accent)]"
+            aria-hidden="true"
+          />
         )}
       </motion.button>
     </div>

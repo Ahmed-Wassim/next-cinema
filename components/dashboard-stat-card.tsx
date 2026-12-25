@@ -17,11 +17,11 @@ type DashboardStatCardProps = {
 
 const toneClasses = {
   primary:
-    "from-[color:var(--primary)]/18 via-[color:var(--primary)]/8 to-transparent text-[color:var(--primary)]",
+    "from-[color:var(--accent)]/22 via-[color:var(--accent)]/8 to-transparent text-[color:var(--accent)]",
   secondary:
-    "from-[color:var(--secondary)]/20 via-[color:var(--secondary)]/10 to-transparent text-[color:var(--secondary)]",
+    "from-[color:var(--info)]/20 via-[color:var(--info)]/8 to-transparent text-[color:var(--info)]",
   accent:
-    "from-[color:var(--accent)]/22 via-[color:var(--accent)]/10 to-transparent text-[color:var(--accent)]",
+    "from-[color:var(--accent-2)]/22 via-[color:var(--accent-2)]/10 to-transparent text-[color:var(--accent-2)]",
 } as const;
 
 export function DashboardStatCard({
@@ -48,32 +48,32 @@ export function DashboardStatCard({
           />
           <div className="relative flex items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-zinc-500 dark:text-zinc-400">
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--text-muted)]">
                 {label}
               </p>
               <motion.p
                 key={String(value)}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="mt-3 text-3xl font-semibold tracking-tight text-zinc-950 dark:text-white"
+                className="font-display mt-3 text-3xl font-semibold tracking-tight text-[var(--text-primary)]"
               >
                 {value}
               </motion.p>
             </div>
-            <div className="rounded-2xl border border-white/50 bg-white/80 p-3 shadow-lg shadow-black/5 dark:border-white/10 dark:bg-white/5">
+            <div className="rounded-2xl border border-[var(--panel-border)] bg-[var(--accent-soft)] p-3">
               <Icon className="h-5 w-5" />
             </div>
           </div>
-          <p className="relative text-sm leading-6 text-zinc-600 dark:text-zinc-300">
+          <p className="relative text-sm leading-6 text-[var(--text-secondary)]">
             {hint}
           </p>
           {typeof progress === "number" ? (
             <div className="relative mt-auto space-y-2">
-              <div className="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+              <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
                 <span>Completion</span>
                 <span>{Math.round(progress)}%</span>
               </div>
-              <div className="h-2 overflow-hidden rounded-full bg-zinc-200/80 dark:bg-white/10">
+              <div className="h-2 overflow-hidden rounded-full bg-white/10">
                 <motion.div
                   initial={{ width: 0 }}
                   animate={{ width: `${Math.max(0, Math.min(progress, 100))}%` }}
@@ -81,10 +81,10 @@ export function DashboardStatCard({
                   className={cn(
                     "h-full rounded-full bg-gradient-to-r",
                     tone === "secondary"
-                      ? "from-[color:var(--secondary)] to-cyan-300"
+                      ? "from-[color:var(--info)] to-[color:var(--text-secondary)]"
                       : tone === "accent"
-                        ? "from-[color:var(--accent)] to-amber-200"
-                        : "from-[color:var(--primary)] to-indigo-300",
+                        ? "from-[color:var(--accent-2)] to-[color:var(--accent)]"
+                        : "from-[color:var(--accent)] to-[color:var(--accent-hover)]",
                   )}
                 />
               </div>

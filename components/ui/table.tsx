@@ -6,7 +6,7 @@ const Table = React.forwardRef<
   HTMLTableElement,
   React.HTMLAttributes<HTMLTableElement>
 >(({ className, ...props }, ref) => (
-  <div className="relative w-full overflow-auto rounded-[24px] border border-white/10 bg-white/55 p-2 shadow-[0_20px_40px_rgba(15,23,42,0.08)] dark:bg-white/[0.03]">
+  <div className="relative w-full overflow-auto rounded-[24px] border border-[var(--panel-border)] bg-[var(--card)] p-2 shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
     <table
       ref={ref}
       className={cn("w-full caption-bottom text-sm", className)}
@@ -43,7 +43,7 @@ const TableFooter = React.forwardRef<
   <tfoot
     ref={ref}
     className={cn(
-      "border-t bg-zinc-100/50 font-medium dark:bg-zinc-800/50 [&>tr]:last:border-b-0",
+      "border-t border-[var(--border)] bg-white/[0.03] font-medium [&>tr]:last:border-b-0",
       className,
     )}
     {...props}
@@ -58,7 +58,7 @@ const TableRow = React.forwardRef<
   <tr
     ref={ref}
     className={cn(
-      "border-b border-zinc-200/80 transition-all hover:bg-[color:var(--primary)]/5 data-[state=selected]:bg-[color:var(--primary)]/8 dark:border-white/10 dark:hover:bg-white/5",
+      "border-b border-[var(--border)] transition-all hover:bg-[color:var(--accent)]/5 data-[state=selected]:bg-[color:var(--accent)]/10",
       className,
     )}
     {...props}
@@ -73,7 +73,7 @@ const TableHead = React.forwardRef<
   <th
     ref={ref}
     className={cn(
-      "h-11 px-4 text-left align-middle text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500 dark:text-zinc-400 [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
+      "h-11 px-4 text-left align-middle text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-muted)] [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
       className,
     )}
     {...props}
@@ -102,7 +102,7 @@ const TableCaption = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <caption
     ref={ref}
-    className={cn("mt-4 text-sm text-zinc-600 dark:text-zinc-400", className)}
+    className={cn("mt-4 text-sm text-[var(--text-secondary)]", className)}
     {...props}
   />
 ));

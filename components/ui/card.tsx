@@ -6,7 +6,7 @@ function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
       className={cn(
-        "cinema-surface rounded-[24px] text-zinc-950 dark:text-zinc-50",
+        "rounded-[18px] border border-[var(--panel-border)] bg-[var(--card)] text-[var(--text-primary)] shadow-[var(--card-shadow)]",
         className,
       )}
       {...props}
@@ -41,7 +41,7 @@ function CardDescription({
 }: React.HTMLAttributes<HTMLParagraphElement>) {
   return (
     <p
-      className={cn("text-sm leading-6 text-zinc-600 dark:text-zinc-400", className)}
+      className={cn("text-sm leading-6 text-[var(--text-secondary)]", className)}
       {...props}
     />
   );

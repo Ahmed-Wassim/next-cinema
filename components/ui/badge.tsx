@@ -4,19 +4,21 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
-  "inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-[color:var(--primary)]/50",
+  "inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-[color:var(--accent)]/50",
   {
     variants: {
       variant: {
         default:
-          "border-transparent bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-50 dark:text-zinc-900",
+          "border-[var(--panel-border)] bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]",
         secondary:
-          "border-transparent bg-zinc-100 text-zinc-900 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-50",
-        outline: "text-zinc-950 dark:text-zinc-50",
+          "border-[var(--border)] bg-[var(--bg-tertiary)] text-[var(--text-secondary)] hover:bg-[var(--accent-soft)] hover:text-[var(--text-primary)]",
+        outline: "border-[var(--border)] text-[var(--text-primary)]",
+        gold:
+          "border-[var(--panel-border)] bg-[var(--accent-soft)] text-[var(--accent)]",
         success:
-          "border-transparent bg-emerald-500/15 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300",
+          "border-[var(--success)]/25 bg-[var(--success-soft)] text-[var(--success-ink)]",
         destructive:
-          "border-transparent bg-red-500/15 text-red-700 hover:bg-red-500/20 dark:text-red-300",
+          "border-[var(--danger)]/25 bg-[var(--danger-soft)] text-[var(--danger-ink)]",
       },
     },
     defaultVariants: {

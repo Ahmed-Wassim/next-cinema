@@ -102,7 +102,7 @@ interface SeatDesignerCanvasProps {
   snapEnabled: boolean;
   snapStep: number;
   hallId: number;
-  sectionId: number;
+  sectionId?: number;
   defaultTierId: number;
   paintTierId: number;
   nextRowLabel: string;
