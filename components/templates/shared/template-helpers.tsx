@@ -7,6 +7,7 @@ import {
   BarChart3,
   Building2,
   Clapperboard,
+  CreditCard,
   LayoutDashboard,
   MapPinned,
   Palette,
@@ -52,6 +53,7 @@ export const DASHBOARD_NAV_ITEMS: NavItemDef[] = [
   { href: "/dashboard/showtimes", label: "Showtimes", icon: Ticket, permission: "showtime-view" },
   { href: "/dashboard/discounts", label: "Discounts", icon: Percent, permission: "discount-view" },
   { href: "/dashboard/payments", label: "Payments", icon: ReceiptText, permission: "payment-view" },
+  { href: "/dashboard/payment-settings", label: "Payment settings", icon: CreditCard, permission: "payment-settings-manage" },
   { href: "/dashboard/analytics", label: "Analytics", icon: BarChart3, permission: "analytics-view" },
   { href: "/dashboard/appearance", label: "Appearance", icon: Palette },
 ];
@@ -68,6 +70,7 @@ export const SECTION_LABELS: Record<string, string> = {
   showtimes: "Showtimes",
   discounts: "Discounts",
   payments: "Payments",
+  "payment-settings": "Payment settings",
   analytics: "Analytics",
   appearance: "Appearance",
 };
