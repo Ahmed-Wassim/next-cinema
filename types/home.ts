@@ -9,6 +9,7 @@ import type {
 export interface HomeMovie {
   id: number;
   title: string;
+  runtime?: number | null;
   poster?: string | null;
   backdrop?: string | null;
   overview?: string | null;

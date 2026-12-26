@@ -181,21 +181,37 @@ export function FeaturedFilm({
 
     return (
       <section
-        className={`my-6 overflow-hidden border border-[var(--t-line)] bg-[var(--t-surface)] ${isLoading ? "film-feature-loading" : "p-8 sm:p-12"}`}
+        className={`mx-auto my-6 max-w-[1200px] overflow-hidden ${variant === "editorial"
+          ? "border-y border-[var(--t-line)]"
+          : variant === "frame"
+            ? "rounded-[var(--t-radius)] border-[length:var(--t-border-w)] border-[var(--t-line)] bg-[var(--t-surface)] p-3"
+            : variant === "cards"
+              ? "border-[3px] border-[var(--t-line)] bg-[var(--t-surface)] p-4"
+              : "rounded-[var(--t-radius)] border-[length:var(--t-border-w)] border-[var(--t-line)] bg-[var(--t-surface)] p-4"}`}
         aria-busy={isLoading}
-        aria-label={isLoading ? "Loading films" : "Film catalog"}
+        aria-label={isLoading ? "Loading featured film" : "Film catalog"}
       >
         {isLoading ? (
-          <div className="grid min-h-[300px] items-end gap-6 p-5 sm:p-9 md:grid-cols-[1fr_0.7fr]">
-            <div className="space-y-4">
-              <div className="h-3 w-32 animate-pulse motion-reduce:animate-none bg-[var(--t-line)]" />
-              <div className="h-12 max-w-md animate-pulse motion-reduce:animate-none bg-[var(--t-line-soft)]" />
-              <div className="h-4 max-w-lg animate-pulse motion-reduce:animate-none bg-[var(--t-line-soft)]" />
+          <div className="grid items-center gap-6 p-4 sm:p-6 md:grid-cols-[minmax(220px,320px)_1fr]">
+            <div className="mx-auto aspect-[2/3] w-full max-w-[320px] animate-pulse bg-[var(--t-bg-2)] motion-reduce:animate-none" />
+            <div className="flex flex-col justify-center py-4">
+              <div className="h-3 w-40 animate-pulse bg-[var(--t-line)] motion-reduce:animate-none" />
+              <div className="mt-4 h-10 w-3/4 animate-pulse bg-[var(--t-line-soft)] motion-reduce:animate-none sm:h-14" />
+              <div className="mt-4 flex gap-2">
+                <div className="h-6 w-20 animate-pulse bg-[var(--t-line-soft)] motion-reduce:animate-none" />
+                <div className="h-6 w-16 animate-pulse bg-[var(--t-line-soft)] motion-reduce:animate-none" />
+                <div className="h-6 w-24 animate-pulse bg-[var(--t-line-soft)] motion-reduce:animate-none" />
+              </div>
+              <div className="mt-5 space-y-2">
+                <div className="h-3 w-full animate-pulse bg-[var(--t-line-soft)] motion-reduce:animate-none" />
+                <div className="h-3 w-5/6 animate-pulse bg-[var(--t-line-soft)] motion-reduce:animate-none" />
+                <div className="h-3 w-2/3 animate-pulse bg-[var(--t-line-soft)] motion-reduce:animate-none" />
+              </div>
+              <div className="mt-6 h-11 w-36 animate-pulse bg-[var(--t-accent)]/50 motion-reduce:animate-none" />
             </div>
-            <div className="hidden aspect-[3/2] animate-pulse motion-reduce:animate-none bg-[var(--t-bg-2)] md:block" />
           </div>
         ) : (
-          <div className="max-w-xl">
+          <div className="p-8 sm:p-12">
             <p className="text-sm text-[var(--t-muted)]">No films are listed right now.</p>
           </div>
         )}
@@ -207,32 +223,47 @@ export function FeaturedFilm({
   const details = [
     ...(movie.genres ?? []).slice(0, 2),
     ...(releaseYear ? [String(releaseYear)] : []),
+    ...(movie.runtime ? [`${movie.runtime} min`] : []),
+    ...(movie.language ? [movie.language.toUpperCase()] : []),
     ...(movie.rating != null ? [`Rated ${movie.rating.toFixed(1)}`] : []),
   ];
   const isWide = variant === "wide";
-  const layout = variant === "editorial"
-    ? "grid gap-6 border-y border-[var(--t-line)] py-5 md:grid-cols-[1.2fr_0.8fr]"
-    : variant === "cards"
-      ? "overflow-hidden border-[3px] border-[var(--t-line)] bg-[var(--t-surface)]"
+  const hasBackdrop = Boolean(movie.backdrop);
+  const useBackdrop = isWide && hasBackdrop;
+  const layout = !hasBackdrop
+    ? `mx-auto grid max-w-[1200px] items-center gap-6 overflow-hidden ${variant === "editorial"
+      ? "border-y border-[var(--t-line)] px-6 py-8"
       : variant === "frame"
-        ? "grid gap-4 overflow-hidden rounded-[var(--t-radius)] border-[length:var(--t-border-w)] border-[var(--t-line)] bg-[var(--t-surface)] p-3 md:grid-cols-[1.35fr_0.65fr]"
-        : "relative isolate overflow-hidden rounded-[var(--t-radius)] border-[length:var(--t-border-w)] border-[var(--t-line)] bg-black text-white";
+        ? "rounded-[var(--t-radius)] border-[length:var(--t-border-w)] border-[var(--t-line)] bg-[var(--t-surface)] p-3"
+        : variant === "cards"
+          ? "border-[3px] border-[var(--t-line)] bg-[var(--t-surface)] p-4"
+          : "rounded-[var(--t-radius)] border-[length:var(--t-border-w)] border-[var(--t-line)] bg-[var(--t-surface)] p-4"} md:grid-cols-[minmax(220px,320px)_1fr]`
+    : variant === "editorial"
+      ? "grid gap-6 border-y border-[var(--t-line)] py-5 md:grid-cols-[1.2fr_0.8fr]"
+      : variant === "cards"
+        ? "overflow-hidden border-[3px] border-[var(--t-line)] bg-[var(--t-surface)]"
+        : variant === "frame"
+          ? "grid gap-4 overflow-hidden rounded-[var(--t-radius)] border-[length:var(--t-border-w)] border-[var(--t-line)] bg-[var(--t-surface)] p-3 md:grid-cols-[1.35fr_0.65fr]"
+          : "relative isolate overflow-hidden rounded-[var(--t-radius)] border-[length:var(--t-border-w)] border-[var(--t-line)] bg-black text-white";
+  const imageWrap = hasBackdrop
+    ? "relative w-full"
+    : "relative mx-auto w-full max-w-[320px]";
 
   return (
     <section
       aria-labelledby="featured-film-title"
       className={`film-feature-enter my-6 ${layout}`}
     >
-      <div className={isWide ? "pointer-events-none absolute inset-0" : "relative"}>
+      <div className={useBackdrop ? "pointer-events-none absolute inset-0" : imageWrap}>
         <MoviePosterArt
           movie={movie}
           preferBackdrop
-          aspect={isWide ? "h-full min-h-[500px]" : variant === "cards" ? "aspect-[16/8]" : "aspect-[16/9]"}
+          aspect={useBackdrop ? "h-full min-h-[500px]" : hasBackdrop ? variant === "cards" ? "aspect-[16/8]" : "aspect-[16/9]" : "aspect-[2/3]"}
           className={variant === "frame" ? "rounded-[calc(var(--t-radius)-0.4rem)]" : ""}
-          imgClassName={isWide ? "object-center" : ""}
+          imgClassName={useBackdrop ? "object-center" : ""}
           priority
         />
-        {isWide ? (
+        {useBackdrop ? (
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/55 to-black/10"
@@ -240,35 +271,42 @@ export function FeaturedFilm({
         ) : null}
       </div>
       <div
-        className={isWide
-          ? "flex min-h-[500px] max-w-3xl flex-col justify-end px-6 py-9 sm:px-10 sm:py-12 md:px-14"
+        className={useBackdrop
+          ? "relative z-10 flex min-h-[500px] max-w-3xl flex-col justify-end px-6 py-9 sm:px-10 sm:py-12 md:px-14"
           : variant === "cards"
             ? "p-5 sm:p-8"
             : "flex flex-col justify-center px-4 py-6 sm:px-7"}
       >
-        <p className={`text-xs font-semibold ${isWide ? "text-white/75" : "text-[var(--t-muted)]"}`}>
+        <p className={`text-xs font-semibold ${useBackdrop ? "text-white/75" : "text-[var(--t-muted)]"}`}>
           Now showing at {cinemaName}
         </p>
-        <h1
+        <h2
           id="featured-film-title"
-          className={`font-display mt-2 text-3xl font-semibold leading-[1.02] sm:text-5xl ${isWide ? "text-white" : "text-[var(--t-ink)]"}`}
+          className={`font-display mt-2 text-3xl font-semibold leading-[1.02] sm:text-5xl ${useBackdrop ? "text-white" : "text-[var(--t-ink)]"}`}
         >
           {movie.title}
-        </h1>
+        </h2>
         {details.length > 0 ? (
-          <p className={`mt-3 text-xs font-medium ${isWide ? "text-white/75" : "text-[var(--t-muted)]"}`}>
-            {details.join(" / ")}
-          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {details.map((detail) => (
+              <span
+                key={detail}
+                className={`border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] ${useBackdrop ? "border-white/30 text-white/85" : "border-[var(--t-line)] text-[var(--t-muted)]"}`}
+              >
+                {detail}
+              </span>
+            ))}
+          </div>
         ) : null}
         {movie.overview ? (
-          <p className={`mt-4 line-clamp-3 max-w-2xl text-sm leading-6 ${isWide ? "text-white/85" : "text-[var(--t-muted)]"}`}>
+          <p className={`mt-4 line-clamp-4 max-w-2xl text-sm leading-6 ${useBackdrop ? "text-white/85" : "text-[var(--t-muted)]"}`}>
             {movie.overview}
           </p>
         ) : null}
         <Link
           href={`/movies/${movie.id}`}
           onClick={() => onSelect?.(movie.id)}
-          className={`mt-6 inline-flex min-h-11 w-fit items-center justify-center border px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--t-accent)] motion-reduce:transition-none ${isWide
+          className={`mt-6 inline-flex min-h-11 w-fit items-center justify-center border px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--t-accent)] motion-reduce:transition-none ${useBackdrop
             ? "border-[var(--t-accent)] bg-[var(--t-accent)] text-[var(--t-accent-ink)] hover:brightness-110"
             : "border-[var(--t-accent)] bg-[var(--t-accent)] text-[var(--t-accent-ink)] hover:opacity-85"}`}
         >
