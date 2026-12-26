@@ -16,6 +16,8 @@ import {
 import {
   getSectionTitle,
   isNavActive,
+  DashboardMovieShelf,
+  FeaturedFilm,
   MoviePosterArt,
   TemplateRevenueChart,
   useVisibleDashboardLinks,
@@ -74,6 +76,8 @@ function HomeView() {
           </a>
         </div>
       </section>
+
+      <FeaturedFilm movie={movies[0]} variant="frame" />
 
       <section id="zen-films" className="border-t border-[var(--t-line-soft)] py-16">
         <div className="mb-10 flex items-baseline justify-between">
@@ -169,6 +173,7 @@ function DashboardOverviewView() {
   const ov = useDashboardOverview();
   return (
     <div className="space-y-8">
+      <DashboardMovieShelf movies={ov.canViewMovies ? ov.data?.movies.value?.rows ?? [] : []} variant="frame" />
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {[
           { k: "Revenue", v: ov.canViewAnalytics && ov.data?.trends.value ? formatDashboardCurrency(ov.totalRevenue) : ov.metricDisplay(ov.canViewAnalytics, ov.data?.trends, () => "—") },
