@@ -17,6 +17,8 @@ import {
   getReleaseYear,
   getSectionTitle,
   isNavActive,
+  DashboardMovieShelf,
+  FeaturedFilm,
   MoviePosterArt,
   TemplateRevenueChart,
   useVisibleDashboardLinks,
@@ -121,6 +123,8 @@ function HomeView() {
           </div>
         </div>
       </section>
+
+      <FeaturedFilm movie={movies[0]} variant="editorial" />
 
       <section id="programme" className="mx-auto max-w-[1200px] px-7 py-16">
         <div className="mb-12 text-center">
@@ -321,6 +325,7 @@ function DashboardOverviewView() {
 
   return (
     <div className="space-y-8">
+      <DashboardMovieShelf movies={ov.canViewMovies ? ov.data?.movies.value?.rows ?? [] : []} variant="editorial" />
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--t-line)] pb-6">
         <div>
           <h1 className="font-display text-3xl tracking-[0.12em]">OVERVIEW</h1>

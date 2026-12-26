@@ -17,6 +17,8 @@ import {
   getReleaseYear,
   getSectionTitle,
   isNavActive,
+  DashboardMovieShelf,
+  FeaturedFilm,
   MoviePosterArt,
   TemplateRevenueChart,
   useVisibleDashboardLinks,
@@ -101,6 +103,8 @@ function HomeView() {
           </div>
         </div>
       </section>
+
+      <FeaturedFilm movie={movies[0]} variant="wide" />
 
       <section id="index" className="mx-auto max-w-[1240px] px-8 py-16">
         <div className="flex items-baseline justify-between border-b border-[var(--t-line)] pb-3">
@@ -236,6 +240,7 @@ function DashboardOverviewView() {
   const ov = useDashboardOverview();
   return (
     <div className="space-y-8">
+      <DashboardMovieShelf movies={ov.canViewMovies ? ov.data?.movies.value?.rows ?? [] : []} variant="wide" />
       <div className="grid grid-cols-2 border border-[var(--t-line)] lg:grid-cols-4">
         {[
           { k: "01 Revenue", v: ov.canViewAnalytics && ov.data?.trends.value ? formatDashboardCurrency(ov.totalRevenue) : ov.metricDisplay(ov.canViewAnalytics, ov.data?.trends, () => "—") },
