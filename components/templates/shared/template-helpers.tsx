@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import {
   Armchair,
   BarChart3,
@@ -109,6 +110,7 @@ export function MoviePosterArt({
   imgClassName = "",
   aspect = "aspect-[3/4]",
   priority = false,
+  preferBackdrop = false,
 }: {
   movie: HomeMovie;
   index?: number;
@@ -116,8 +118,9 @@ export function MoviePosterArt({
   imgClassName?: string;
   aspect?: string;
   priority?: boolean;
+  preferBackdrop?: boolean;
 }) {
-  const src = movie.poster || movie.backdrop;
+  const src = preferBackdrop ? movie.backdrop || movie.poster : movie.poster || movie.backdrop;
   const gradients = [
     "linear-gradient(155deg,#1c3a4d,#0b1924)",
     "linear-gradient(155deg,#5c2a22,#240c0a)",
@@ -155,6 +158,74 @@ export function MoviePosterArt({
         </div>
       )}
     </div>
+  );
+}
+
+export function FeaturedFilm({
+  movie,
+  variant = "wide",
+}: {
+  movie?: HomeMovie;
+  variant?: "wide" | "editorial" | "frame";
+}) {
+  if (!movie || (!movie.backdrop && !movie.poster)) return null;
+
+  const layout = variant === "editorial"
+    ? "grid gap-6 border-y border-[var(--t-line)] py-6 md:grid-cols-[1.4fr_1fr]"
+    : variant === "frame"
+      ? "grid gap-5 overflow-hidden rounded-[2rem] border border-[var(--t-line)] bg-[var(--t-surface)] p-3 md:grid-cols-[1.5fr_1fr]"
+      : "grid gap-5 overflow-hidden rounded-2xl border border-[var(--t-line)] bg-[var(--t-surface)] md:grid-cols-[1.65fr_1fr]";
+
+  return (
+    <Link href={`/movies/${movie.id}`} className={`group my-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--t-accent)] ${layout}`}>
+      <MoviePosterArt
+        movie={movie}
+        preferBackdrop
+        aspect="aspect-[16/8] md:aspect-[16/7]"
+        className={variant === "frame" ? "rounded-[1.5rem]" : ""}
+        imgClassName="transition duration-500 group-hover:scale-[1.025] motion-reduce:transition-none"
+        priority
+      />
+      <div className="flex flex-col justify-center px-4 py-5 md:px-7">
+        <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[var(--t-accent)]">Featured film</span>
+        <h2 className="font-display mt-3 text-2xl font-semibold leading-tight sm:text-3xl">{movie.title}</h2>
+        {movie.overview ? <p className="mt-3 line-clamp-3 text-sm leading-6 text-[var(--t-muted)]">{movie.overview}</p> : null}
+        <span className="mt-5 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--t-accent)]">See showtimes</span>
+      </div>
+    </Link>
+  );
+}
+
+export function DashboardMovieShelf({
+  movies,
+  variant = "strip",
+}: {
+  movies: Array<{ id: number; title: string; poster_url: string }>;
+  variant?: "strip" | "cards" | "editorial";
+}) {
+  const available = movies.filter((movie) => movie.poster_url).slice(0, 5);
+  if (available.length === 0) return null;
+
+  return (
+    <section className={`border border-[var(--t-line)] bg-[var(--t-surface)] p-4 sm:p-5 ${variant === "cards" ? "rounded-3xl" : variant === "editorial" ? "border-x-0 px-0" : "rounded-xl"}`}>
+      <div className="mb-4 flex items-end justify-between gap-4">
+        <div>
+          <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--t-accent)]">Your catalogue</p>
+          <h2 className="font-display mt-1 text-lg font-semibold">Films on screen</h2>
+        </div>
+        <Link href="/dashboard/movies" className="text-xs font-medium text-[var(--t-accent)] hover:underline">Manage films</Link>
+      </div>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        {available.map((movie) => (
+          <Link key={movie.id} href={`/dashboard/movies/${movie.id}`} className="group min-w-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--t-accent)]">
+            <div className="relative aspect-[3/4] overflow-hidden bg-[var(--t-bg-2)]">
+              <Image src={movie.poster_url} alt={movie.title} fill sizes="(max-width: 640px) 45vw, 18vw" unoptimized className="object-cover transition duration-300 group-hover:scale-[1.03] motion-reduce:transition-none" />
+            </div>
+            <p className="mt-2 truncate text-xs font-medium group-hover:text-[var(--t-accent)]">{movie.title}</p>
+          </Link>
+        ))}
+      </div>
+    </section>
   );
 }
 
