@@ -16,6 +16,8 @@ import {
 import {
   getSectionTitle,
   isNavActive,
+  DashboardMovieShelf,
+  FeaturedFilm,
   MoviePosterArt,
   TemplateRevenueChart,
   useVisibleDashboardLinks,
@@ -115,6 +117,8 @@ function HomeView() {
           </a>
         </div>
       </section>
+
+      <FeaturedFilm movie={movies[0]} variant="frame" />
 
       <section id="films" className="pb-16">
         <h2 className="font-display mb-7 text-2xl font-semibold">Featured Programme</h2>
@@ -242,6 +246,7 @@ function DashboardOverviewView() {
   const ov = useDashboardOverview();
   return (
     <div className="space-y-5">
+      <DashboardMovieShelf movies={ov.canViewMovies ? ov.data?.movies.value?.rows ?? [] : []} variant="frame" />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[
           { k: "Revenue", v: ov.canViewAnalytics && ov.data?.trends.value ? formatDashboardCurrency(ov.totalRevenue) : ov.metricDisplay(ov.canViewAnalytics, ov.data?.trends, () => "—") },

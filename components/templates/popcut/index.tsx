@@ -16,6 +16,8 @@ import {
 import {
   getSectionTitle,
   isNavActive,
+  DashboardMovieShelf,
+  FeaturedFilm,
   MoviePosterArt,
   TemplateRevenueChart,
   useVisibleDashboardLinks,
@@ -125,6 +127,8 @@ function HomeView() {
           ))}
         </div>
       </div>
+
+      <FeaturedFilm movie={movies[0]} variant="cards" />
 
       <section id="grid" className="mx-auto max-w-[1180px] px-5 py-14">
         <div className="mb-8 flex flex-wrap items-center gap-3">
@@ -270,6 +274,7 @@ function DashboardOverviewView() {
 
   return (
     <div className="space-y-6">
+      <DashboardMovieShelf movies={ov.canViewMovies ? ov.data?.movies.value?.rows ?? [] : []} variant="cards" />
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="font-display text-4xl uppercase">Dashboard Bento</h1>
         {ov.canViewShowtimes ? (
