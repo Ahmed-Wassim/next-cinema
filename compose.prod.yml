@@ -1,0 +1,14 @@
+﻿services:
+  cinema-next:
+    image: ${CINEMA_NEXT_IMAGE:?Set CINEMA_NEXT_IMAGE to the SHA-tagged frontend image}
+    container_name: cinema-next
+    restart: unless-stopped
+    networks:
+      - proxy
+      - cinema-internal
+
+networks:
+  proxy:
+    external: true
+  cinema-internal:
+    external: true
