@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { useTenantTheme } from "@/components/tenant-theme-provider";
 import { getTemplateSlots } from "@/lib/templates/registry";
@@ -12,9 +13,31 @@ export function StorefrontLayoutHost({ children }: { children: ReactNode }) {
 }
 
 export function HomeViewHost() {
-  const { template } = useTenantTheme();
+  const { template, cinema_name } = useTenantTheme();
   const { HomeView } = getTemplateSlots(template.slug);
-  return <HomeView />;
+
+  return (
+    <>
+      <section className="mx-auto max-w-[1200px] px-7 pb-10 pt-12 sm:pb-14 sm:pt-16">
+        <div className="max-w-3xl">
+          <p className="text-sm text-[var(--t-muted)]">Welcome to {cinema_name}</p>
+          <h1 className="font-display mt-3 text-4xl font-semibold leading-tight sm:text-6xl">
+            Find your next film.
+          </h1>
+          <p className="mt-4 max-w-xl text-sm leading-6 text-[var(--t-muted)] sm:text-base">
+            Browse what is showing and choose a showtime.
+          </p>
+          <Link
+            href="#featured-film"
+            className="mt-6 inline-flex min-h-11 items-center border border-[var(--t-line)] px-5 py-2 text-sm font-semibold text-[var(--t-accent)] transition-colors hover:bg-[var(--t-accent)] hover:text-[var(--t-accent-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--t-accent)]"
+          >
+            Explore films
+          </Link>
+        </div>
+      </section>
+      <div id="featured-film"><HomeView /></div>
+    </>
+  );
 }
 
 export function MovieBookingViewHost(props: TemplateMovieBookingViewProps) {
