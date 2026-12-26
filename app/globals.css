@@ -96,6 +96,21 @@ body {
   outline-offset: 2px;
 }
 
+@keyframes film-feature-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.film-feature-enter {
+  animation: film-feature-arrive 620ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
 @keyframes marquee-slide {
   from {
     transform: translateX(0);
@@ -189,7 +204,9 @@ body {
   .animate-marquee,
   .animate-cursor-blink,
   .animate-aura-pulse,
-  .animate-shimmer-slide {
+  .animate-shimmer-slide,
+  .animate-pulse,
+  .film-feature-enter {
     animation: none !important;
   }
 }

@@ -94,40 +94,9 @@ function HomeView() {
 
   return (
     <div>
-      <section className="relative overflow-hidden border-b border-[var(--t-line)] px-6 py-24 text-center">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-30"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, var(--t-line-soft) 1px, transparent 1px), linear-gradient(to bottom, var(--t-line-soft) 1px, transparent 1px)",
-            backgroundSize: "48px 48px",
-          }}
-        />
-        <div className="relative mx-auto max-w-3xl">
-          <p className="text-xs font-bold uppercase tracking-[0.38em] text-[var(--t-accent-2)]">
-            Live Transmission · {cinema_name}
-          </p>
-          <h1
-            className="font-display mt-5 text-4xl font-black uppercase tracking-[0.1em] sm:text-6xl"
-            style={{ textShadow: "0 0 24px color-mix(in srgb, var(--t-accent) 60%, transparent)" }}
-          >
-            Enter The <span className="text-[var(--t-accent)]">Screen</span>
-          </h1>
-          <p className="mx-auto mt-4 max-w-xl text-base text-[var(--t-muted)]">
-            High-voltage cinema bookings with live seat locking and instant digital tickets.
-          </p>
-          <a
-            href="#deck"
-            className="font-display mt-8 inline-block border-2 border-[var(--t-accent-2)] bg-[var(--t-accent-2)] px-8 py-3 text-xs font-bold uppercase tracking-[0.22em] text-[var(--t-accent-ink)]"
-            style={{ boxShadow: "0 0 22px color-mix(in srgb, var(--t-accent-2) 55%, transparent)" }}
-          >
-            Explore Films
-          </a>
-        </div>
-      </section>
 
-      <FeaturedFilm movie={movies[0]} variant="cards" />
+
+      <FeaturedFilm movie={movies[0]} cinemaName={cinema_name} onSelect={selectMovie} isLoading={isLoading} hasError={Boolean(error)} variant="cards" />
 
       <section id="deck" className="mx-auto max-w-[1200px] px-6 py-16">
         <h2 className="font-display mb-8 text-2xl font-bold uppercase tracking-[0.14em] text-[var(--t-accent-2)]">
@@ -145,7 +114,9 @@ function HomeView() {
           </div>
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {movies.map((movie, idx) => (
+            {movies.length <= 1 ? (
+              <p className="col-span-full border border-[var(--t-line-soft)] bg-[var(--t-surface)] p-8 text-center text-sm text-[var(--t-muted)]">{movies.length === 0 ? "No films are listed right now." : "The featured film is the only one listed right now."}</p>
+            ) : movies.slice(1).map((movie, idx) => (
               <Link
                 key={movie.id}
                 href={`/movies/${movie.id}`}

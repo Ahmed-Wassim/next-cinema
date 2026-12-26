@@ -80,20 +80,9 @@ function HomeView() {
 
   return (
     <div className="mx-auto max-w-[1140px] px-6 py-12">
-      <section className="mb-12 border border-[var(--t-line)] bg-[var(--t-surface)] p-6">
-        <p className="text-xs text-[var(--t-muted)]">// BOOT SEQUENCE COMPLETE</p>
-        <h1 className="mt-2 text-3xl font-bold text-[var(--t-accent)] sm:text-5xl">
-          &gt; {cinema_name.toUpperCase()}
-        </h1>
-        <p className="mt-3 max-w-2xl text-sm text-[var(--t-ink)]">
-          Select a screening below to inspect live hall availability, reserve seats, and issue QR tickets.
-        </p>
-        <a href="#catalog" className="mt-5 inline-block border border-[var(--t-accent)] bg-[var(--t-accent)] px-5 py-2 text-xs font-bold text-[var(--t-accent-ink)]">
-          ./browse --now-playing
-        </a>
-      </section>
 
-      <FeaturedFilm movie={movies[0]} variant="wide" />
+
+      <FeaturedFilm movie={movies[0]} cinemaName={cinema_name} onSelect={selectMovie} isLoading={isLoading} hasError={Boolean(error)} variant="wide" />
 
       <section id="catalog">
         <div className="mb-5 border-b border-[var(--t-line)] pb-2 text-xs text-[var(--t-accent)]">
@@ -111,7 +100,9 @@ function HomeView() {
           </div>
         ) : (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {movies.map((movie, idx) => (
+            {movies.length <= 1 ? (
+              <p className="col-span-full border border-[var(--t-line-soft)] bg-[var(--t-surface)] p-8 text-center text-sm text-[var(--t-muted)]">{movies.length === 0 ? "No films are listed right now." : "The featured film is the only one listed right now."}</p>
+            ) : movies.slice(1).map((movie, idx) => (
               <Link
                 key={movie.id}
                 href={`/movies/${movie.id}`}
@@ -231,11 +222,11 @@ function DashboardOverviewView() {
       </div>
       <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
         <div className="border border-[var(--t-line)] bg-[var(--t-surface)] p-4">
-          <div className="mb-3 text-xs text-[var(--t-accent)]">// revenue_series.chart</div>
+          <div className="mb-3 text-xs text-[var(--t-accent)]">{"//"} revenue_series.chart</div>
           <TemplateRevenueChart data={ov.chartData} variant="bar" />
         </div>
         <div className="border border-[var(--t-line)] bg-[var(--t-surface)] p-4 text-xs">
-          <div className="mb-3 text-[var(--t-accent)]">// next_screenings.log</div>
+          <div className="mb-3 text-[var(--t-accent)]">{"//"} next_screenings.log</div>
           {ov.upcomingShowtimes.map((s) => (
             <div key={s.id} className="flex justify-between border-b border-[var(--t-line-soft)] py-2 last:border-b-0">
               <span>{ov.movieTitles.get(s.movie_id) ?? `film_${s.movie_id}`}</span>
@@ -245,7 +236,7 @@ function DashboardOverviewView() {
         </div>
       </div>
       <div className="border border-[var(--t-line)] bg-[var(--t-surface)] p-4 text-xs">
-        <div className="mb-3 text-[var(--t-accent)]">// recent_payments.log</div>
+        <div className="mb-3 text-[var(--t-accent)]">{"//"} recent_payments.log</div>
         {ov.data?.payments.value?.map((p) => (
           <div key={p.id} className="flex justify-between py-1.5">
             <span>#{p.booking_id} {p.booking?.customer?.name ?? "guest"}</span>

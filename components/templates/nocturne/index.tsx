@@ -65,24 +65,9 @@ function HomeView() {
 
   return (
     <div className="mx-auto max-w-[1200px] px-7">
-      <section className="relative overflow-hidden border-b border-[var(--t-line)] py-20">
-        <span aria-hidden="true" className="pointer-events-none absolute right-[8%] top-8 h-64 w-64 rounded-full border border-[var(--t-accent)]/20" />
-        <span aria-hidden="true" className="pointer-events-none absolute right-[10.5%] top-14 h-52 w-52 rounded-full border border-[var(--t-accent)]/12" />
-        <p className="text-[11px] font-semibold uppercase tracking-[0.4em] text-[var(--t-accent)]">
-          Late Evening · {cinema_name}
-        </p>
-        <h1 className="font-display mt-5 max-w-3xl text-5xl font-medium leading-[0.95] sm:text-7xl">
-          Intimate cinema <em className="italic text-[var(--t-accent-2)]">after midnight</em>.
-        </h1>
-        <p className="mt-5 max-w-lg text-sm leading-7 text-[var(--t-muted)]">
-          Smoky velvet acoustics, curated screenings, and quiet reservation flows.
-        </p>
-        <a href="#nocturne-films" className="mt-8 inline-block border border-[var(--t-accent)] bg-[var(--t-accent)] px-7 py-3 text-xs font-semibold uppercase tracking-[0.22em] text-[var(--t-accent-ink)]">
-          Explore Screenings
-        </a>
-      </section>
 
-      <FeaturedFilm movie={movies[0]} variant="wide" />
+
+      <FeaturedFilm movie={movies[0]} cinemaName={cinema_name} onSelect={selectMovie} isLoading={isLoading} hasError={Boolean(error)} variant="wide" />
 
       <section id="nocturne-films" className="py-16">
         <h2 className="font-display mb-9 text-3xl font-medium">Tonight&apos;s Selection</h2>
@@ -94,7 +79,9 @@ function HomeView() {
           </div>
         ) : (
           <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-            {movies.map((movie, idx) => (
+            {movies.length <= 1 ? (
+              <p className="col-span-full border border-[var(--t-line-soft)] bg-[var(--t-surface)] p-8 text-center text-sm text-[var(--t-muted)]">{movies.length === 0 ? "No films are listed right now." : "The featured film is the only one listed right now."}</p>
+            ) : movies.slice(1).map((movie, idx) => (
               <Link key={movie.id} href={`/movies/${movie.id}`} onClick={() => selectMovie(movie.id)} className="group border border-[var(--t-line)] bg-[var(--t-surface)] transition hover:border-[var(--t-accent)]">
                 <MoviePosterArt movie={movie} index={idx} aspect="aspect-[3/4]" />
                 <div className="p-5">

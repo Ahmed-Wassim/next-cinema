@@ -81,50 +81,9 @@ function HomeView() {
 
   return (
     <div>
-      <section className="relative overflow-hidden border-b border-[var(--t-line)] px-7 py-24 text-center">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-4 border border-[var(--t-line-soft)]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-80 opacity-40"
-          style={{
-            background:
-              "radial-gradient(ellipse at 50% 0%, var(--t-effect-1), transparent 62%)",
-          }}
-        />
-        <div className="relative mx-auto max-w-3xl">
-          <p className="text-[11px] uppercase tracking-[0.52em] text-[var(--t-accent-2)]">
-            Grand Presentation
-          </p>
-          <h1 className="font-display mt-5 text-4xl font-medium tracking-[0.1em] text-[var(--t-ink)] sm:text-6xl">
-            {cinema_name.toUpperCase()} <em className="not-italic text-[var(--t-accent)]">THEATRE</em>
-          </h1>
-          <p className="mx-auto mt-4 max-w-xl text-base text-[var(--t-muted)]">
-            Experience timeless cinema inside an Art Deco sanctuary. Select tonight&apos;s feature and reserve your seats in the stalls or balcony.
-          </p>
-          <div className="mt-9 flex flex-wrap justify-center gap-4">
-            <a
-              href="#programme"
-              className="font-display border border-[var(--t-accent)] bg-[var(--t-accent)] px-8 py-3.5 text-xs uppercase tracking-[0.28em] text-[var(--t-accent-ink)] transition hover:opacity-90"
-            >
-              Reserve Seats
-            </a>
-            {movies[0] ? (
-              <Link
-                href={`/movies/${movies[0].id}`}
-                onClick={() => selectMovie(movies[0].id)}
-                className="font-display border border-[var(--t-accent)] px-8 py-3.5 text-xs uppercase tracking-[0.28em] text-[var(--t-accent)] transition hover:bg-[var(--t-accent)] hover:text-[var(--t-accent-ink)]"
-              >
-                Featured Film
-              </Link>
-            ) : null}
-          </div>
-        </div>
-      </section>
 
-      <FeaturedFilm movie={movies[0]} variant="editorial" />
+
+      <FeaturedFilm movie={movies[0]} cinemaName={cinema_name} onSelect={selectMovie} isLoading={isLoading} hasError={Boolean(error)} variant="editorial" />
 
       <section id="programme" className="mx-auto max-w-[1200px] px-7 py-16">
         <div className="mb-12 text-center">
@@ -154,13 +113,13 @@ function HomeView() {
               <div key={i} className="h-[460px] animate-pulse border border-[var(--t-line-soft)] bg-[var(--t-surface)]" />
             ))}
           </div>
-        ) : movies.length === 0 ? (
+        ) : movies.length <= 1 ? (
           <p className="border border-[var(--t-line-soft)] bg-[var(--t-surface)] p-12 text-center text-[var(--t-muted)]">
-            No films are currently on the marquee.
+            {movies.length === 0 ? "No films are currently on the marquee." : "The featured film is the only one listed right now."}
           </p>
         ) : (
           <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-            {movies.map((movie, idx) => (
+            {movies.slice(1).map((movie, idx) => (
               <Link
                 key={movie.id}
                 href={`/movies/${movie.id}`}

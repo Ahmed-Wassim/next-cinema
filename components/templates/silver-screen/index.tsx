@@ -57,20 +57,9 @@ function HomeView() {
 
   return (
     <div className="mx-auto max-w-[1200px] px-7">
-      <section className="border-b border-[var(--t-line)] py-20 text-center">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.5em] text-[var(--t-muted)]">{cinema_name} Presents</p>
-        <h1 className="font-display mt-5 text-5xl font-bold leading-[0.95] sm:text-7xl">
-          The Silver <em className="italic font-normal">Screen</em>
-        </h1>
-        <p className="mx-auto mt-5 max-w-lg text-base text-[var(--t-muted)]">
-          Timeless cinema glamour. Hover any monochrome poster to reveal its color.
-        </p>
-        <a href="#repertoire" className="mt-8 inline-block border border-[var(--t-accent)] bg-[var(--t-accent)] px-8 py-3.5 text-[11px] font-bold uppercase tracking-[0.22em] text-[var(--t-accent-ink)]">
-          View Programme
-        </a>
-      </section>
 
-      <FeaturedFilm movie={movies[0]} variant="editorial" />
+
+      <FeaturedFilm movie={movies[0]} cinemaName={cinema_name} onSelect={selectMovie} isLoading={isLoading} hasError={Boolean(error)} variant="editorial" />
 
       <section id="repertoire" className="py-16">
         <div className="mb-10 flex items-baseline justify-between border-b border-[var(--t-line)] pb-3">
@@ -85,7 +74,9 @@ function HomeView() {
           </div>
         ) : (
           <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-            {movies.map((movie, idx) => (
+            {movies.length <= 1 ? (
+              <p className="col-span-full border border-[var(--t-line-soft)] bg-[var(--t-surface)] p-8 text-center text-sm text-[var(--t-muted)]">{movies.length === 0 ? "No films are listed right now." : "The featured film is the only one listed right now."}</p>
+            ) : movies.slice(1).map((movie, idx) => (
               <Link key={movie.id} href={`/movies/${movie.id}`} onClick={() => selectMovie(movie.id)} className="group transition hover:-translate-y-1">
                 <div className="border border-[var(--t-line-soft)]">
                   <MoviePosterArt

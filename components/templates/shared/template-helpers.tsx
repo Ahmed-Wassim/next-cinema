@@ -163,36 +163,119 @@ export function MoviePosterArt({
 
 export function FeaturedFilm({
   movie,
+  cinemaName,
   variant = "wide",
+  isLoading = false,
+  hasError = false,
+  onSelect,
 }: {
   movie?: HomeMovie;
-  variant?: "wide" | "editorial" | "frame";
+  cinemaName: string;
+  variant?: "wide" | "editorial" | "frame" | "cards";
+  isLoading?: boolean;
+  hasError?: boolean;
+  onSelect?: (movieId: number) => void;
 }) {
-  if (!movie || (!movie.backdrop && !movie.poster)) return null;
+  if (!movie) {
+    if (hasError) return null;
 
+    return (
+      <section
+        className={`my-6 overflow-hidden border border-[var(--t-line)] bg-[var(--t-surface)] ${isLoading ? "film-feature-loading" : "p-8 sm:p-12"}`}
+        aria-busy={isLoading}
+        aria-label={isLoading ? "Loading films" : "Film catalog"}
+      >
+        {isLoading ? (
+          <div className="grid min-h-[300px] items-end gap-6 p-5 sm:p-9 md:grid-cols-[1fr_0.7fr]">
+            <div className="space-y-4">
+              <div className="h-3 w-32 animate-pulse motion-reduce:animate-none bg-[var(--t-line)]" />
+              <div className="h-12 max-w-md animate-pulse motion-reduce:animate-none bg-[var(--t-line-soft)]" />
+              <div className="h-4 max-w-lg animate-pulse motion-reduce:animate-none bg-[var(--t-line-soft)]" />
+            </div>
+            <div className="hidden aspect-[3/2] animate-pulse motion-reduce:animate-none bg-[var(--t-bg-2)] md:block" />
+          </div>
+        ) : (
+          <div className="max-w-xl">
+            <p className="text-sm text-[var(--t-muted)]">No films are listed right now.</p>
+          </div>
+        )}
+      </section>
+    );
+  }
+
+  const releaseYear = getReleaseYear(movie.release_date);
+  const details = [
+    ...(movie.genres ?? []).slice(0, 2),
+    ...(releaseYear ? [String(releaseYear)] : []),
+    ...(movie.rating != null ? [`Rated ${movie.rating.toFixed(1)}`] : []),
+  ];
+  const isWide = variant === "wide";
   const layout = variant === "editorial"
-    ? "grid gap-6 border-y border-[var(--t-line)] py-6 md:grid-cols-[1.4fr_1fr]"
-    : variant === "frame"
-      ? "grid gap-5 overflow-hidden rounded-[2rem] border border-[var(--t-line)] bg-[var(--t-surface)] p-3 md:grid-cols-[1.5fr_1fr]"
-      : "grid gap-5 overflow-hidden rounded-2xl border border-[var(--t-line)] bg-[var(--t-surface)] md:grid-cols-[1.65fr_1fr]";
+    ? "grid gap-6 border-y border-[var(--t-line)] py-5 md:grid-cols-[1.2fr_0.8fr]"
+    : variant === "cards"
+      ? "overflow-hidden border-[3px] border-[var(--t-line)] bg-[var(--t-surface)]"
+      : variant === "frame"
+        ? "grid gap-4 overflow-hidden rounded-[var(--t-radius)] border-[length:var(--t-border-w)] border-[var(--t-line)] bg-[var(--t-surface)] p-3 md:grid-cols-[1.35fr_0.65fr]"
+        : "relative isolate overflow-hidden rounded-[var(--t-radius)] border-[length:var(--t-border-w)] border-[var(--t-line)] bg-black text-white";
 
   return (
-    <Link href={`/movies/${movie.id}`} className={`group my-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--t-accent)] ${layout}`}>
-      <MoviePosterArt
-        movie={movie}
-        preferBackdrop
-        aspect="aspect-[16/8] md:aspect-[16/7]"
-        className={variant === "frame" ? "rounded-[1.5rem]" : ""}
-        imgClassName="transition duration-500 group-hover:scale-[1.025] motion-reduce:transition-none"
-        priority
-      />
-      <div className="flex flex-col justify-center px-4 py-5 md:px-7">
-        <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[var(--t-accent)]">Featured film</span>
-        <h2 className="font-display mt-3 text-2xl font-semibold leading-tight sm:text-3xl">{movie.title}</h2>
-        {movie.overview ? <p className="mt-3 line-clamp-3 text-sm leading-6 text-[var(--t-muted)]">{movie.overview}</p> : null}
-        <span className="mt-5 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--t-accent)]">See showtimes</span>
+    <section
+      aria-labelledby="featured-film-title"
+      className={`film-feature-enter my-6 ${layout}`}
+    >
+      <div className={isWide ? "pointer-events-none absolute inset-0" : "relative"}>
+        <MoviePosterArt
+          movie={movie}
+          preferBackdrop
+          aspect={isWide ? "h-full min-h-[500px]" : variant === "cards" ? "aspect-[16/8]" : "aspect-[16/9]"}
+          className={variant === "frame" ? "rounded-[calc(var(--t-radius)-0.4rem)]" : ""}
+          imgClassName={isWide ? "object-center" : ""}
+          priority
+        />
+        {isWide ? (
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/55 to-black/10"
+          />
+        ) : null}
       </div>
-    </Link>
+      <div
+        className={isWide
+          ? "flex min-h-[500px] max-w-3xl flex-col justify-end px-6 py-9 sm:px-10 sm:py-12 md:px-14"
+          : variant === "cards"
+            ? "p-5 sm:p-8"
+            : "flex flex-col justify-center px-4 py-6 sm:px-7"}
+      >
+        <p className={`text-xs font-semibold ${isWide ? "text-white/75" : "text-[var(--t-muted)]"}`}>
+          Now showing at {cinemaName}
+        </p>
+        <h1
+          id="featured-film-title"
+          className={`font-display mt-2 text-3xl font-semibold leading-[1.02] sm:text-5xl ${isWide ? "text-white" : "text-[var(--t-ink)]"}`}
+        >
+          {movie.title}
+        </h1>
+        {details.length > 0 ? (
+          <p className={`mt-3 text-xs font-medium ${isWide ? "text-white/75" : "text-[var(--t-muted)]"}`}>
+            {details.join(" / ")}
+          </p>
+        ) : null}
+        {movie.overview ? (
+          <p className={`mt-4 line-clamp-3 max-w-2xl text-sm leading-6 ${isWide ? "text-white/85" : "text-[var(--t-muted)]"}`}>
+            {movie.overview}
+          </p>
+        ) : null}
+        <Link
+          href={`/movies/${movie.id}`}
+          onClick={() => onSelect?.(movie.id)}
+          className={`mt-6 inline-flex min-h-11 w-fit items-center justify-center border px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--t-accent)] motion-reduce:transition-none ${isWide
+            ? "border-[var(--t-accent)] bg-[var(--t-accent)] text-[var(--t-accent-ink)] hover:brightness-110"
+            : "border-[var(--t-accent)] bg-[var(--t-accent)] text-[var(--t-accent-ink)] hover:opacity-85"}`}
+        >
+          View showtimes
+        </Link>
+      </div>
+    </section>
   );
 }
 
@@ -201,13 +284,13 @@ export function DashboardMovieShelf({
   variant = "strip",
 }: {
   movies: Array<{ id: number; title: string; poster_url: string }>;
-  variant?: "strip" | "cards" | "editorial";
+  variant?: "strip" | "cards" | "editorial" | "frame" | "wide";
 }) {
   const available = movies.filter((movie) => movie.poster_url).slice(0, 5);
   if (available.length === 0) return null;
 
   return (
-    <section className={`border border-[var(--t-line)] bg-[var(--t-surface)] p-4 sm:p-5 ${variant === "cards" ? "rounded-3xl" : variant === "editorial" ? "border-x-0 px-0" : "rounded-xl"}`}>
+    <section className={`border border-[var(--t-line)] bg-[var(--t-surface)] p-4 sm:p-5 ${variant === "cards" ? "rounded-3xl" : variant === "editorial" ? "border-x-0 px-0" : variant === "frame" ? "rounded-3xl" : "rounded-xl"}`}>
       <div className="mb-4 flex items-end justify-between gap-4">
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--t-accent)]">Your catalogue</p>

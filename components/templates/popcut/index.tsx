@@ -77,48 +77,7 @@ function HomeView() {
 
   return (
     <div>
-      <section className="border-b-4 border-[var(--t-line)]">
-        <div className="mx-auto grid max-w-[1180px] lg:grid-cols-[1.25fr_0.75fr]">
-          <div className="px-6 py-16 lg:border-r-4 lg:border-[var(--t-line)]">
-            <span className="inline-block border-[3px] border-[var(--t-line)] bg-[var(--t-danger)] px-3 py-1 text-xs font-bold uppercase tracking-widest text-white">
-              Now Playing
-            </span>
-            <h1 className="font-display mt-5 text-5xl uppercase leading-[0.94] sm:text-7xl">
-              BIG{" "}
-              <span className="inline-block border-[3px] border-[var(--t-line)] bg-[var(--t-accent-2)] px-3">
-                SCREEN
-              </span>{" "}
-              ENERGY.
-            </h1>
-            <p className="mt-4 max-w-lg text-lg font-medium">
-              Zero fluff, all thrills at {cinema_name}. Tap a movie poster and claim your seats before they sell out!
-            </p>
-            <a
-              href="#grid"
-              className="font-display mt-7 inline-block border-[3px] border-[var(--t-line)] bg-[var(--t-success)] px-7 py-3.5 text-sm uppercase text-[var(--t-ink)] transition hover:-translate-x-0.5 hover:-translate-y-0.5"
-              style={HARD_SHADOW}
-            >
-              Pick A Movie →
-            </a>
-          </div>
-          <div className="relative flex min-h-[280px] items-center justify-center bg-[var(--t-accent-3)] p-8">
-            <div className="absolute left-5 top-5 flex h-24 w-24 -rotate-12 items-center justify-center rounded-full border-[3px] border-[var(--t-line)] bg-[var(--t-accent)] text-center font-display text-xs uppercase leading-tight text-[var(--t-ink)]">
-              LIVE
-              <br />
-              SEATS
-            </div>
-            <div
-              className="flex h-64 w-48 rotate-3 flex-col items-center justify-center border-[3px] border-[var(--t-line)] bg-[var(--t-accent-2)] p-4 text-center"
-              style={{ boxShadow: "10px 10px 0 var(--t-line)" }}
-            >
-              <span className="font-display text-6xl text-[var(--t-ink)]">{movies.length || "6"}</span>
-              <span className="mt-2 border-2 border-[var(--t-line)] bg-[var(--t-surface)] px-2 py-0.5 text-xs font-bold uppercase">
-                Films Live
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
+
 
       <div className="overflow-hidden border-b-4 border-[var(--t-line)] bg-[var(--t-ink)] py-2.5 text-[var(--t-bg)]">
         <div className="animate-marquee inline-flex whitespace-nowrap font-display text-sm uppercase tracking-wider">
@@ -128,7 +87,7 @@ function HomeView() {
         </div>
       </div>
 
-      <FeaturedFilm movie={movies[0]} variant="cards" />
+      <FeaturedFilm movie={movies[0]} cinemaName={cinema_name} onSelect={selectMovie} isLoading={isLoading} hasError={Boolean(error)} variant="cards" />
 
       <section id="grid" className="mx-auto max-w-[1180px] px-5 py-14">
         <div className="mb-8 flex flex-wrap items-center gap-3">
@@ -151,7 +110,9 @@ function HomeView() {
           </div>
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {movies.map((movie, idx) => (
+            {movies.length <= 1 ? (
+              <p className="col-span-full border border-[var(--t-line-soft)] bg-[var(--t-surface)] p-8 text-center text-sm text-[var(--t-muted)]">{movies.length === 0 ? "No films are listed right now." : "The featured film is the only one listed right now."}</p>
+            ) : movies.slice(1).map((movie, idx) => (
               <Link
                 key={movie.id}
                 href={`/movies/${movie.id}`}

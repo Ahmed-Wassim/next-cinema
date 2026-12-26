@@ -70,20 +70,9 @@ function HomeView() {
 
   return (
     <div className="mx-auto max-w-[1200px] px-7 py-14">
-      <section className="mb-14 rounded-[28px] border border-[var(--t-line)] bg-[var(--t-surface)] p-10">
-        <span className="inline-block rounded-full bg-[var(--t-accent-2)]/20 px-4 py-1 text-xs font-bold text-[var(--t-ink)]">Sunny screenings · {cinema_name}</span>
-        <h1 className="font-display mt-4 max-w-2xl text-4xl leading-tight sm:text-6xl">
-          Movies under the <span className="text-[var(--t-accent)]">golden hour</span>.
-        </h1>
-        <p className="mt-4 max-w-lg text-base text-[var(--t-muted)]">
-          Easygoing art-deco comfort with seamless seat picking for every showtime.
-        </p>
-        <a href="#lineup" className="mt-7 inline-block rounded-full bg-[var(--t-accent)] px-7 py-3 text-sm font-bold text-[var(--t-accent-ink)]">
-          Browse Showtimes
-        </a>
-      </section>
 
-      <FeaturedFilm movie={movies[0]} variant="frame" />
+
+      <FeaturedFilm movie={movies[0]} cinemaName={cinema_name} onSelect={selectMovie} isLoading={isLoading} hasError={Boolean(error)} variant="frame" />
 
       <section id="lineup">
         <h2 className="font-display mb-7 text-3xl">Now Playing</h2>
@@ -95,7 +84,9 @@ function HomeView() {
           </div>
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {movies.map((movie, idx) => (
+            {movies.length <= 1 ? (
+              <p className="col-span-full border border-[var(--t-line-soft)] bg-[var(--t-surface)] p-8 text-center text-sm text-[var(--t-muted)]">{movies.length === 0 ? "No films are listed right now." : "The featured film is the only one listed right now."}</p>
+            ) : movies.slice(1).map((movie, idx) => (
               <Link key={movie.id} href={`/movies/${movie.id}`} onClick={() => selectMovie(movie.id)} className="group overflow-hidden rounded-[20px] border border-[var(--t-line)] bg-[var(--t-surface)] transition hover:-translate-y-1">
                 <MoviePosterArt movie={movie} index={idx} aspect="aspect-[3/4]" />
                 <div className="p-5">

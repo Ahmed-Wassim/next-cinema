@@ -55,33 +55,13 @@ function StorefrontLayout({ children }: { children: ReactNode }) {
 
 function HomeView() {
   const { cinema_name } = useTenantTheme();
-  const { featuredMovie, movies, isLoading, error, reload, selectMovie } = useMoviesCatalog();
+  const { movies, isLoading, error, reload, selectMovie } = useMoviesCatalog();
 
   return (
     <div className="mx-auto max-w-[1200px] px-7 py-14">
-      <section className="mb-16 grid items-end gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-        <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[var(--t-accent)]">Sunlit Cinema · {cinema_name}</p>
-          <h1 className="font-display mt-4 text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl">
-            Warm evenings, <em className="italic font-medium text-[var(--t-accent-2)]">timeless film</em>.
-          </h1>
-          <p className="mt-5 max-w-lg text-base text-[var(--t-muted)]">
-            Settle into terracotta warmth and reserve seats for tonight&apos;s curated screenings.
-          </p>
-          <a href="#solara-grid" className="mt-7 inline-block rounded-full bg-[var(--t-accent)] px-7 py-3 text-sm font-bold text-[var(--t-accent-ink)]">
-            Explore Films
-          </a>
-        </div>
-        <div className="mx-auto w-full max-w-[320px] overflow-hidden rounded-b-2xl rounded-t-full border border-[var(--t-line)] bg-[var(--t-surface)] p-3">
-          {featuredMovie ? (
-            <MoviePosterArt movie={featuredMovie} aspect="aspect-[3/4]" className="rounded-b-xl rounded-t-full" priority />
-          ) : (
-            <div className="aspect-[3/4] rounded-b-xl rounded-t-full bg-[var(--t-bg-2)]" />
-          )}
-        </div>
-      </section>
 
-      <FeaturedFilm movie={movies[0]} variant="frame" />
+
+      <FeaturedFilm movie={movies[0]} cinemaName={cinema_name} onSelect={selectMovie} isLoading={isLoading} hasError={Boolean(error)} variant="frame" />
 
       <section id="solara-grid">
         <h2 className="font-display mb-8 text-3xl font-bold">On Screen This Week</h2>
@@ -93,7 +73,9 @@ function HomeView() {
           </div>
         ) : (
           <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-            {movies.map((movie, idx) => (
+            {movies.length <= 1 ? (
+              <p className="col-span-full border border-[var(--t-line-soft)] bg-[var(--t-surface)] p-8 text-center text-sm text-[var(--t-muted)]">{movies.length === 0 ? "No films are listed right now." : "The featured film is the only one listed right now."}</p>
+            ) : movies.slice(1).map((movie, idx) => (
               <Link key={movie.id} href={`/movies/${movie.id}`} onClick={() => selectMovie(movie.id)} className="group overflow-hidden rounded-2xl border border-[var(--t-line)] bg-[var(--t-surface)] p-3 transition hover:-translate-y-1">
                 <MoviePosterArt movie={movie} index={idx} aspect="aspect-[3/4]" className="rounded-b-lg rounded-t-full" />
                 <div className="px-2 pb-2 pt-4 text-center">

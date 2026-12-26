@@ -9,7 +9,6 @@ import { MovieBookingFlow } from "@/components/home/MovieBookingFlow";
 import { useMoviesCatalog } from "@/hooks/use-movies-catalog";
 import {
   formatDashboardCurrency,
-  formatPaymentAmount,
   formatShowtimeDate,
   useDashboardOverview,
 } from "@/hooks/use-dashboard-overview";
@@ -75,21 +74,9 @@ function HomeView() {
 
   return (
     <div className="mx-auto max-w-[1160px] px-6 py-14">
-      <section className="relative mb-14 overflow-hidden rounded-[28px] border-4 border-[var(--t-line)] bg-[var(--t-surface)] p-10 text-center">
-        <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-[var(--t-accent-3)]/50" />
-        <p className="text-xs font-bold uppercase tracking-[0.28em] text-[var(--t-accent-2)]">Tonight&apos;s Feature Lineup</p>
-        <h1 className="font-display mt-3 text-4xl text-[var(--t-accent)] sm:text-6xl" style={{ textShadow: "2px 2px 0 var(--t-line)" }}>
-          See You at {cinema_name}
-        </h1>
-        <p className="mx-auto mt-4 max-w-lg text-base text-[var(--t-muted)]">
-          Warm seats, retro charm, and instant online booking for every screening.
-        </p>
-        <a href="#reels" className="mt-7 inline-block rounded-full border-[3px] border-[var(--t-line)] bg-[var(--t-accent)] px-8 py-3 text-sm font-bold uppercase text-[var(--t-accent-ink)]">
-          Grab Tickets
-        </a>
-      </section>
 
-      <FeaturedFilm movie={movies[0]} variant="frame" />
+
+      <FeaturedFilm movie={movies[0]} cinemaName={cinema_name} onSelect={selectMovie} isLoading={isLoading} hasError={Boolean(error)} variant="frame" />
 
       <section id="reels">
         <h2 className="font-display mb-8 text-3xl text-[var(--t-ink)]">On The Marquee</h2>
@@ -105,7 +92,9 @@ function HomeView() {
           </div>
         ) : (
           <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-            {movies.map((movie, idx) => (
+            {movies.length <= 1 ? (
+              <p className="col-span-full border border-[var(--t-line-soft)] bg-[var(--t-surface)] p-8 text-center text-sm text-[var(--t-muted)]">{movies.length === 0 ? "No films are listed right now." : "The featured film is the only one listed right now."}</p>
+            ) : movies.slice(1).map((movie, idx) => (
               <Link
                 key={movie.id}
                 href={`/movies/${movie.id}`}

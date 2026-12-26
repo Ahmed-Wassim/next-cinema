@@ -66,33 +66,9 @@ function HomeView() {
 
   return (
     <div>
-      <section className="border-b-[3px] border-[var(--t-line)]">
-        <div className="mx-auto grid max-w-[1240px] lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="px-6 py-16 lg:border-r-[3px] lg:border-[var(--t-line)]">
-            <span className="inline-block border-2 border-[var(--t-line)] bg-[var(--t-accent)] px-3 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-[var(--t-accent-ink)]">
-              Now Playing
-            </span>
-            <h1 className="font-display mt-5 text-6xl uppercase leading-[0.88] sm:text-8xl">
-              {cinema_name}
-            </h1>
-            <a href="#blocks" className="font-display mt-8 inline-block border-[3px] border-[var(--t-line)] bg-[var(--t-ink)] px-8 py-3.5 text-sm uppercase tracking-wider text-[var(--t-bg)] hover:bg-[var(--t-accent-2)] hover:text-white">
-              Select Film →
-            </a>
-          </div>
-          <div className="grid grid-cols-2">
-            <div className="flex items-end border-b-[3px] border-r-[3px] border-[var(--t-line)] bg-[var(--t-accent)] p-6 text-[var(--t-accent-ink)]">
-              <span className="font-display text-6xl">{String(movies.length).padStart(2, "0")}</span>
-            </div>
-            <div className="border-b-[3px] border-[var(--t-line)] bg-[var(--t-accent-2)]" />
-            <div className="border-r-[3px] border-[var(--t-line)] bg-[var(--t-accent-3)]" />
-            <div className="flex items-start bg-[var(--t-surface)] p-6 text-xs font-bold uppercase tracking-[0.18em]">
-              Live Seats
-            </div>
-          </div>
-        </div>
-      </section>
 
-      <FeaturedFilm movie={movies[0]} variant="cards" />
+
+      <FeaturedFilm movie={movies[0]} cinemaName={cinema_name} onSelect={selectMovie} isLoading={isLoading} hasError={Boolean(error)} variant="cards" />
 
       <section id="blocks" className="mx-auto max-w-[1240px] px-6 py-14">
         <h2 className="font-display mb-8 text-4xl uppercase">Screening Blocks</h2>
@@ -106,7 +82,9 @@ function HomeView() {
           </div>
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {movies.map((movie, idx) => (
+            {movies.length <= 1 ? (
+              <p className="col-span-full border border-[var(--t-line-soft)] bg-[var(--t-surface)] p-8 text-center text-sm text-[var(--t-muted)]">{movies.length === 0 ? "No films are listed right now." : "The featured film is the only one listed right now."}</p>
+            ) : movies.slice(1).map((movie, idx) => (
               <Link key={movie.id} href={`/movies/${movie.id}`} onClick={() => selectMovie(movie.id)} className="border-[3px] border-[var(--t-line)] bg-[var(--t-surface)] transition hover:bg-[var(--t-accent)] hover:text-[var(--t-accent-ink)]">
                 <div className="border-b-[3px] border-[var(--t-line)]">
                   <MoviePosterArt movie={movie} index={idx} aspect="aspect-[3/4]" />
@@ -167,7 +145,7 @@ function DashboardShell({ children }: { children: ReactNode }) {
     <div className="min-h-screen bg-[var(--t-bg)] text-[var(--t-ink)]">
       <header className="border-b-[3px] border-[var(--t-line)] bg-[var(--t-surface)] px-6 py-3">
         <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-3">
-          <Link href="/dashboard" className="font-display text-2xl uppercase">{cinema_name} // CTRL</Link>
+          <Link href="/dashboard" className="font-display text-2xl uppercase">{cinema_name} {"//"} CTRL</Link>
           <div className="flex items-center gap-2">
             <Link href="/movies" className="border-[3px] border-[var(--t-line)] bg-[var(--t-accent)] px-3 py-1 text-xs font-bold uppercase text-[var(--t-accent-ink)]">Storefront ↗</Link>
             <LogoutButton />

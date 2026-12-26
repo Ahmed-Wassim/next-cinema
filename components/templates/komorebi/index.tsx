@@ -59,25 +59,9 @@ function HomeView() {
 
   return (
     <div className="mx-auto max-w-[1180px] px-8">
-      <section className="py-20">
-        <div className="max-w-2xl">
-          <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-[var(--t-accent)]">
-            <span className="inline-block h-px w-7 bg-[var(--t-accent)]" />
-            {cinema_name}
-          </p>
-          <h1 className="font-display mt-6 text-5xl font-medium leading-[1.1] sm:text-6xl">
-            Quiet light, <em className="not-italic text-[var(--t-accent)]">moving pictures</em>.
-          </h1>
-          <p className="mt-6 max-w-md text-sm leading-8 text-[var(--t-muted)]">
-            A calm screening house with unhurried booking and thoughtful presentation.
-          </p>
-          <a href="#zen-films" className="mt-8 inline-block rounded-[2px] border border-[var(--t-accent)] bg-[var(--t-accent)] px-7 py-3 text-xs font-semibold tracking-[0.16em] text-[var(--t-accent-ink)]">
-            Browse Films
-          </a>
-        </div>
-      </section>
 
-      <FeaturedFilm movie={movies[0]} variant="frame" />
+
+      <FeaturedFilm movie={movies[0]} cinemaName={cinema_name} onSelect={selectMovie} isLoading={isLoading} hasError={Boolean(error)} variant="frame" />
 
       <section id="zen-films" className="border-t border-[var(--t-line-soft)] py-16">
         <div className="mb-10 flex items-baseline justify-between">
@@ -92,7 +76,9 @@ function HomeView() {
           </div>
         ) : (
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {movies.map((movie, idx) => (
+            {movies.length <= 1 ? (
+              <p className="col-span-full border border-[var(--t-line-soft)] bg-[var(--t-surface)] p-8 text-center text-sm text-[var(--t-muted)]">{movies.length === 0 ? "No films are listed right now." : "The featured film is the only one listed right now."}</p>
+            ) : movies.slice(1).map((movie, idx) => (
               <Link key={movie.id} href={`/movies/${movie.id}`} onClick={() => selectMovie(movie.id)} className="group">
                 <MoviePosterArt movie={movie} index={idx} aspect="aspect-[4/5]" />
                 <div className="pt-4">

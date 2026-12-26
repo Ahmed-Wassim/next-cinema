@@ -72,39 +72,9 @@ function HomeView() {
 
   return (
     <div>
-      <section className="border-b border-[var(--t-line)]">
-        <div className="mx-auto grid max-w-[1240px] lg:grid-cols-[1.4fr_0.6fr]">
-          <div className="px-8 py-16 lg:py-20">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--t-accent)]">
-              Issue 03 · {cinema_name}
-            </p>
-            <h1 className="font-display mt-4 text-5xl font-extrabold leading-[0.95] tracking-tight sm:text-7xl">
-              Now <em className="not-italic text-[var(--t-accent)]">Showing</em>
-            </h1>
-            <p className="mt-5 max-w-md text-sm text-[var(--t-muted)]">
-              A disciplined, grid-first programme index. Browse screenings by row and select your seats directly.
-            </p>
-            <a
-              href="#index"
-              className="mt-8 inline-block border border-[var(--t-accent)] bg-[var(--t-accent)] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-[var(--t-accent-ink)] transition hover:bg-[var(--t-ink)] hover:border-[var(--t-ink)]"
-            >
-              Browse Index
-            </a>
-          </div>
-          <div className="flex flex-col border-t border-[var(--t-line)] bg-[var(--t-bg-2)] lg:border-l lg:border-t-0">
-            <div className="flex-1 border-b border-[var(--t-line-soft)] p-7">
-              <div className="text-[10px] uppercase tracking-[0.2em] text-[var(--t-muted)]">Films Active</div>
-              <div className="font-display mt-2 text-4xl font-extrabold">{String(movies.length).padStart(2, "0")}</div>
-            </div>
-            <div className="flex-1 p-7">
-              <div className="text-[10px] uppercase tracking-[0.2em] text-[var(--t-muted)]">Booking Mode</div>
-              <div className="font-display mt-2 text-2xl font-extrabold">Live Seat Map</div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      <FeaturedFilm movie={movies[0]} variant="wide" />
+
+      <FeaturedFilm movie={movies[0]} cinemaName={cinema_name} onSelect={selectMovie} isLoading={isLoading} hasError={Boolean(error)} variant="wide" />
 
       <section id="index" className="mx-auto max-w-[1240px] px-8 py-16">
         <div className="flex items-baseline justify-between border-b border-[var(--t-line)] pb-3">
@@ -124,7 +94,9 @@ function HomeView() {
           </div>
         ) : (
           <div>
-            {movies.map((movie, idx) => (
+            {movies.length <= 1 ? (
+              <p className="col-span-full border border-[var(--t-line-soft)] bg-[var(--t-surface)] p-8 text-center text-sm text-[var(--t-muted)]">{movies.length === 0 ? "No films are listed right now." : "The featured film is the only one listed right now."}</p>
+            ) : movies.slice(1).map((movie, idx) => (
               <Link
                 key={movie.id}
                 href={`/movies/${movie.id}`}

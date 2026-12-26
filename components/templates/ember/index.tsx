@@ -65,20 +65,9 @@ function HomeView() {
 
   return (
     <div className="mx-auto max-w-[1200px] px-7">
-      <section className="border-b border-[var(--t-line-soft)] py-16">
-        <p className="text-[11px] font-extrabold uppercase tracking-[0.24em] text-[var(--t-accent-2)]">Tonight by the screen · {cinema_name}</p>
-        <h1 className="font-display mt-4 max-w-3xl text-5xl font-extrabold leading-[0.98] sm:text-7xl">
-          Stories with a <span className="text-[var(--t-accent-2)]">warm glow</span>.
-        </h1>
-        <p className="mt-5 max-w-lg text-base text-[var(--t-muted)]">
-          Settle in with cozy lodge comfort and reserve the best seats in the house.
-        </p>
-        <a href="#ember-films" className="mt-7 inline-block rounded-lg border-2 border-[var(--t-accent)] bg-[var(--t-accent)] px-7 py-3 text-sm font-extrabold text-[var(--t-accent-ink)]">
-          Explore Films
-        </a>
-      </section>
 
-      <FeaturedFilm movie={movies[0]} variant="wide" />
+
+      <FeaturedFilm movie={movies[0]} cinemaName={cinema_name} onSelect={selectMovie} isLoading={isLoading} hasError={Boolean(error)} variant="wide" />
 
       <section id="ember-films" className="py-14">
         <h2 className="font-display mb-7 text-3xl font-extrabold">Now Playing</h2>
@@ -90,7 +79,9 @@ function HomeView() {
           </div>
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {movies.map((movie, idx) => (
+            {movies.length <= 1 ? (
+              <p className="col-span-full border border-[var(--t-line-soft)] bg-[var(--t-surface)] p-8 text-center text-sm text-[var(--t-muted)]">{movies.length === 0 ? "No films are listed right now." : "The featured film is the only one listed right now."}</p>
+            ) : movies.slice(1).map((movie, idx) => (
               <Link key={movie.id} href={`/movies/${movie.id}`} onClick={() => selectMovie(movie.id)} className="group overflow-hidden rounded-2xl border border-[var(--t-line-soft)] bg-[var(--t-bg-2)] transition hover:-translate-y-1 hover:border-[var(--t-line)]">
                 <MoviePosterArt movie={movie} index={idx} aspect="aspect-[4/5]" />
                 <div className="p-5">

@@ -90,35 +90,9 @@ function HomeView() {
 
   return (
     <div className="mx-auto max-w-[1200px] px-6">
-      <section className="py-20 text-center">
-        <span className="inline-flex items-center gap-2 rounded-full border border-[var(--t-accent-2)]/40 bg-[var(--t-accent-2)]/10 px-4 py-1.5 text-xs font-medium text-[var(--t-accent-2)]">
-          <span className="animate-aura-pulse h-2 w-2 rounded-full bg-[var(--t-accent-2)]" />
-          Now showing at {cinema_name}
-        </span>
-        <h1 className="font-display mx-auto mt-6 max-w-4xl text-4xl font-semibold leading-[1.06] tracking-tight sm:text-6xl">
-          Cinema designed for{" "}
-          <span
-            className="bg-clip-text text-transparent"
-            style={{ backgroundImage: "linear-gradient(135deg, var(--t-accent), var(--t-accent-2))" }}
-          >
-            unforgettable nights
-          </span>
-        </h1>
-        <p className="mx-auto mt-5 max-w-xl text-base text-[var(--t-muted)]">
-          Browse current releases, explore interactive seat maps, and reserve your spot in seconds.
-        </p>
-        <div className="mt-8 flex justify-center gap-3">
-          <a
-            href="#films"
-            className="rounded-full px-7 py-3 text-sm font-semibold text-[var(--t-accent-ink)]"
-            style={{ background: "linear-gradient(135deg, var(--t-accent), var(--t-accent-2))" }}
-          >
-            Browse Films
-          </a>
-        </div>
-      </section>
 
-      <FeaturedFilm movie={movies[0]} variant="frame" />
+
+      <FeaturedFilm movie={movies[0]} cinemaName={cinema_name} onSelect={selectMovie} isLoading={isLoading} hasError={Boolean(error)} variant="frame" />
 
       <section id="films" className="pb-16">
         <h2 className="font-display mb-7 text-2xl font-semibold">Featured Programme</h2>
@@ -134,7 +108,9 @@ function HomeView() {
           </div>
         ) : (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {movies.map((movie, idx) => (
+            {movies.length <= 1 ? (
+              <p className="col-span-full border border-[var(--t-line-soft)] bg-[var(--t-surface)] p-8 text-center text-sm text-[var(--t-muted)]">{movies.length === 0 ? "No films are listed right now." : "The featured film is the only one listed right now."}</p>
+            ) : movies.slice(1).map((movie, idx) => (
               <Link
                 key={movie.id}
                 href={`/movies/${movie.id}`}

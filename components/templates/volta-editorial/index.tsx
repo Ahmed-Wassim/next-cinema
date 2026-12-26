@@ -56,39 +56,13 @@ function StorefrontLayout({ children }: { children: ReactNode }) {
 
 function HomeView() {
   const { cinema_name } = useTenantTheme();
-  const { featuredMovie, supportingMovies, movies, isLoading, error, reload, selectMovie } = useMoviesCatalog();
+  const { supportingMovies, movies, isLoading, error, reload, selectMovie } = useMoviesCatalog();
 
   return (
     <div className="mx-auto max-w-[1220px] px-7">
-      <section className="grid border-b border-[var(--t-line)] lg:grid-cols-[1.15fr_0.85fr]">
-        <div className="py-16 pr-8 lg:border-r lg:border-[var(--t-line-soft)]">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[var(--t-accent)]">
-            Cover Story · {cinema_name}
-          </p>
-          <h1 className="font-display mt-4 text-5xl font-bold leading-[0.98] sm:text-6xl">
-            {featuredMovie ? featuredMovie.title : "Cinema as an editorial affair."}
-          </h1>
-          <p className="mt-5 max-w-lg text-base leading-7 text-[var(--t-muted)]">
-            {featuredMovie?.overview ?? "Curated films, crisp typography, and effortless seat reservation."}
-          </p>
-          <Link
-            href={featuredMovie ? `/movies/${featuredMovie.id}` : "#edition"}
-            onClick={() => featuredMovie && selectMovie(featuredMovie.id)}
-            className="mt-8 inline-block border border-[var(--t-ink)] bg-[var(--t-ink)] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--t-bg)] transition hover:bg-[var(--t-accent)] hover:border-[var(--t-accent)]"
-          >
-            {featuredMovie ? "Read & Reserve" : "View Edition"}
-          </Link>
-        </div>
-        <div className="flex items-center justify-center py-12 lg:pl-10">
-          {featuredMovie ? (
-            <MoviePosterArt movie={featuredMovie} aspect="aspect-[3/4]" className="w-full max-w-[320px]" priority />
-          ) : (
-            <div className="aspect-[3/4] w-full max-w-[320px] border border-[var(--t-line)] bg-[var(--t-bg-2)]" />
-          )}
-        </div>
-      </section>
 
-      <FeaturedFilm movie={movies[0]} variant="editorial" />
+
+      <FeaturedFilm movie={movies[0]} cinemaName={cinema_name} onSelect={selectMovie} isLoading={isLoading} hasError={Boolean(error)} variant="editorial" />
 
       <section id="edition" className="py-16">
         <div className="mb-10 flex items-baseline justify-between border-b border-[var(--t-line)] pb-3">
@@ -101,9 +75,11 @@ function HomeView() {
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 6 }).map((_, i) => <div key={i} className="h-96 animate-pulse bg-[var(--t-bg-2)]" />)}
           </div>
+        ) : movies.length <= 1 ? (
+          <p className="border-y border-[var(--t-line-soft)] py-10 text-sm text-[var(--t-muted)]">{movies.length === 0 ? "No films are listed in this issue right now." : "The featured film is the only one listed right now."}</p>
         ) : (
           <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {(supportingMovies.length ? supportingMovies : movies).map((movie, idx) => (
+            {supportingMovies.map((movie, idx) => (
               <Link key={movie.id} href={`/movies/${movie.id}`} onClick={() => selectMovie(movie.id)} className="group">
                 <MoviePosterArt movie={movie} index={idx} aspect="aspect-[3/4]" />
                 <div className="mt-4 border-t border-[var(--t-line-soft)] pt-3">
