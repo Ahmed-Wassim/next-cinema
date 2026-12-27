@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 import { isLocalHostname } from "@/lib/tenant";
+import { parseRegistrationPreviewTheme } from "@/lib/registration-preview-theme";
 import type { TenantTheme } from "@/types/theme";
 
 async function resolveThemeEndpoint(): Promise<string> {
@@ -28,6 +29,12 @@ async function resolveThemeEndpoint(): Promise<string> {
 }
 
 export async function getServerTenantTheme(): Promise<TenantTheme> {
+  const requestHeaders = await headers();
+  const previewTheme = parseRegistrationPreviewTheme(
+    requestHeaders.get("x-registration-preview-theme"),
+  );
+  if (previewTheme) return previewTheme;
+
   const endpoint = await resolveThemeEndpoint();
   const response = await fetch(endpoint, {
     cache: "no-store",
