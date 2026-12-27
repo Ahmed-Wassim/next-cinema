@@ -15,6 +15,8 @@ import { getShowtimes } from "@/services/showtimeService";
 import type { Movie } from "@/types/movie";
 import type { Payment } from "@/types/payment";
 import type { Showtime } from "@/types/showtime";
+import { useRegistrationPreview } from "@/components/registration-preview-provider";
+import { registrationPreviewDashboard } from "@/lib/registration-preview-data";
 
 export type SectionResult<T> = {
   value: T | null;
@@ -80,11 +82,12 @@ export function formatShowtimeDate(value: string) {
 }
 
 export function useDashboardOverview() {
+  const isPreview = useRegistrationPreview();
   const abilities = useAuthStore((state) => state.abilities);
-  const canViewMovies = abilities.includes("movie-view");
-  const canViewShowtimes = abilities.includes("showtime-view");
-  const canViewPayments = abilities.includes("payment-view");
-  const canViewAnalytics = abilities.includes("analytics-view");
+  const canViewMovies = isPreview || abilities.includes("movie-view");
+  const canViewShowtimes = isPreview || abilities.includes("showtime-view");
+  const canViewPayments = isPreview || abilities.includes("payment-view");
+  const canViewAnalytics = isPreview || abilities.includes("analytics-view");
 
   const [data, setData] = useState<DashboardOverviewData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -94,6 +97,12 @@ export function useDashboardOverview() {
 
     async function load() {
       setIsLoading(true);
+      if (isPreview) {
+        setData(registrationPreviewDashboard);
+        setIsLoading(false);
+        return;
+      }
+
       const [movies, showtimes, payments, trends, conversion] =
         await Promise.all([
           loadSection(
@@ -148,7 +157,7 @@ export function useDashboardOverview() {
     return () => {
       isCurrent = false;
     };
-  }, [canViewAnalytics, canViewMovies, canViewPayments, canViewShowtimes]);
+  }, [isPreview, canViewAnalytics, canViewMovies, canViewPayments, canViewShowtimes]);
 
   const chartData = useMemo(() => {
     const revenueByDate = new Map<string, number>();

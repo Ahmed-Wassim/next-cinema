@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { browseMovies } from "@/services/homeService";
 import type { HomeMovie } from "@/types/home";
+import { useRegistrationPreview } from "@/components/registration-preview-provider";
+import { registrationPreviewMovies } from "@/lib/registration-preview-data";
 
 const STORAGE_KEY = "cinema.lastSelectedMovie";
 
@@ -26,14 +28,21 @@ function getLastSelectedMovieId(): number | null {
 }
 
 export function useMoviesCatalog() {
+  const isPreview = useRegistrationPreview();
   const [movies, setMovies] = useState<HomeMovie[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [lastMovieId, setLastMovieId] = useState<number | null>(null);
+  const [lastMovieId, setLastMovieId] = useState<number | null>(getLastSelectedMovieId);
 
   const loadMovies = useCallback(async () => {
     setIsLoading(true);
     setError(null);
+
+    if (isPreview) {
+      setMovies(registrationPreviewMovies);
+      setIsLoading(false);
+      return;
+    }
 
     try {
       const response = await browseMovies();
@@ -43,11 +52,10 @@ export function useMoviesCatalog() {
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [isPreview]);
 
   useEffect(() => {
-    setLastMovieId(getLastSelectedMovieId());
-    void loadMovies();
+    void Promise.resolve().then(loadMovies);
   }, [loadMovies]);
 
   const featuredMovie = movies[0] ?? null;
@@ -58,9 +66,10 @@ export function useMoviesCatalog() {
   );
 
   const selectMovie = useCallback((movieId: number) => {
+    if (isPreview) return;
     rememberMovie(movieId);
     setLastMovieId(movieId);
-  }, []);
+  }, [isPreview]);
 
   return {
     movies,
