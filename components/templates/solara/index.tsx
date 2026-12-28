@@ -54,7 +54,7 @@ function StorefrontLayout({ children }: { children: ReactNode }) {
 }
 
 function HomeView() {
-  const { cinema_name } = useTenantTheme();
+  const { cinema_name, content } = useTenantTheme();
   const { movies, isLoading, error, reload, selectMovie } = useMoviesCatalog();
 
   return (
@@ -64,7 +64,7 @@ function HomeView() {
       <FeaturedFilm movie={movies[0]} cinemaName={cinema_name} onSelect={selectMovie} isLoading={isLoading} hasError={Boolean(error)} variant="frame" />
 
       <section id="solara-grid">
-        <h2 className="font-display mb-8 text-3xl font-bold">On Screen This Week</h2>
+        <h2 className="font-display mb-8 text-3xl font-bold">{content?.films_label || 'On Screen This Week'}</h2>
         {error ? (
           <p>{error} <button onClick={() => void reload()} className="underline text-[var(--t-accent)]">Retry</button></p>
         ) : isLoading ? (

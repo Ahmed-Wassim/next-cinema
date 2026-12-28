@@ -75,7 +75,7 @@ function StorefrontLayout({ children }: { children: ReactNode }) {
 }
 
 function HomeView() {
-  const { cinema_name } = useTenantTheme();
+  const { cinema_name, content } = useTenantTheme();
   const { movies, isLoading, error, reload, selectMovie } = useMoviesCatalog();
 
   return (
@@ -86,7 +86,7 @@ function HomeView() {
 
       <section id="catalog">
         <div className="mb-5 border-b border-[var(--t-line)] pb-2 text-xs text-[var(--t-accent)]">
-          drwxr-xr-x {movies.length} films/
+          drwxr-xr-x {movies.length} {content?.films_label || "films"}/
         </div>
         {error ? (
           <div className="border border-[var(--t-danger)] p-4 text-xs">

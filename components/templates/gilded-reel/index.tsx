@@ -76,7 +76,7 @@ function StorefrontLayout({ children }: { children: ReactNode }) {
 }
 
 function HomeView() {
-  const { cinema_name } = useTenantTheme();
+  const { cinema_name, content } = useTenantTheme();
   const { movies, isLoading, error, reload, selectMovie } = useMoviesCatalog();
 
   return (
@@ -88,7 +88,7 @@ function HomeView() {
       <section id="programme" className="mx-auto max-w-[1200px] px-7 py-16">
         <div className="mb-12 text-center">
           <p className="text-[11px] uppercase tracking-[0.48em] text-[var(--t-accent-2)]">
-            On The Marquee
+            {content?.films_label || "On The Marquee"}
           </p>
           <h2 className="font-display mt-3 text-3xl tracking-[0.12em] sm:text-4xl">
             NOW SHOWING

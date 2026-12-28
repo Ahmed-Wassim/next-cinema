@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { useTenantTheme } from "@/components/tenant-theme-provider";
+import { useTemplateContent } from "@/components/templates/shared/template-content";
 import { LogoutButton } from "@/components/logout-button";
 import { MovieBookingFlow } from "@/components/home/MovieBookingFlow";
 import { useMoviesCatalog } from "@/hooks/use-movies-catalog";
@@ -38,13 +39,14 @@ const COPY = {
 } as const;
 
 function StorefrontLayout({ children }: { children: ReactNode }) {
+  const copy = useTemplateContent(COPY);
   const { cinema_name } = useTenantTheme();
   return (
     <div className="min-h-screen bg-[var(--t-bg)] text-[var(--t-ink)]">
       <header className="border-b border-[var(--t-line)] px-6 py-7 text-center border-y-[10px] border-[var(--t-ink)]">
         <Link href="/movies" className="inline-flex flex-col items-center">
           <span className="font-display text-3xl font-normal leading-none">{cinema_name}</span>
-          <span className="mt-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-[var(--t-accent-2)]">{COPY.tagline}</span>
+          <span className="mt-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-[var(--t-accent-2)]">{copy.tagline}</span>
         </Link>
         <nav className="mt-5 flex flex-wrap justify-center gap-5 text-[11px] font-semibold uppercase tracking-[0.18em]">
           <Link href="/movies" className="border-b-2 border-[var(--t-accent)] pb-1 text-[var(--t-ink)]">Now Showing</Link>
@@ -55,12 +57,13 @@ function StorefrontLayout({ children }: { children: ReactNode }) {
       <footer className="border-t border-[var(--t-line)] px-6 py-8 text-center text-[11px] uppercase tracking-[0.2em] text-[var(--t-muted)]">
         <span className="font-display text-sm normal-case tracking-normal text-[var(--t-accent-2)]">{cinema_name}</span>
         <span className="mx-2">·</span>
-        {COPY.tagline} · {new Date().getFullYear()}
+        {copy.tagline} · {new Date().getFullYear()}
       </footer>
     </div>
   );
 }
 function HomeView() {
+  const copy = useTemplateContent(COPY);
   const { cinema_name } = useTenantTheme();
   const { movies, isLoading, error, reload, selectMovie } = useMoviesCatalog();
   const sigCard = "group block bg-transparent";
@@ -74,8 +77,8 @@ function HomeView() {
       <section className={introWrap + " pt-10 pb-8"}>
         <div className="max-w-3xl">
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--t-accent-2)]">{COPY.eyebrow}</p>
-          <h2 className="font-display mt-3 text-3xl font-semibold leading-tight tracking-[var(--t-heading-tracking)] sm:text-[2.6rem]">{COPY.title}</h2>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-[var(--t-muted)]">{COPY.sub}</p>
+          <h2 className="font-display mt-3 text-3xl font-semibold leading-tight tracking-[var(--t-heading-tracking)] sm:text-[2.6rem]">{copy.title}</h2>
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-[var(--t-muted)]">{copy.sub}</p>
         </div>
       </section>
 
@@ -84,7 +87,7 @@ function HomeView() {
       <section className="py-12">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--t-ink)] pb-4">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--t-accent-2)]">{COPY.filmsLabel}</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--t-accent-2)]">{copy.filmsLabel}</p>
             <h2 className="font-display mt-1 text-2xl font-semibold sm:text-3xl">{COPY.filmsTitle}</h2>
           </div>
           <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--t-accent)]">{COPY.sectionCaption}</span>

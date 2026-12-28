@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { useTenantTheme } from "@/components/tenant-theme-provider";
+import { useTemplateContent } from "@/components/templates/shared/template-content";
 import { LogoutButton } from "@/components/logout-button";
 import { MovieBookingFlow } from "@/components/home/MovieBookingFlow";
 import { useMoviesCatalog } from "@/hooks/use-movies-catalog";
@@ -38,6 +39,7 @@ const COPY = {
 } as const;
 
 function StorefrontLayout({ children }: { children: ReactNode }) {
+  const copy = useTemplateContent(COPY);
   const { cinema_name } = useTenantTheme();
   return (
     <div className="min-h-screen bg-[var(--t-bg)] text-[var(--t-ink)]">
@@ -45,7 +47,7 @@ function StorefrontLayout({ children }: { children: ReactNode }) {
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-6 py-4">
           <Link href="/movies" className="flex flex-col leading-none">
             <span className="font-display text-2xl font-bold">{cinema_name}</span>
-            <span className="mt-1.5 text-[10px] uppercase tracking-[0.2em] text-[var(--t-accent-2)]">{COPY.tagline}</span>
+            <span className="mt-1.5 text-[10px] uppercase tracking-[0.2em] text-[var(--t-accent-2)]">{copy.tagline}</span>
           </Link>
           <nav className="flex items-center gap-1.5 text-xs font-semibold">
             <Link href="/movies" className="border border-[var(--t-accent)] bg-[var(--t-accent)] px-4 py-2 text-[var(--t-accent-ink)]">Now Showing</Link>
@@ -57,12 +59,13 @@ function StorefrontLayout({ children }: { children: ReactNode }) {
       <footer className="mt-14 border-t border-[var(--t-line)] px-6 py-8 text-center text-xs text-[var(--t-muted)]">
         <span className="font-display text-sm font-bold text-[var(--t-ink)]">{cinema_name}</span>
         <span className="mx-2">·</span>
-        {COPY.tagline} · {new Date().getFullYear()}
+        {copy.tagline} · {new Date().getFullYear()}
       </footer>
     </div>
   );
 }
 function HomeView() {
+  const copy = useTemplateContent(COPY);
   const { cinema_name } = useTenantTheme();
   const { movies, isLoading, error, reload, selectMovie } = useMoviesCatalog();
   const sigCard = "group block border-2 border-[var(--t-ink)] bg-[var(--t-surface)] p-2.5 transition motion-reduce:transition-none motion-reduce:hover:translate-y-0 hover:-translate-y-0.5 [clip-path:polygon(12px_0,100%_0,100%_calc(100%-12px),calc(100%-12px)_100%,0_100%,0_12px)]";
@@ -77,8 +80,8 @@ function HomeView() {
       <section className={introWrap + " pt-10 pb-8"}>
         <div className="max-w-3xl">
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--t-accent-2)]">{COPY.eyebrow}</p>
-          <h2 className="font-display mt-3 text-3xl font-semibold leading-tight tracking-[var(--t-heading-tracking)] sm:text-[2.6rem]">{COPY.title}</h2>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-[var(--t-muted)]">{COPY.sub}</p>
+          <h2 className="font-display mt-3 text-3xl font-semibold leading-tight tracking-[var(--t-heading-tracking)] sm:text-[2.6rem]">{copy.title}</h2>
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-[var(--t-muted)]">{copy.sub}</p>
         </div>
       </section>
 
@@ -87,7 +90,7 @@ function HomeView() {
       <section className="py-12">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b-2 border-[var(--t-ink)] pb-4">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--t-accent-2)]">{COPY.filmsLabel}</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--t-accent-2)]">{copy.filmsLabel}</p>
             <h2 className="font-display mt-1 text-2xl font-semibold sm:text-3xl">{COPY.filmsTitle}</h2>
           </div>
           <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--t-accent-2)]">{COPY.sectionCaption}</span>

@@ -72,7 +72,7 @@ function StorefrontLayout({ children }: { children: ReactNode }) {
 }
 
 function HomeView() {
-  const { cinema_name } = useTenantTheme();
+  const { cinema_name, content } = useTenantTheme();
   const { movies, isLoading, error, reload, selectMovie } = useMoviesCatalog();
 
   return (
@@ -91,7 +91,7 @@ function HomeView() {
 
       <section id="grid" className="mx-auto max-w-[1180px] px-5 py-14">
         <div className="mb-8 flex flex-wrap items-center gap-3">
-          <h2 className="font-display text-3xl uppercase sm:text-4xl">Showtime Drop</h2>
+          <h2 className="font-display text-3xl uppercase sm:text-4xl">{content?.films_label || 'Showtime Drop'}</h2>
           <span className="border-[3px] border-[var(--t-line)] bg-[var(--t-accent-2)] px-3 py-1 text-xs font-bold uppercase">
             {movies.length} Titles
           </span>

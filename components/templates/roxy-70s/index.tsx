@@ -69,7 +69,7 @@ function StorefrontLayout({ children }: { children: ReactNode }) {
 }
 
 function HomeView() {
-  const { cinema_name } = useTenantTheme();
+  const { cinema_name, content } = useTenantTheme();
   const { movies, isLoading, error, reload, selectMovie } = useMoviesCatalog();
 
   return (
@@ -79,7 +79,7 @@ function HomeView() {
       <FeaturedFilm movie={movies[0]} cinemaName={cinema_name} onSelect={selectMovie} isLoading={isLoading} hasError={Boolean(error)} variant="frame" />
 
       <section id="reels">
-        <h2 className="font-display mb-8 text-3xl text-[var(--t-ink)]">On The Marquee</h2>
+        <h2 className="font-display mb-8 text-3xl text-[var(--t-ink)]">{content?.films_label || 'On The Marquee'}</h2>
         {error ? (
           <div className="rounded-3xl border-[3px] border-[var(--t-line)] bg-[var(--t-surface)] p-6">
             {error} <button onClick={() => void reload()} className="ml-2 underline text-[var(--t-accent)]">Retry</button>
