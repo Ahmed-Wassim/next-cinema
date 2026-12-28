@@ -1,6 +1,7 @@
 import { api } from "@/lib/api";
 import type {
   AppearanceOverviewResponse,
+  SiteContent,
   ThemeCatalogTemplate,
   ThemeChangeRequestItem,
 } from "@/types/theme";
@@ -10,6 +11,11 @@ export const getAppearanceOverview = () =>
 
 export const getAppearanceTemplates = () =>
   api.get<{ data: ThemeCatalogTemplate[] }>("/appearance/templates");
+
+export const updateWebsiteContent = (payload: {
+  cinema_name: string;
+  content: SiteContent;
+}) => api.put<{ message: string }>("/appearance/content", payload);
 
 export const submitThemeChangeRequest = (payload: {
   template_id: number;

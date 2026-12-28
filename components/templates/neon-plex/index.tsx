@@ -89,7 +89,7 @@ function StorefrontLayout({ children }: { children: ReactNode }) {
 }
 
 function HomeView() {
-  const { cinema_name } = useTenantTheme();
+  const { cinema_name, content } = useTenantTheme();
   const { movies, isLoading, error, reload, selectMovie } = useMoviesCatalog();
 
   return (
@@ -100,7 +100,7 @@ function HomeView() {
 
       <section id="deck" className="mx-auto max-w-[1200px] px-6 py-16">
         <h2 className="font-display mb-8 text-2xl font-bold uppercase tracking-[0.14em] text-[var(--t-accent-2)]">
-          ◈ Now Playing
+          {content?.films_label || "Now Playing"}
         </h2>
         {error ? (
           <div className="border border-[var(--t-accent)] bg-[var(--t-surface)] p-6 text-center">

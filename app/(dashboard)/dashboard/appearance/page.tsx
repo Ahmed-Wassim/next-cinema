@@ -3,15 +3,18 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Check, Clock, Lock, Palette, X } from "lucide-react";
 import { useTenantTheme } from "@/components/tenant-theme-provider";
+import { useAuthStore } from "@/stores/auth-store";
 import {
   cancelThemeChangeRequest,
   getAppearanceOverview,
   getAppearanceTemplates,
   submitThemeChangeRequest,
+  updateWebsiteContent,
 } from "@/services/appearanceService";
 import type {
   AppearanceOverviewResponse,
   PaletteConfig,
+  SiteContent,
   ThemeCatalogTemplate,
   ThemeChangeRequestStatus,
 } from "@/types/theme";
@@ -25,6 +28,8 @@ const STATUS_STYLE: Record<ThemeChangeRequestStatus, string> = {
 
 export default function AppearancePage() {
   const activeTheme = useTenantTheme();
+  const abilities = useAuthStore((state) => state.abilities);
+  const canEditContent = abilities.includes("website-content-manage");
   const [overview, setOverview] = useState<AppearanceOverviewResponse | null>(null);
   const [templates, setTemplates] = useState<ThemeCatalogTemplate[]>([]);
   const [selectedPalettes, setSelectedPalettes] = useState<Record<number, PaletteConfig>>({});
@@ -39,6 +44,14 @@ export default function AppearancePage() {
   } | null>(null);
   const [note, setNote] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [savingContent, setSavingContent] = useState(false);
+  const [cinemaName, setCinemaName] = useState(activeTheme.cinema_name);
+  const [content, setContent] = useState<Required<SiteContent>>({
+    tagline: activeTheme.content?.tagline ?? "",
+    hero_title: activeTheme.content?.hero_title ?? "",
+    hero_description: activeTheme.content?.hero_description ?? "",
+    films_label: activeTheme.content?.films_label ?? "",
+  });
 
   const loadData = useCallback(async () => {
     setLoading(true);
@@ -49,6 +62,13 @@ export default function AppearancePage() {
         getAppearanceTemplates(),
       ]);
       setOverview(ovRes.data);
+      setCinemaName(ovRes.data.current.cinema_name);
+      setContent({
+        tagline: ovRes.data.current.content?.tagline ?? "",
+        hero_title: ovRes.data.current.content?.hero_title ?? "",
+        hero_description: ovRes.data.current.content?.hero_description ?? "",
+        films_label: ovRes.data.current.content?.films_label ?? "",
+      });
       const list = tplRes.data?.data ?? [];
       setTemplates(list);
       setSelectedPalettes((prev) => {
@@ -102,6 +122,29 @@ export default function AppearancePage() {
   const currentPalId = overview?.current?.palette?.id ?? activeTheme.palette.id;
   const pending = overview?.pending_request ?? null;
 
+  async function handleSaveContent(e: React.FormEvent) {
+    e.preventDefault();
+    setSavingContent(true);
+    setError(null);
+    setMessage(null);
+    try {
+      const res = await updateWebsiteContent({
+        cinema_name: cinemaName.trim(),
+        content: Object.fromEntries(
+          Object.entries(content).map(([key, value]) => [key, value.trim()]),
+        ),
+      });
+      setMessage(res.data.message);
+    } catch (err: unknown) {
+      const msg =
+        (err as { response?: { data?: { message?: string } } })?.response?.data
+          ?.message ?? "Could not save website content.";
+      setError(msg);
+    } finally {
+      setSavingContent(false);
+    }
+  }
+
   async function handleSubmitRequest(e: React.FormEvent) {
     e.preventDefault();
     if (!requestTarget) return;
@@ -152,13 +195,13 @@ export default function AppearancePage() {
       <section className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border)] pb-6">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
-            {activeTheme.cinema_name} · Branding
+            {cinemaName} · Branding
           </p>
           <h1 className="font-display mt-2 text-3xl font-semibold text-[var(--text-primary)]">
             Appearance &amp; Templates
           </h1>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">
-            Preview all 45 cinema designs and 5 color palettes per template. Changes are reviewed and approved by your platform administrator.
+            Preview all 75 cinema designs and 5 color palettes per template. Changes are reviewed and approved by your platform administrator.
           </p>
         </div>
 
@@ -174,6 +217,42 @@ export default function AppearancePage() {
           </div>
         </div>
       </section>
+
+      {canEditContent ? (
+        <form onSubmit={handleSaveContent} className="space-y-5 rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 md:p-6">
+          <div>
+            <h2 className="font-display text-xl font-semibold text-[var(--text-primary)]">Website content</h2>
+            <p className="mt-1 text-sm text-[var(--text-secondary)]">These text changes publish right away. Leave a template text field blank to use that design's original wording.</p>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            <label className="space-y-1.5 text-xs font-medium text-[var(--text-secondary)]">
+              Cinema name
+              <input required maxLength={255} value={cinemaName} onChange={(event) => setCinemaName(event.target.value)} className="w-full rounded-md border border-[var(--border)] bg-[var(--bg-primary)] px-3 py-2.5 text-sm text-[var(--text-primary)]" />
+            </label>
+            <label className="space-y-1.5 text-xs font-medium text-[var(--text-secondary)]">
+              Tagline
+              <input maxLength={255} value={content.tagline} onChange={(event) => setContent({ ...content, tagline: event.target.value })} placeholder="Use the template wording" className="w-full rounded-md border border-[var(--border)] bg-[var(--bg-primary)] px-3 py-2.5 text-sm text-[var(--text-primary)]" />
+            </label>
+            <label className="space-y-1.5 text-xs font-medium text-[var(--text-secondary)]">
+              Hero title
+              <input maxLength={255} value={content.hero_title} onChange={(event) => setContent({ ...content, hero_title: event.target.value })} placeholder="Use the template wording" className="w-full rounded-md border border-[var(--border)] bg-[var(--bg-primary)] px-3 py-2.5 text-sm text-[var(--text-primary)]" />
+            </label>
+            <label className="space-y-1.5 text-xs font-medium text-[var(--text-secondary)]">
+              Film section label
+              <input maxLength={255} value={content.films_label} onChange={(event) => setContent({ ...content, films_label: event.target.value })} placeholder="Use the template wording" className="w-full rounded-md border border-[var(--border)] bg-[var(--bg-primary)] px-3 py-2.5 text-sm text-[var(--text-primary)]" />
+            </label>
+            <label className="space-y-1.5 text-xs font-medium text-[var(--text-secondary)] md:col-span-2">
+              Hero description
+              <textarea maxLength={1000} rows={3} value={content.hero_description} onChange={(event) => setContent({ ...content, hero_description: event.target.value })} placeholder="Use the template wording" className="w-full rounded-md border border-[var(--border)] bg-[var(--bg-primary)] px-3 py-2.5 text-sm text-[var(--text-primary)]" />
+            </label>
+          </div>
+          <div className="flex justify-end">
+            <button type="submit" disabled={savingContent} className="rounded-md bg-[var(--accent)] px-4 py-2.5 text-xs font-semibold text-[var(--accent-ink)] disabled:opacity-50">
+              {savingContent ? "Saving..." : "Save website content"}
+            </button>
+          </div>
+        </form>
+      ) : null}
 
       {error ? (
         <div role="alert" className="rounded-lg border border-[var(--danger)]/40 bg-[var(--danger-soft)] px-4 py-3 text-sm text-[var(--text-primary)]">
@@ -284,7 +363,7 @@ export default function AppearancePage() {
                         fontFamily: `"${tpl.font_display}", serif`,
                       }}
                     >
-                      {activeTheme.cinema_name}
+                      {cinemaName}
                     </span>
                     <span className="text-[10px] uppercase tracking-wider opacity-70">
                       {tpl.layout_type}

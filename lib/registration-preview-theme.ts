@@ -8,6 +8,7 @@ const templateSlugs = [
   "kowloon", "han", "frontier", "hardboiled", "orbital",
   "grindhouse", "toonhouse", "nordlys", "cinema-misr", "rewind",
   "pavilion", "kaiju", "lucha", "lagos", "caligari", "zine", "proscenium", "teletext", "archive", "tropicalia", "rooftop", "subtitles", "bergfilm", "polski", "inflight",
+  "insert-coin", "dot-matrix", "party-menu", "versus", "split-time", "beat-lane", "dungeon-grid", "hex-command", "deckbound", "combo-pop", "blueprint", "herbarium", "contact-sheet", "metro-map", "front-page", "long-player", "weather-desk", "sonar", "pattern-cut", "big-top", "clockwork", "star-atlas", "red-diagonal", "bauhaus", "airmail", "radio-log", "flash-sheet", "motor-court", "blue-note", "chalkboard",
 ] as const;
 const layoutTypes = ["topbar", "sidebar", "bento", "table", "terminal", "stage", "split"] as const;
 
@@ -61,6 +62,7 @@ export function parseRegistrationPreviewTheme(value: string | null): TenantTheme
     return {
       tenant_id: "registration-preview",
       cinema_name: text(input.cinema_name, "Your Cinema"),
+      content: {},
       template: {
         id: Number(template.id) || 0,
         slug: template.slug as TenantTheme["template"]["slug"],

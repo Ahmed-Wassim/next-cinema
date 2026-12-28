@@ -55,7 +55,7 @@ function StorefrontLayout({ children }: { children: ReactNode }) {
 }
 
 function HomeView() {
-  const { cinema_name } = useTenantTheme();
+  const { cinema_name, content } = useTenantTheme();
   const { supportingMovies, movies, isLoading, error, reload, selectMovie } = useMoviesCatalog();
 
   return (
@@ -66,7 +66,7 @@ function HomeView() {
 
       <section id="edition" className="py-16">
         <div className="mb-10 flex items-baseline justify-between border-b border-[var(--t-line)] pb-3">
-          <h2 className="font-display text-3xl font-bold">This Issue&apos;s Films</h2>
+          <h2 className="font-display text-3xl font-bold">{content?.films_label || 'This Issue&apos;s Films'}</h2>
           <span className="text-xs uppercase tracking-[0.2em] text-[var(--t-muted)]">{movies.length} Features</span>
         </div>
         {error ? (

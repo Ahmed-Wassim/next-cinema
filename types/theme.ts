@@ -43,7 +43,37 @@ export type TemplateSlug =
   | "subtitles"
   | "bergfilm"
   | "polski"
-  | "inflight";
+  | "inflight"
+  | "insert-coin"
+  | "dot-matrix"
+  | "party-menu"
+  | "versus"
+  | "split-time"
+  | "beat-lane"
+  | "dungeon-grid"
+  | "hex-command"
+  | "deckbound"
+  | "combo-pop"
+  | "blueprint"
+  | "herbarium"
+  | "contact-sheet"
+  | "metro-map"
+  | "front-page"
+  | "long-player"
+  | "weather-desk"
+  | "sonar"
+  | "pattern-cut"
+  | "big-top"
+  | "clockwork"
+  | "star-atlas"
+  | "red-diagonal"
+  | "bauhaus"
+  | "airmail"
+  | "radio-log"
+  | "flash-sheet"
+  | "motor-court"
+  | "blue-note"
+  | "chalkboard";
 
 export type TemplateLayoutType =
   | "topbar"
@@ -86,9 +116,17 @@ export interface PaletteConfig {
   is_default?: boolean;
 }
 
+export interface SiteContent {
+  tagline?: string;
+  hero_title?: string;
+  hero_description?: string;
+  films_label?: string;
+}
+
 export interface TenantTheme {
   tenant_id: string;
   cinema_name: string;
+  content: SiteContent;
   template: TemplateConfig;
   palette: PaletteConfig;
 }
