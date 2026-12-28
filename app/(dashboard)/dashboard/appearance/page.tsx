@@ -69,7 +69,7 @@ export default function AppearancePage() {
   }, []);
 
   useEffect(() => {
-    void loadData();
+    void Promise.resolve().then(loadData);
   }, [loadData]);
 
   // Inject Google Fonts for the gallery cards when templates load
@@ -158,7 +158,7 @@ export default function AppearancePage() {
             Appearance &amp; Templates
           </h1>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">
-            Preview all 15 cinema designs and 5 color palettes per template. Changes are reviewed and approved by your platform administrator.
+            Preview all 45 cinema designs and 5 color palettes per template. Changes are reviewed and approved by your platform administrator.
           </p>
         </div>
 
@@ -222,8 +222,10 @@ export default function AppearancePage() {
           { key: "topbar", label: "Top-bar" },
           { key: "sidebar", label: "Sidebar" },
           { key: "bento", label: "Bento" },
-          { key: "table", label: "Swiss Table" },
+          { key: "table", label: "Table" },
           { key: "terminal", label: "Terminal" },
+          { key: "stage", label: "Stage" },
+          { key: "split", label: "Split" },
         ].map((item) => (
           <button
             key={item.key}

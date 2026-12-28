@@ -13,14 +13,46 @@ export type TemplateSlug =
   | "solara"
   | "silver-screen"
   | "komorebi"
-  | "ember";
+  | "ember"
+  | "starlite"
+  | "sprocket"
+  | "giallo"
+  | "nouvelle-vague"
+  | "masala"
+  | "kowloon"
+  | "han"
+  | "frontier"
+  | "hardboiled"
+  | "orbital"
+  | "grindhouse"
+  | "toonhouse"
+  | "nordlys"
+  | "cinema-misr"
+  | "rewind"
+  | "pavilion"
+  | "kaiju"
+  | "lucha"
+  | "lagos"
+  | "caligari"
+  | "zine"
+  | "proscenium"
+  | "teletext"
+  | "archive"
+  | "tropicalia"
+  | "rooftop"
+  | "subtitles"
+  | "bergfilm"
+  | "polski"
+  | "inflight";
 
 export type TemplateLayoutType =
   | "topbar"
   | "sidebar"
   | "bento"
   | "table"
-  | "terminal";
+  | "terminal"
+  | "stage"
+  | "split";
 
 export type ColorMode = "dark" | "light";
 

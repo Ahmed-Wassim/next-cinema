@@ -4,8 +4,12 @@ const templateSlugs = [
   "gilded-reel", "popcut", "kino", "neon-plex", "aura", "terminal",
   "roxy-70s", "volta-editorial", "palms", "nocturne", "cineblok",
   "solara", "silver-screen", "komorebi", "ember",
+  "starlite", "sprocket", "giallo", "nouvelle-vague", "masala",
+  "kowloon", "han", "frontier", "hardboiled", "orbital",
+  "grindhouse", "toonhouse", "nordlys", "cinema-misr", "rewind",
+  "pavilion", "kaiju", "lucha", "lagos", "caligari", "zine", "proscenium", "teletext", "archive", "tropicalia", "rooftop", "subtitles", "bergfilm", "polski", "inflight",
 ] as const;
-const layoutTypes = ["topbar", "sidebar", "bento", "table", "terminal"] as const;
+const layoutTypes = ["topbar", "sidebar", "bento", "table", "terminal", "stage", "split"] as const;
 
 const tokenNames = [
   "--t-bg", "--t-bg-2", "--t-surface", "--t-surface-2", "--t-ink",

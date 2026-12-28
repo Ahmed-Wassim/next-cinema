@@ -237,3 +237,453 @@
   --t-heading-tracking: -0.01em;
   --t-table-head-bg: var(--t-bg-2);
 }
+
+/* 16. Starlite — Twilight Drive-In */
+[data-template="starlite"] {
+  --t-radius: 2px;
+  --t-radius-sm: 2px;
+  --t-radius-btn: 2px;
+  --t-radius-badge: 2px;
+  --t-border-w: 1px;
+  --t-shadow: none;
+  --t-shadow-btn: none;
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: 0;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 17. Sprocket — Contact Sheet Lightbox */
+[data-template="sprocket"] {
+  --t-radius: 0px;
+  --t-radius-sm: 0px;
+  --t-radius-btn: 0px;
+  --t-radius-badge: 0px;
+  --t-border-w: 1px;
+  --t-shadow: none;
+  --t-shadow-btn: none;
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: -0.01em;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 18. Giallo — One-Sheet Cinema */
+[data-template="giallo"] {
+  --t-radius: 0px;
+  --t-radius-sm: 0px;
+  --t-radius-btn: 0px;
+  --t-radius-badge: 0px;
+  --t-border-w: 2px;
+  --t-shadow: none;
+  --t-shadow-btn: none;
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: 0;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 19. Nouvelle Vague — Ciné-Club Paris */
+[data-template="nouvelle-vague"] {
+  --t-radius: 0px;
+  --t-radius-sm: 0px;
+  --t-radius-btn: 0px;
+  --t-radius-badge: 2px;
+  --t-border-w: 1px;
+  --t-shadow: none;
+  --t-shadow-btn: none;
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: -0.01em;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 20. Masala — Painted Poster Cinema */
+[data-template="masala"] {
+  --t-radius: 4px;
+  --t-radius-sm: 2px;
+  --t-radius-btn: 2px;
+  --t-radius-badge: 999px;
+  --t-border-w: 1px;
+  --t-shadow: none;
+  --t-shadow-btn: none;
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: 0;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 21. Kowloon — Neon Corridor Cinema */
+[data-template="kowloon"] {
+  --t-radius: 2px;
+  --t-radius-sm: 2px;
+  --t-radius-btn: 2px;
+  --t-radius-badge: 2px;
+  --t-border-w: 1px;
+  --t-shadow: none;
+  --t-shadow-btn: none;
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: 0;
+  --t-table-head-bg: var(--t-surface-2);
+}
+
+/* 22. Han — Chapter Card Cinema */
+[data-template="han"] {
+  --t-radius: 0px;
+  --t-radius-sm: 0px;
+  --t-radius-btn: 0px;
+  --t-radius-badge: 0px;
+  --t-border-w: 1px;
+  --t-shadow: none;
+  --t-shadow-btn: none;
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: -0.01em;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 23. Frontier — High Plains Cinema */
+[data-template="frontier"] {
+  --t-radius: 0px;
+  --t-radius-sm: 0px;
+  --t-radius-btn: 0px;
+  --t-radius-badge: 0px;
+  --t-border-w: 2px;
+  --t-shadow: none;
+  --t-shadow-btn: none;
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: 0;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 24. Hardboiled — Case File Cinema */
+[data-template="hardboiled"] {
+  --t-radius: 0px;
+  --t-radius-sm: 0px;
+  --t-radius-btn: 0px;
+  --t-radius-badge: 2px;
+  --t-border-w: 1px;
+  --t-shadow: none;
+  --t-shadow-btn: none;
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: 0;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 25. Orbital — Mission Control Cinema */
+[data-template="orbital"] {
+  --t-radius: 0px;
+  --t-radius-sm: 0px;
+  --t-radius-btn: 0px;
+  --t-radius-badge: 2px;
+  --t-border-w: 1px;
+  --t-shadow: none;
+  --t-shadow-btn: none;
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: 0.02em;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 26. Grindhouse — Double-Feature Cinema */
+[data-template="grindhouse"] {
+  --t-radius: 0px;
+  --t-radius-sm: 0px;
+  --t-radius-btn: 0px;
+  --t-radius-badge: 0px;
+  --t-border-w: 2px;
+  --t-shadow: none;
+  --t-shadow-btn: none;
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: 0;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 27. Toonhouse — Saturday Morning Cinema */
+[data-template="toonhouse"] {
+  --t-radius: 24px;
+  --t-radius-sm: 16px;
+  --t-radius-btn: 999px;
+  --t-radius-badge: 999px;
+  --t-border-w: 2px;
+  --t-shadow: 0 10px 0 color-mix(in srgb, var(--accent) 14%, transparent);
+  --t-shadow-btn: none;
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: -0.01em;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 28. Nordlys — Arctic Light Cinema */
+[data-template="nordlys"] {
+  --t-radius: 0px;
+  --t-radius-sm: 0px;
+  --t-radius-btn: 0px;
+  --t-radius-badge: 0px;
+  --t-border-w: 1px;
+  --t-shadow: none;
+  --t-shadow-btn: none;
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: -0.015em;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 29. Cinema Misr — Golden Cairo Cinema */
+[data-template="cinema-misr"] {
+  --t-radius: 0px;
+  --t-radius-sm: 0px;
+  --t-radius-btn: 2px;
+  --t-radius-badge: 999px;
+  --t-border-w: 1px;
+  --t-shadow: none;
+  --t-shadow-btn: none;
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: 0;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 30. Rewind — Video Rental Cinema */
+[data-template="rewind"] {
+  --t-radius: 8px;
+  --t-radius-sm: 6px;
+  --t-radius-btn: 6px;
+  --t-radius-badge: 4px;
+  --t-border-w: 2px;
+  --t-shadow: none;
+  --t-shadow-btn: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 0 rgba(0,0,0,.16);
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: 0.02em;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 31. Pavilion — World's Fair Widescreen */
+[data-template="pavilion"] {
+  --t-radius: 20px;
+  --t-radius-sm: 12px;
+  --t-radius-btn: 999px;
+  --t-radius-badge: 999px;
+  --t-border-w: 1px;
+  --t-shadow: 0 8px 0 rgba(36,50,58,0.07);
+  --t-shadow-btn: 0 3px 0 rgba(36,50,58,0.16);
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: -0.01em;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 32. Kaiju — Monster Matinee */
+[data-template="kaiju"] {
+  --t-radius: 4px;
+  --t-radius-sm: 2px;
+  --t-radius-btn: 4px;
+  --t-radius-badge: 2px;
+  --t-border-w: 2px;
+  --t-shadow: 6px 6px 0 rgba(0,0,0,0.35);
+  --t-shadow-btn: 4px 4px 0 rgba(0,0,0,0.35);
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: 0;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 33. Lucha — Ring Poster Cinema */
+[data-template="lucha"] {
+  --t-radius: 16px;
+  --t-radius-sm: 10px;
+  --t-radius-btn: 999px;
+  --t-radius-badge: 999px;
+  --t-border-w: 3px;
+  --t-shadow: 8px 8px 0 rgba(0,0,0,0.35);
+  --t-shadow-btn: 4px 4px 0 rgba(0,0,0,0.35);
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: 0;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 34. Lagos — Home Video Club */
+[data-template="lagos"] {
+  --t-radius: 14px;
+  --t-radius-sm: 8px;
+  --t-radius-btn: 10px;
+  --t-radius-badge: 999px;
+  --t-border-w: 2px;
+  --t-shadow: 0 6px 0 rgba(28,28,26,0.14);
+  --t-shadow-btn: 0 4px 0 rgba(28,28,26,0.18);
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: -0.01em;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 35. Caligari — Shadow Play Cinema */
+[data-template="caligari"] {
+  --t-radius: 0px;
+  --t-radius-sm: 0px;
+  --t-radius-btn: 0px;
+  --t-radius-badge: 0px;
+  --t-border-w: 1px;
+  --t-shadow: none;
+  --t-shadow-btn: none;
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: 0;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 36. Zine — Photocopy Film Zine */
+[data-template="zine"] {
+  --t-radius: 0px;
+  --t-radius-sm: 0px;
+  --t-radius-btn: 0px;
+  --t-radius-badge: 0px;
+  --t-border-w: 2px;
+  --t-shadow: 4px 4px 0 rgba(18,18,18,0.9);
+  --t-shadow-btn: 3px 3px 0 rgba(18,18,18,0.9);
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: 0;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 37. Proscenium — Opera House Cinema */
+[data-template="proscenium"] {
+  --t-radius: 2px;
+  --t-radius-sm: 2px;
+  --t-radius-btn: 999px;
+  --t-radius-badge: 999px;
+  --t-border-w: 1px;
+  --t-shadow: none;
+  --t-shadow-btn: none;
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: 0;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 38. Teletext — Broadcast Film Guide */
+[data-template="teletext"] {
+  --t-radius: 0px;
+  --t-radius-sm: 0px;
+  --t-radius-btn: 0px;
+  --t-radius-badge: 0px;
+  --t-border-w: 2px;
+  --t-shadow: none;
+  --t-shadow-btn: none;
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: 0;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 39. Archive — Film Archive Cinema */
+[data-template="archive"] {
+  --t-radius: 4px;
+  --t-radius-sm: 2px;
+  --t-radius-btn: 2px;
+  --t-radius-badge: 2px;
+  --t-border-w: 1px;
+  --t-shadow: none;
+  --t-shadow-btn: none;
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: 0;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 40. Tropicalia — Tropical Collage Cinema */
+[data-template="tropicalia"] {
+  --t-radius: 28px;
+  --t-radius-sm: 16px;
+  --t-radius-btn: 999px;
+  --t-radius-badge: 999px;
+  --t-border-w: 2px;
+  --t-shadow: 6px 6px 0 rgba(21,107,74,0.18);
+  --t-shadow-btn: 3px 3px 0 rgba(21,107,74,0.25);
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: 0;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 41. Rooftop — Open-Air Summer Cinema */
+[data-template="rooftop"] {
+  --t-radius: 18px;
+  --t-radius-sm: 10px;
+  --t-radius-btn: 999px;
+  --t-radius-badge: 999px;
+  --t-border-w: 1px;
+  --t-shadow: 0 10px 30px rgba(8,10,30,0.22);
+  --t-shadow-btn: none;
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: 0;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 42. Subtitles — Localization Desk Cinema */
+[data-template="subtitles"] {
+  --t-radius: 4px;
+  --t-radius-sm: 2px;
+  --t-radius-btn: 4px;
+  --t-radius-badge: 2px;
+  --t-border-w: 1px;
+  --t-shadow: none;
+  --t-shadow-btn: none;
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: 0;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 43. Bergfilm — Alpine Film Club */
+[data-template="bergfilm"] {
+  --t-radius: 6px;
+  --t-radius-sm: 4px;
+  --t-radius-btn: 4px;
+  --t-radius-badge: 3px;
+  --t-border-w: 1px;
+  --t-shadow: 0 6px 0 rgba(22,33,31,0.08);
+  --t-shadow-btn: none;
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: 0.005em;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 44. Polski — Polish Poster School Cinema */
+[data-template="polski"] {
+  --t-radius: 0px;
+  --t-radius-sm: 0px;
+  --t-radius-btn: 0px;
+  --t-radius-badge: 0px;
+  --t-border-w: 2px;
+  --t-shadow: 8px 8px 0 rgba(17,17,17,0.18);
+  --t-shadow-btn: 4px 4px 0 rgba(17,17,17,0.9);
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: -0.02em;
+  --t-table-head-bg: var(--t-bg-2);
+}
+
+/* 45. Inflight — Airline Entertainment Card */
+[data-template="inflight"] {
+  --t-radius: 16px;
+  --t-radius-sm: 10px;
+  --t-radius-btn: 999px;
+  --t-radius-badge: 999px;
+  --t-border-w: 1px;
+  --t-shadow: 0 8px 24px rgba(18,38,68,0.1);
+  --t-shadow-btn: none;
+  --t-backdrop: none;
+  --t-heading-transform: none;
+  --t-heading-tracking: -0.01em;
+  --t-table-head-bg: var(--t-bg-2);
+}
