@@ -19,13 +19,8 @@
   --t-radius-sm: 0px;
   --t-radius-btn: 0px;
   --t-radius-badge: 0px;
-  --t-border-w: 1px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
   --t-heading-transform: uppercase;
   --t-heading-tracking: 0.12em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 02. Popcut — Neo-brutalist pop */
@@ -37,9 +32,7 @@
   --t-border-w: 3px;
   --t-shadow: 6px 6px 0 var(--t-line);
   --t-shadow-btn: 4px 4px 0 var(--t-line);
-  --t-backdrop: none;
   --t-heading-transform: uppercase;
-  --t-heading-tracking: -0.01em;
   --t-table-head-bg: var(--t-accent);
 }
 
@@ -49,13 +42,7 @@
   --t-radius-sm: 0px;
   --t-radius-btn: 0px;
   --t-radius-badge: 0px;
-  --t-border-w: 1px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: -0.03em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 04. Neon Plex — Retro 80s synthwave */
@@ -64,13 +51,11 @@
   --t-radius-sm: 2px;
   --t-radius-btn: 2px;
   --t-radius-badge: 2px;
-  --t-border-w: 1px;
   --t-shadow: 0 0 24px color-mix(in srgb, var(--t-accent) 22%, transparent);
   --t-shadow-btn: 0 0 16px color-mix(in srgb, var(--t-accent) 42%, transparent);
   --t-backdrop: blur(8px);
   --t-heading-transform: uppercase;
   --t-heading-tracking: 0.12em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 05. Aura — Modern dark glass SaaS */
@@ -78,12 +63,9 @@
   --t-radius: 22px;
   --t-radius-sm: 12px;
   --t-radius-btn: 999px;
-  --t-radius-badge: 999px;
-  --t-border-w: 1px;
   --t-shadow: 0 18px 42px rgba(0, 0, 0, 0.28);
   --t-shadow-btn: 0 8px 24px color-mix(in srgb, var(--t-accent) 32%, transparent);
   --t-backdrop: blur(16px);
-  --t-heading-transform: none;
   --t-heading-tracking: -0.02em;
   --t-table-head-bg: var(--t-surface-2);
 }
@@ -94,13 +76,8 @@
   --t-radius-sm: 0px;
   --t-radius-btn: 0px;
   --t-radius-badge: 0px;
-  --t-border-w: 1px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
   --t-heading-transform: uppercase;
   --t-heading-tracking: 0.08em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 07. Roxy 70s — Warm groovy retro */
@@ -108,14 +85,10 @@
   --t-radius: 24px;
   --t-radius-sm: 14px;
   --t-radius-btn: 999px;
-  --t-radius-badge: 999px;
   --t-border-w: 3px;
   --t-shadow: 0 6px 0 color-mix(in srgb, var(--t-line) 22%, transparent);
   --t-shadow-btn: 3px 3px 0 var(--t-line);
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 08. Volta Editorial — High-fashion magazine */
@@ -124,13 +97,7 @@
   --t-radius-sm: 0px;
   --t-radius-btn: 0px;
   --t-radius-badge: 0px;
-  --t-border-w: 1px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: -0.02em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 09. Palms — Miami pastel art deco */
@@ -138,14 +105,8 @@
   --t-radius: 18px;
   --t-radius-sm: 12px;
   --t-radius-btn: 999px;
-  --t-radius-badge: 999px;
-  --t-border-w: 1px;
   --t-shadow: 0 10px 28px color-mix(in srgb, var(--t-ink) 7%, transparent);
-  --t-shadow-btn: none;
   --t-backdrop: blur(8px);
-  --t-heading-transform: none;
-  --t-heading-tracking: -0.01em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 10. Nocturne — Jazz-club noir */
@@ -154,13 +115,8 @@
   --t-radius-sm: 2px;
   --t-radius-btn: 2px;
   --t-radius-badge: 2px;
-  --t-border-w: 1px;
   --t-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0.02em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 11. Cineblok — Bauhaus brutalism */
@@ -170,9 +126,6 @@
   --t-radius-btn: 0px;
   --t-radius-badge: 0px;
   --t-border-w: 3px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
   --t-heading-transform: uppercase;
   --t-heading-tracking: 0.02em;
   --t-table-head-bg: var(--t-accent);
@@ -183,14 +136,8 @@
   --t-radius: 18px;
   --t-radius-sm: 12px;
   --t-radius-btn: 999px;
-  --t-radius-badge: 999px;
-  --t-border-w: 1px;
   --t-shadow: 0 10px 26px color-mix(in srgb, var(--t-ink) 6%, transparent);
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: -0.02em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 13. Silver Screen — Classic Hollywood monochrome */
@@ -199,13 +146,8 @@
   --t-radius-sm: 0px;
   --t-radius-btn: 0px;
   --t-radius-badge: 0px;
-  --t-border-w: 1px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
   --t-heading-transform: uppercase;
   --t-heading-tracking: 0.08em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 14. Komorebi — Japanese minimal zen */
@@ -214,13 +156,7 @@
   --t-radius-sm: 2px;
   --t-radius-btn: 2px;
   --t-radius-badge: 2px;
-  --t-border-w: 1px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0.04em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 15. Ember — Rustic lodge campfire */
@@ -229,13 +165,7 @@
   --t-radius-sm: 8px;
   --t-radius-btn: 8px;
   --t-radius-badge: 6px;
-  --t-border-w: 1px;
   --t-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
-  --t-heading-tracking: -0.01em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 16. Starlite — Twilight Drive-In */
@@ -244,13 +174,7 @@
   --t-radius-sm: 2px;
   --t-radius-btn: 2px;
   --t-radius-badge: 2px;
-  --t-border-w: 1px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 17. Sprocket — Contact Sheet Lightbox */
@@ -259,13 +183,6 @@
   --t-radius-sm: 0px;
   --t-radius-btn: 0px;
   --t-radius-badge: 0px;
-  --t-border-w: 1px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
-  --t-heading-tracking: -0.01em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 18. Giallo — One-Sheet Cinema */
@@ -275,12 +192,7 @@
   --t-radius-btn: 0px;
   --t-radius-badge: 0px;
   --t-border-w: 2px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 19. Nouvelle Vague — Ciné-Club Paris */
@@ -289,13 +201,6 @@
   --t-radius-sm: 0px;
   --t-radius-btn: 0px;
   --t-radius-badge: 2px;
-  --t-border-w: 1px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
-  --t-heading-tracking: -0.01em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 20. Masala — Painted Poster Cinema */
@@ -303,14 +208,7 @@
   --t-radius: 4px;
   --t-radius-sm: 2px;
   --t-radius-btn: 2px;
-  --t-radius-badge: 999px;
-  --t-border-w: 1px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 21. Kowloon — Neon Corridor Cinema */
@@ -319,11 +217,6 @@
   --t-radius-sm: 2px;
   --t-radius-btn: 2px;
   --t-radius-badge: 2px;
-  --t-border-w: 1px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0;
   --t-table-head-bg: var(--t-surface-2);
 }
@@ -334,13 +227,6 @@
   --t-radius-sm: 0px;
   --t-radius-btn: 0px;
   --t-radius-badge: 0px;
-  --t-border-w: 1px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
-  --t-heading-tracking: -0.01em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 23. Frontier — High Plains Cinema */
@@ -350,12 +236,7 @@
   --t-radius-btn: 0px;
   --t-radius-badge: 0px;
   --t-border-w: 2px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 24. Hardboiled — Case File Cinema */
@@ -364,13 +245,7 @@
   --t-radius-sm: 0px;
   --t-radius-btn: 0px;
   --t-radius-badge: 2px;
-  --t-border-w: 1px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 25. Orbital — Mission Control Cinema */
@@ -379,13 +254,7 @@
   --t-radius-sm: 0px;
   --t-radius-btn: 0px;
   --t-radius-badge: 2px;
-  --t-border-w: 1px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0.02em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 26. Grindhouse — Double-Feature Cinema */
@@ -395,12 +264,7 @@
   --t-radius-btn: 0px;
   --t-radius-badge: 0px;
   --t-border-w: 2px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 27. Toonhouse — Saturday Morning Cinema */
@@ -408,14 +272,8 @@
   --t-radius: 24px;
   --t-radius-sm: 16px;
   --t-radius-btn: 999px;
-  --t-radius-badge: 999px;
   --t-border-w: 2px;
   --t-shadow: 0 10px 0 color-mix(in srgb, var(--accent) 14%, transparent);
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
-  --t-heading-tracking: -0.01em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 28. Nordlys — Arctic Light Cinema */
@@ -424,13 +282,7 @@
   --t-radius-sm: 0px;
   --t-radius-btn: 0px;
   --t-radius-badge: 0px;
-  --t-border-w: 1px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: -0.015em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 29. Cinema Misr — Golden Cairo Cinema */
@@ -438,29 +290,16 @@
   --t-radius: 0px;
   --t-radius-sm: 0px;
   --t-radius-btn: 2px;
-  --t-radius-badge: 999px;
-  --t-border-w: 1px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 30. Rewind — Video Rental Cinema */
 [data-template="rewind"] {
-  --t-radius: 8px;
-  --t-radius-sm: 6px;
   --t-radius-btn: 6px;
   --t-radius-badge: 4px;
   --t-border-w: 2px;
-  --t-shadow: none;
   --t-shadow-btn: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -2px 0 rgba(0,0,0,.16);
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0.02em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 31. Pavilion — World's Fair Widescreen */
@@ -468,29 +307,19 @@
   --t-radius: 20px;
   --t-radius-sm: 12px;
   --t-radius-btn: 999px;
-  --t-radius-badge: 999px;
-  --t-border-w: 1px;
   --t-shadow: 0 8px 0 rgba(36,50,58,0.07);
   --t-shadow-btn: 0 3px 0 rgba(36,50,58,0.16);
-  --t-backdrop: none;
-  --t-heading-transform: none;
-  --t-heading-tracking: -0.01em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 32. Kaiju — Monster Matinee */
 [data-template="kaiju"] {
   --t-radius: 4px;
   --t-radius-sm: 2px;
-  --t-radius-btn: 4px;
   --t-radius-badge: 2px;
   --t-border-w: 2px;
   --t-shadow: 6px 6px 0 rgba(0,0,0,0.35);
   --t-shadow-btn: 4px 4px 0 rgba(0,0,0,0.35);
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 33. Lucha — Ring Poster Cinema */
@@ -498,14 +327,10 @@
   --t-radius: 16px;
   --t-radius-sm: 10px;
   --t-radius-btn: 999px;
-  --t-radius-badge: 999px;
   --t-border-w: 3px;
   --t-shadow: 8px 8px 0 rgba(0,0,0,0.35);
   --t-shadow-btn: 4px 4px 0 rgba(0,0,0,0.35);
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 34. Lagos — Home Video Club */
@@ -513,14 +338,9 @@
   --t-radius: 14px;
   --t-radius-sm: 8px;
   --t-radius-btn: 10px;
-  --t-radius-badge: 999px;
   --t-border-w: 2px;
   --t-shadow: 0 6px 0 rgba(28,28,26,0.14);
   --t-shadow-btn: 0 4px 0 rgba(28,28,26,0.18);
-  --t-backdrop: none;
-  --t-heading-transform: none;
-  --t-heading-tracking: -0.01em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 35. Caligari — Shadow Play Cinema */
@@ -529,13 +349,7 @@
   --t-radius-sm: 0px;
   --t-radius-btn: 0px;
   --t-radius-badge: 0px;
-  --t-border-w: 1px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 36. Zine — Photocopy Film Zine */
@@ -547,10 +361,7 @@
   --t-border-w: 2px;
   --t-shadow: 4px 4px 0 rgba(18,18,18,0.9);
   --t-shadow-btn: 3px 3px 0 rgba(18,18,18,0.9);
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 37. Proscenium — Opera House Cinema */
@@ -558,14 +369,7 @@
   --t-radius: 2px;
   --t-radius-sm: 2px;
   --t-radius-btn: 999px;
-  --t-radius-badge: 999px;
-  --t-border-w: 1px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 38. Teletext — Broadcast Film Guide */
@@ -575,12 +379,7 @@
   --t-radius-btn: 0px;
   --t-radius-badge: 0px;
   --t-border-w: 2px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 39. Archive — Film Archive Cinema */
@@ -589,13 +388,7 @@
   --t-radius-sm: 2px;
   --t-radius-btn: 2px;
   --t-radius-badge: 2px;
-  --t-border-w: 1px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 40. Tropicalia — Tropical Collage Cinema */
@@ -603,14 +396,10 @@
   --t-radius: 28px;
   --t-radius-sm: 16px;
   --t-radius-btn: 999px;
-  --t-radius-badge: 999px;
   --t-border-w: 2px;
   --t-shadow: 6px 6px 0 rgba(21,107,74,0.18);
   --t-shadow-btn: 3px 3px 0 rgba(21,107,74,0.25);
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 41. Rooftop — Open-Air Summer Cinema */
@@ -618,44 +407,25 @@
   --t-radius: 18px;
   --t-radius-sm: 10px;
   --t-radius-btn: 999px;
-  --t-radius-badge: 999px;
-  --t-border-w: 1px;
   --t-shadow: 0 10px 30px rgba(8,10,30,0.22);
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 42. Subtitles — Localization Desk Cinema */
 [data-template="subtitles"] {
   --t-radius: 4px;
   --t-radius-sm: 2px;
-  --t-radius-btn: 4px;
   --t-radius-badge: 2px;
-  --t-border-w: 1px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 43. Bergfilm — Alpine Film Club */
 [data-template="bergfilm"] {
   --t-radius: 6px;
   --t-radius-sm: 4px;
-  --t-radius-btn: 4px;
   --t-radius-badge: 3px;
-  --t-border-w: 1px;
   --t-shadow: 0 6px 0 rgba(22,33,31,0.08);
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0.005em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 44. Polski — Polish Poster School Cinema */
@@ -667,10 +437,7 @@
   --t-border-w: 2px;
   --t-shadow: 8px 8px 0 rgba(17,17,17,0.18);
   --t-shadow-btn: 4px 4px 0 rgba(17,17,17,0.9);
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: -0.02em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 45. Inflight — Airline Entertainment Card */
@@ -678,14 +445,7 @@
   --t-radius: 16px;
   --t-radius-sm: 10px;
   --t-radius-btn: 999px;
-  --t-radius-badge: 999px;
-  --t-border-w: 1px;
   --t-shadow: 0 8px 24px rgba(18,38,68,0.1);
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
-  --t-heading-tracking: -0.01em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 46. Insert Coin — Arcade Attract Mode */
@@ -697,23 +457,18 @@
   --t-border-w: 2px;
   --t-shadow: 6px 6px 0 rgba(0,0,0,0.45);
   --t-shadow-btn: 3px 3px 0 rgba(0,0,0,0.6);
-  --t-backdrop: none;
   --t-heading-transform: uppercase;
   --t-heading-tracking: 0;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 47. Dot Matrix — Handheld LCD Screen */
 [data-template="dot-matrix"] {
   --t-radius: 10px;
-  --t-radius-sm: 6px;
   --t-radius-btn: 8px;
   --t-radius-badge: 4px;
   --t-border-w: 2px;
   --t-shadow: 0 5px 0 rgba(30,55,30,0.18);
   --t-shadow-btn: 0 3px 0 rgba(30,55,30,0.22);
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0;
   --t-table-head-bg: var(--t-surface-2);
 }
@@ -727,25 +482,19 @@
   --t-border-w: 3px;
   --t-shadow: 4px 4px 0 rgba(5,8,40,0.65);
   --t-shadow-btn: 3px 3px 0 rgba(5,8,40,0.7);
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 49. Versus — Fighting Game Select */
 [data-template="versus"] {
   --t-radius: 0px;
   --t-radius-sm: 0px;
-  --t-radius-btn: 4px;
   --t-radius-badge: 0px;
   --t-border-w: 2px;
   --t-shadow: 0 10px 0 rgba(0,0,0,0.35);
   --t-shadow-btn: 4px 4px 0 rgba(0,0,0,0.6);
-  --t-backdrop: none;
   --t-heading-transform: uppercase;
   --t-heading-tracking: 0.01em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 50. Split Time — Speedrun Timer Desk */
@@ -754,28 +503,16 @@
   --t-radius-sm: 2px;
   --t-radius-btn: 2px;
   --t-radius-badge: 2px;
-  --t-border-w: 1px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 51. Beat Lane — Rhythm Game Highway */
 [data-template="beat-lane"] {
   --t-radius: 10px;
-  --t-radius-sm: 6px;
   --t-radius-btn: 999px;
-  --t-radius-badge: 999px;
-  --t-border-w: 1px;
   --t-shadow: 0 10px 30px rgba(0,0,0,0.35);
   --t-shadow-btn: 0 0 18px color-mix(in srgb,var(--accent) 35%,transparent);
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0.01em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 52. Dungeon Grid — Roguelike Dungeon Crawl */
@@ -787,25 +524,17 @@
   --t-border-w: 2px;
   --t-shadow: 4px 4px 0 rgba(0,0,0,0.35);
   --t-shadow-btn: 3px 3px 0 rgba(0,0,0,0.5);
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 53. Hex Command — Strategy Command Map */
 [data-template="hex-command"] {
   --t-radius: 4px;
   --t-radius-sm: 2px;
-  --t-radius-btn: 4px;
   --t-radius-badge: 2px;
-  --t-border-w: 1px;
   --t-shadow: 0 4px 0 rgba(20,40,30,0.1);
   --t-shadow-btn: 0 2px 0 rgba(20,40,30,0.2);
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0.01em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 54. Deckbound — Deckbuilder Card Table */
@@ -813,14 +542,8 @@
   --t-radius: 12px;
   --t-radius-sm: 8px;
   --t-radius-btn: 10px;
-  --t-radius-badge: 999px;
-  --t-border-w: 1px;
   --t-shadow: 0 10px 24px rgba(0,0,0,0.32);
   --t-shadow-btn: 0 4px 0 rgba(0,0,0,0.4);
-  --t-backdrop: none;
-  --t-heading-transform: none;
-  --t-heading-tracking: -0.01em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 55. Combo Pop — Match-Three Puzzle Board */
@@ -828,14 +551,10 @@
   --t-radius: 18px;
   --t-radius-sm: 12px;
   --t-radius-btn: 999px;
-  --t-radius-badge: 999px;
   --t-border-w: 2px;
   --t-shadow: 0 6px 0 rgba(25,55,90,0.1);
   --t-shadow-btn: 0 4px 0 rgba(25,55,90,0.18);
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 56. Blueprint — Cyanotype Drawing Sheet */
@@ -844,13 +563,8 @@
   --t-radius-sm: 2px;
   --t-radius-btn: 2px;
   --t-radius-badge: 2px;
-  --t-border-w: 1px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
   --t-heading-transform: uppercase;
   --t-heading-tracking: 0.04em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 57. Herbarium — Pressed Botanical Specimens */
@@ -858,14 +572,7 @@
   --t-radius: 4px;
   --t-radius-sm: 3px;
   --t-radius-btn: 999px;
-  --t-radius-badge: 999px;
-  --t-border-w: 1px;
   --t-shadow: 0 6px 18px rgba(40,50,30,0.08);
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
-  --t-heading-tracking: -0.01em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 58. Contact Sheet — Darkroom Contact Print */
@@ -874,13 +581,7 @@
   --t-radius-sm: 0px;
   --t-radius-btn: 0px;
   --t-radius-badge: 0px;
-  --t-border-w: 1px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 59. Metro Map — Transit Diagram Wayfinding */
@@ -888,14 +589,7 @@
   --t-radius: 999px;
   --t-radius-sm: 8px;
   --t-radius-btn: 999px;
-  --t-radius-badge: 999px;
   --t-border-w: 2px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
-  --t-heading-tracking: -0.01em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 60. Front Page — Hot-Metal Broadsheet */
@@ -904,12 +598,6 @@
   --t-radius-sm: 0px;
   --t-radius-btn: 0px;
   --t-radius-badge: 0px;
-  --t-border-w: 1px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
-  --t-heading-tracking: -0.01em;
   --t-table-head-bg: transparent;
 }
 
@@ -918,14 +606,7 @@
   --t-radius: 2px;
   --t-radius-sm: 2px;
   --t-radius-btn: 999px;
-  --t-radius-badge: 999px;
-  --t-border-w: 1px;
   --t-shadow: 0 8px 24px rgba(30,20,10,0.08);
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
-  --t-heading-tracking: -0.01em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 62. Weather Desk — Forecast and Isobars */
@@ -933,14 +614,7 @@
   --t-radius: 14px;
   --t-radius-sm: 10px;
   --t-radius-btn: 10px;
-  --t-radius-badge: 999px;
-  --t-border-w: 1px;
   --t-shadow: 0 8px 24px rgba(20,40,80,0.08);
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
-  --t-heading-tracking: -0.01em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 63. Sonar — Submarine Depth Console */
@@ -949,13 +623,8 @@
   --t-radius-sm: 2px;
   --t-radius-btn: 2px;
   --t-radius-badge: 2px;
-  --t-border-w: 1px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
   --t-heading-transform: uppercase;
   --t-heading-tracking: 0.08em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 64. Pattern Cut — Dressmaker Tissue Pattern */
@@ -964,13 +633,7 @@
   --t-radius-sm: 2px;
   --t-radius-btn: 0px;
   --t-radius-badge: 2px;
-  --t-border-w: 1px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0.01em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 65. Big Top — Circus Poster Night Bill */
@@ -978,14 +641,11 @@
   --t-radius: 4px;
   --t-radius-sm: 4px;
   --t-radius-btn: 999px;
-  --t-radius-badge: 999px;
   --t-border-w: 2px;
   --t-shadow: 0 10px 0 rgba(0,0,0,0.2);
   --t-shadow-btn: 0 4px 0 rgba(0,0,0,0.25);
-  --t-backdrop: none;
   --t-heading-transform: uppercase;
   --t-heading-tracking: 0.01em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 66. Clockwork — Watchmaker Movement Plate */
@@ -993,14 +653,7 @@
   --t-radius: 4px;
   --t-radius-sm: 3px;
   --t-radius-btn: 999px;
-  --t-radius-badge: 999px;
-  --t-border-w: 1px;
   --t-shadow: 0 8px 24px rgba(60,40,10,0.08);
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
-  --t-heading-tracking: -0.01em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 67. Star Atlas — Antique Celestial Chart */
@@ -1008,14 +661,8 @@
   --t-radius: 2px;
   --t-radius-sm: 2px;
   --t-radius-btn: 2px;
-  --t-radius-badge: 999px;
-  --t-border-w: 1px;
   --t-shadow: 0 8px 24px rgba(0,0,0,0.25);
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0.02em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 68. Red Diagonal — Constructivist Poster Hall */
@@ -1027,10 +674,8 @@
   --t-border-w: 2px;
   --t-shadow: 6px 6px 0 rgba(0,0,0,0.12);
   --t-shadow-btn: 4px 4px 0 rgba(0,0,0,0.2);
-  --t-backdrop: none;
   --t-heading-transform: uppercase;
   --t-heading-tracking: 0.01em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 69. Bauhaus — Geometric Workshop Poster */
@@ -1038,29 +683,16 @@
   --t-radius: 0px;
   --t-radius-sm: 0px;
   --t-radius-btn: 0px;
-  --t-radius-badge: 999px;
   --t-border-w: 2px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
-  --t-heading-tracking: -0.01em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 70. Airmail — Par Avion Letterpress */
 [data-template="airmail"] {
   --t-radius: 2px;
   --t-radius-sm: 2px;
-  --t-radius-btn: 4px;
   --t-radius-badge: 2px;
-  --t-border-w: 1px;
   --t-shadow: 0 8px 20px rgba(30,30,60,0.08);
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 71. Radio Log — Shortwave Operator's Log */
@@ -1069,13 +701,8 @@
   --t-radius-sm: 2px;
   --t-radius-btn: 3px;
   --t-radius-badge: 3px;
-  --t-border-w: 1px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
   --t-heading-transform: uppercase;
   --t-heading-tracking: 0.04em;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 72. Flash Sheet — Tattoo Parlour Poster Wall */
@@ -1083,14 +710,10 @@
   --t-radius: 2px;
   --t-radius-sm: 2px;
   --t-radius-btn: 999px;
-  --t-radius-badge: 999px;
   --t-border-w: 2px;
   --t-shadow: 4px 4px 0 rgba(0,0,0,0.1);
   --t-shadow-btn: 3px 3px 0 rgba(0,0,0,0.2);
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 73. Motor Court — Roadside Postcard Motel */
@@ -1098,14 +721,10 @@
   --t-radius: 18px;
   --t-radius-sm: 12px;
   --t-radius-btn: 999px;
-  --t-radius-badge: 999px;
   --t-border-w: 2px;
   --t-shadow: 0 8px 0 rgba(30,60,70,0.08);
   --t-shadow-btn: 0 4px 0 rgba(30,60,70,0.14);
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 74. Blue Note — After-Hours Jazz Club */
@@ -1114,13 +733,8 @@
   --t-radius-sm: 2px;
   --t-radius-btn: 2px;
   --t-radius-badge: 2px;
-  --t-border-w: 1px;
   --t-shadow: 0 10px 28px rgba(0,0,0,0.28);
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0;
-  --t-table-head-bg: var(--t-bg-2);
 }
 
 /* 75. Chalkboard — Film Society Night School */
@@ -1129,11 +743,6 @@
   --t-radius-sm: 2px;
   --t-radius-btn: 3px;
   --t-radius-badge: 3px;
-  --t-border-w: 1px;
-  --t-shadow: none;
-  --t-shadow-btn: none;
-  --t-backdrop: none;
-  --t-heading-transform: none;
   --t-heading-tracking: 0;
   --t-table-head-bg: transparent;
 }

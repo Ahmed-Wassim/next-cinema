@@ -26,7 +26,7 @@ import {
 } from "@/components/ui/table";
 import { extractPaginated } from "@/lib/extract-paginated";
 import { deleteRole, getPermissions, getRoles } from "@/services/roleService";
-import type { Role, PermissionGroup } from "@/types/role";
+import type { Role } from "@/types/role";
 import type { PaginationMeta } from "@/types/pagination";
 import { Can } from "@/components/can";
 
@@ -51,7 +51,7 @@ export default function RolesPage() {
   const loadPermissions = useCallback(async () => {
     try {
       const res = await getPermissions();
-      const pRaw: any[][] = res.data?.data || res.data || [];
+      const pRaw = (res.data?.data || res.data || []) as unknown[];
       setPermissionGroupsCount(pRaw.length);
     } catch {
       console.error("Failed to load permissions list.");
@@ -75,6 +75,7 @@ export default function RolesPage() {
   }, [page, perPage]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- load() shows the loading state before fetching
     void load();
     void loadPermissions();
   }, [load, loadPermissions]);

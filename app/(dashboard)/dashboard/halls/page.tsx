@@ -116,6 +116,7 @@ export default function HallsPage() {
 
   useEffect(() => {
     if (branches.length > 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- default the new-hall branch once options load
       setCreateValues((value) =>
         value.branch_id === 0 ? { ...value, branch_id: branches[0]!.id } : value,
       );
@@ -123,6 +124,7 @@ export default function HallsPage() {
   }, [branches]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- load() shows the loading state before fetching
     void load();
   }, [load]);
 

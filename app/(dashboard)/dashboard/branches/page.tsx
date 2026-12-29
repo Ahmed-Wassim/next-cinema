@@ -123,19 +123,6 @@ export default function BranchesPage() {
   const [deleting, setDeleting] = useState<Branch | null>(null);
   const [deleteBusy, setDeleteBusy] = useState(false);
 
-  async function executeDelete(row: Branch) {
-    setDeleteBusy(true);
-    try {
-      await deleteBranch(row.id);
-      setDeleting(null);
-      await load();
-    } catch {
-      setError("Could not delete branch.");
-    } finally {
-      setDeleteBusy(false);
-    }
-  }
-
   const load = useCallback(async () => {
     setLoading(true);
     setError(null);
@@ -152,7 +139,21 @@ export default function BranchesPage() {
     }
   }, [page, perPage]);
 
+  async function executeDelete(row: Branch) {
+    setDeleteBusy(true);
+    try {
+      await deleteBranch(row.id);
+      setDeleting(null);
+      await load();
+    } catch {
+      setError("Could not delete branch.");
+    } finally {
+      setDeleteBusy(false);
+    }
+  }
+
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- load() shows the loading state before fetching
     void load();
   }, [load]);
 

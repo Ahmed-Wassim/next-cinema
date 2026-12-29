@@ -222,7 +222,7 @@ export default function AppearancePage() {
         <form onSubmit={handleSaveContent} className="space-y-5 rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 md:p-6">
           <div>
             <h2 className="font-display text-xl font-semibold text-[var(--text-primary)]">Website content</h2>
-            <p className="mt-1 text-sm text-[var(--text-secondary)]">These text changes publish right away. Leave a template text field blank to use that design's original wording.</p>
+            <p className="mt-1 text-sm text-[var(--text-secondary)]">These text changes publish right away. Leave a template text field blank to use that design&apos;s original wording.</p>
           </div>
           <div className="grid gap-4 md:grid-cols-2">
             <label className="space-y-1.5 text-xs font-medium text-[var(--text-secondary)]">

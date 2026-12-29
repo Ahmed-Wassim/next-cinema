@@ -67,7 +67,7 @@ export default function AnalyticsRevenuePage() {
                         itemStyle={{ color: 'var(--primary)' }}
                      />
                      <Bar dataKey="revenue" radius={[4, 4, 0, 0]}>
-                        {dailyRevenues.map((entry, index) => (
+                        {dailyRevenues.map((_, index) => (
                           <Cell key={`cell-${index}`} fill="var(--primary)" />
                         ))}
                      </Bar>

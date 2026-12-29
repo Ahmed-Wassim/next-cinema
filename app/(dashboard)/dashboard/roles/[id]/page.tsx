@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/card";
 import { RoleForm, type RoleFormValues } from "@/components/role-form";
 import { getRole, updateRole, getPermissions } from "@/services/roleService";
-import type { PermissionGroup, Role } from "@/types/role";
+import type { PermissionGroup, PermissionItem, Role } from "@/types/role";
 
 export default function EditRolePage() {
   const router = useRouter();
@@ -41,7 +41,7 @@ export default function EditRolePage() {
         ]);
 
         // Standardize Roles
-        const pRaw: any[][] = permRes.data?.data || permRes.data || [];
+        const pRaw = (permRes.data?.data || permRes.data || []) as PermissionItem[][];
         const mappedGroups: PermissionGroup[] = pRaw.map((groupArr) => {
           const firstPerm = groupArr[0];
           let groupName = "General";
@@ -60,7 +60,7 @@ export default function EditRolePage() {
         // Standardize Value
         const roleData: Role = roleRes.data?.data || roleRes.data;
         const permIds =
-          roleData.permissions?.map((p: any) => Number(p.id ?? p)) || [];
+          roleData.permissions?.map((p) => Number(p.id ?? p)) || [];
         setValues({
           name: roleData.name,
           permissions: permIds,

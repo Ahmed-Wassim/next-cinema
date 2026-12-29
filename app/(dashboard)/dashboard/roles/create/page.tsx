@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/card";
 import { RoleForm, type RoleFormValues } from "@/components/role-form";
 import { createRole, getPermissions } from "@/services/roleService";
-import type { PermissionGroup } from "@/types/role";
+import type { PermissionGroup, PermissionItem } from "@/types/role";
 
 export default function CreateRolePage() {
   const router = useRouter();
@@ -30,7 +30,7 @@ export default function CreateRolePage() {
     async function loadPermissions() {
       try {
         const res = await getPermissions();
-        const pRaw: any[][] = res.data?.data || res.data || [];
+        const pRaw = (res.data?.data || res.data || []) as PermissionItem[][];
         const mappedGroups: PermissionGroup[] = pRaw.map((groupArr) => {
           const firstPerm = groupArr[0];
           let groupName = "General";

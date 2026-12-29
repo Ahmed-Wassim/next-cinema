@@ -127,9 +127,11 @@ export function AddMovieDialog({ onAdded }: AddMovieDialogProps) {
 
   useEffect(() => {
     if (!open) return;
+    /* eslint-disable react-hooks/set-state-in-effect -- reset the picker when it opens or the search changes */
     setMovies([]);
     setMeta(defaultMeta);
     setPage(1);
+    /* eslint-enable react-hooks/set-state-in-effect */
     if (scrollRef.current) {
       scrollRef.current.scrollTop = 0;
     }

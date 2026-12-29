@@ -204,9 +204,11 @@ export function SeatStudio() {
   });
 
   const seatsRef = useRef(seats);
-  seatsRef.current = seats;
   const selectedRef = useRef(selectedKeys);
-  selectedRef.current = selectedKeys;
+  useEffect(() => {
+    seatsRef.current = seats;
+    selectedRef.current = selectedKeys;
+  }, [seats, selectedKeys]);
 
   const hallBounds = useMemo(() => ({ minX: 0, minY: 0, maxX: HALL_W, maxY: HALL_H }), []);
   const tiersForHall = useMemo(() => tiers.filter((t) => t.hall_id === hallId), [tiers, hallId]);
@@ -297,6 +299,7 @@ export function SeatStudio() {
   useEffect(() => {
     if (!hallId || tiersForHall.length === 0) return;
     const firstTier = tiersForHall[0]!.id;
+    /* eslint-disable react-hooks/set-state-in-effect -- keep the selected tier valid when tiers load */
     if (!tiersForHall.some((t) => t.id === activeTierId)) setActiveTierId(firstTier);
     if (!tiersForHall.some((t) => t.id === addRowForm.tierId)) {
       setAddRowForm((f) => ({ ...f, tierId: firstTier }));
@@ -304,6 +307,7 @@ export function SeatStudio() {
     if (!tiersForHall.some((t) => t.id === gridForm.tierId)) {
       setGridForm((g) => ({ ...g, tierId: firstTier }));
     }
+    /* eslint-enable react-hooks/set-state-in-effect */
   }, [hallId, tiersForHall, activeTierId, addRowForm.tierId, gridForm.tierId]);
 
   const loadHallSeats = useCallback(
@@ -334,6 +338,7 @@ export function SeatStudio() {
   );
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- load seats whenever the hall changes
     if (hallId) void loadHallSeats(hallId);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hallId]);
@@ -846,6 +851,7 @@ export function SeatStudio() {
   const mmScale = Math.min((mmW - mmPad * 2) / HALL_W, (mmH - mmPad * 2) / HALL_H);
   const mmOx = (mmW - HALL_W * mmScale) / 2;
   const mmOy = (mmH - HALL_H * mmScale) / 2;
+  // eslint-disable-next-line react-hooks/refs -- minimap viewport reads the rendered canvas size
   const svgRect = svgRef.current?.getBoundingClientRect();
   const vpWorldX = -viewport.x / viewport.zoom;
   const vpWorldY = -viewport.y / viewport.zoom;
@@ -1511,6 +1517,7 @@ export function SeatStudio() {
                             const end = sorted[sorted.length - 1]!.pos_x;
                             const step = (end - start) / Math.max(1, sorted.length - 1);
                             const xMap = new Map(sorted.map((s, i) => [s.layoutKey, Math.round(start + i * step)]));
+                            // eslint-disable-next-line react-hooks/refs -- event handler commit reads the latest seats via ref
                             commitSeats(seats.map((s) => (xMap.has(s.layoutKey) ? { ...s, pos_x: xMap.get(s.layoutKey)! } : s)));
                           }}
                         >
@@ -1559,6 +1566,7 @@ export function SeatStudio() {
                           max={45}
                           value={curveValue}
                           onPointerDown={() => {
+                            // eslint-disable-next-line react-hooks/refs -- event handler reads the latest seats via ref
                             pushHistory(seatsRef.current);
                             curveBaseYRef.current = new Map(selectedSeats.map((s) => [s.layoutKey, s.pos_y]));
                           }}
