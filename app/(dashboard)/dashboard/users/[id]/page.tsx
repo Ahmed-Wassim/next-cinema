@@ -48,7 +48,9 @@ export default function EditUserPage() {
 
         const userData = userRes.data?.data || userRes.data;
         const assignedRoles =
-          userData.roles?.map((r: any) => Number(r.id ?? r)) || [];
+          (userData.roles as Array<{ id?: number } | number> | undefined)?.map((r) =>
+            Number(typeof r === "object" ? r.id ?? r : r),
+          ) || [];
 
         setValues({
           name: userData.name,

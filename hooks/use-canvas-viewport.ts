@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 export interface ViewportState {
   x: number;
@@ -33,7 +33,9 @@ export function useCanvasViewport(options?: {
     options?.initial ?? { x: 0, y: 0, zoom: 1 },
   );
   const vpRef = useRef(viewport);
-  vpRef.current = viewport;
+  useEffect(() => {
+    vpRef.current = viewport;
+  }, [viewport]);
 
   const zoomAt = useCallback(
     (

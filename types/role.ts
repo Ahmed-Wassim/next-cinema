@@ -1,10 +1,12 @@
+export interface PermissionItem {
+  id: number;
+  label?: string;
+  name?: string;
+}
+
 export interface PermissionGroup {
   group: string;
-  permissions: {
-    id: number;
-    label: string;
-    name?: string;
-  }[];
+  permissions: PermissionItem[];
 }
 
 export interface Role {

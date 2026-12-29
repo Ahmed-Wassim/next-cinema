@@ -76,7 +76,7 @@ export default function AnalyticsCustomersPage() {
                          itemStyle={{ color: 'var(--primary)' }}
                       />
                       <Bar dataKey="spent" radius={[0, 4, 4, 0]} barSize={20}>
-                         {topSpendersData.map((entry, index) => (
+                         {topSpendersData.map((_, index) => (
                            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                          ))}
                       </Bar>
@@ -110,7 +110,7 @@ export default function AnalyticsCustomersPage() {
                         dataKey="value"
                         stroke="none"
                       >
-                        {retentionData.map((entry, index) => (
+                        {retentionData.map((_, index) => (
                           <Cell key={`cell-${index}`} fill={index === 0 ? 'var(--info)' : 'var(--accent)'} />
                         ))}
                       </Pie>

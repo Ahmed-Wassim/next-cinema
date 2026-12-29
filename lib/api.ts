@@ -24,7 +24,8 @@ api.interceptors.response.use(
     if (error.response?.status === 401 && typeof window !== "undefined") {
       window.localStorage.removeItem("token");
       clearAuthCookie();
-      window.location.href = "/login";
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- axios interceptor outside React cannot use the router
+      window.location.assign("/login");
     }
     return Promise.reject(error);
   },

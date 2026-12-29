@@ -5,69 +5,8 @@ import type { ReactNode } from "react";
 import { useTenantTheme } from "@/components/tenant-theme-provider";
 import { getTemplateSlots } from "@/lib/templates/registry";
 import type { TemplateMovieBookingViewProps } from "@/components/templates/types";
+import { TEMPLATE_GENERIC_HERO_SLUGS } from "@/lib/templates/slugs";
 
-const TEMPLATES_WITH_COPY = new Set([
-  "archive",
-  "bergfilm",
-  "caligari",
-  "cinema-misr",
-  "frontier",
-  "giallo",
-  "grindhouse",
-  "han",
-  "hardboiled",
-  "inflight",
-  "kaiju",
-  "kowloon",
-  "lagos",
-  "lucha",
-  "masala",
-  "nordlys",
-  "nouvelle-vague",
-  "orbital",
-  "pavilion",
-  "polski",
-  "proscenium",
-  "rewind",
-  "rooftop",
-  "sprocket",
-  "starlite",
-  "subtitles",
-  "teletext",
-  "toonhouse",
-  "tropicalia",
-  "zine",
-  "airmail",
-  "bauhaus",
-  "beat-lane",
-  "big-top",
-  "blue-note",
-  "blueprint",
-  "chalkboard",
-  "clockwork",
-  "combo-pop",
-  "contact-sheet",
-  "deckbound",
-  "dot-matrix",
-  "dungeon-grid",
-  "flash-sheet",
-  "front-page",
-  "herbarium",
-  "hex-command",
-  "insert-coin",
-  "long-player",
-  "metro-map",
-  "motor-court",
-  "party-menu",
-  "pattern-cut",
-  "radio-log",
-  "red-diagonal",
-  "sonar",
-  "split-time",
-  "star-atlas",
-  "versus",
-  "weather-desk",
-]);
 
 export function StorefrontLayoutHost({ children }: { children: ReactNode }) {
   const { template } = useTenantTheme();
@@ -78,11 +17,11 @@ export function StorefrontLayoutHost({ children }: { children: ReactNode }) {
 export function HomeViewHost() {
   const { template, cinema_name, content } = useTenantTheme();
   const { HomeView } = getTemplateSlots(template.slug);
-  const hasTemplateCopy = TEMPLATES_WITH_COPY.has(template.slug);
+  const hasGenericHero = TEMPLATE_GENERIC_HERO_SLUGS.has(template.slug);
 
   return (
     <>
-      {!hasTemplateCopy ? (
+      {hasGenericHero ? (
         <section className="mx-auto max-w-[1200px] px-7 pb-10 pt-12 sm:pb-14 sm:pt-16">
           <div className="max-w-3xl">
             <p className="text-sm text-[var(--t-muted)]">{content?.tagline || `Welcome to ${cinema_name}`}</p>

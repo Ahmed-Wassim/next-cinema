@@ -297,6 +297,7 @@ export default function ShowtimesPage() {
 
   useEffect(() => {
     if (movies.length && halls.length && tiers.length) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- default the new-showtime selects once options load
       setCreateValues((value) => ({
         movie_id: value.movie_id || movies[0]!.id,
         hall_id: value.hall_id || halls[0]!.id,
@@ -307,6 +308,7 @@ export default function ShowtimesPage() {
   }, [movies, halls, tiers]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- load() shows the loading state before fetching
     void load();
   }, [load]);
 

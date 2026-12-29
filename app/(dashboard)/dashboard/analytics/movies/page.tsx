@@ -87,7 +87,7 @@ export default function AnalyticsMoviesPage() {
                          itemStyle={{ color: 'var(--primary)' }}
                       />
                       <Bar dataKey="revenue" radius={[4, 4, 0, 0]} barSize={40}>
-                         {moviePerformances.map((entry, index) => (
+                         {moviePerformances.map((_, index) => (
                            <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                          ))}
                       </Bar>
@@ -122,7 +122,7 @@ export default function AnalyticsMoviesPage() {
                         nameKey="title"
                         stroke="none"
                       >
-                        {moviePerformances.map((entry, index) => (
+                        {moviePerformances.map((_, index) => (
                           <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                         ))}
                       </Pie>

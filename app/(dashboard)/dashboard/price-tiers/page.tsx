@@ -108,6 +108,7 @@ export default function PriceTiersPage() {
 
   useEffect(() => {
     if (halls.length > 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- default the new-tier hall once options load
       setCreateValues((v) =>
         v.hall_id === 0 ? { ...v, hall_id: halls[0]!.id } : v,
       );
@@ -115,6 +116,7 @@ export default function PriceTiersPage() {
   }, [halls]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- load() shows the loading state before fetching
     void load();
   }, [load]);
 

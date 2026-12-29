@@ -64,6 +64,7 @@ export default function UsersPage() {
   }, [page, perPage]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- load() shows the loading state before fetching
     void load();
   }, [load]);
 
